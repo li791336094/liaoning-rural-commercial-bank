@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.ImBranchMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.ImBranch">
+    <result column="BRH_ID" jdbcType="VARCHAR" property="brhId"/>
+    <result column="BRH_FARENDMA" jdbcType="VARCHAR" property="brhFarendma"/>
+    <result column="BRH_FRENMINC" jdbcType="VARCHAR" property="brhFrenminc"/>
+    <result column="BRH_NAME" jdbcType="VARCHAR" property="brhName"/>
+    <result column="BRH_LEVEL" jdbcType="VARCHAR" property="brhLevel"/>
+    <result column="BRH_PARENTID" jdbcType="VARCHAR" property="brhParentid"/>
+    <result column="BRH_REGIONID" jdbcType="VARCHAR" property="brhRegionid"/>
+    <result column="BRH_DESC" jdbcType="VARCHAR" property="brhDesc"/>
+    <result column="BRH_ADDRESS" jdbcType="VARCHAR" property="brhAddress"/>
+    <result column="BRH_DEALBRANCH" jdbcType="VARCHAR" property="brhDealbranch"/>
+    <result column="BRH_STT" jdbcType="VARCHAR" property="brhStt"/>
+    <result column="BRH_PERSON" jdbcType="VARCHAR" property="brhPerson"/>
+    <result column="BRH_PHONE" jdbcType="VARCHAR" property="brhPhone"/>
+    <result column="BRH_LIQUIDATEBRANCH" jdbcType="VARCHAR" property="brhLiquidatebranch"/>
+    <result column="BRH_SHORTNAME" jdbcType="VARCHAR" property="brhShortname"/>
+    <result column="BRH_MERCHANT" jdbcType="VARCHAR" property="brhMerchant"/>
+    <result column="BRH_CREATETIME" jdbcType="TIMESTAMP" property="brhCreatetime"/>
+    <result column="BRH_UPDATETIME" jdbcType="TIMESTAMP" property="brhUpdatetime"/>
+    <result column="BRH_ORDERNUMBER" jdbcType="BIGINT" property="brhOrdernumber"/>
+    <result column="BRH_PARENTNAME" jdbcType="VARCHAR" property="brhParentname"/>
+    <result column="GMT_BRANCH_CODE" jdbcType="VARCHAR" property="gmtBranchCode"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    BRH_ID, BRH_FARENDMA, BRH_FRENMINC, BRH_NAME, BRH_LEVEL, BRH_PARENTID,
+    BRH_REGIONID, BRH_DESC, BRH_ADDRESS, BRH_DEALBRANCH, BRH_STT, BRH_PERSON,
+    BRH_PHONE, BRH_LIQUIDATEBRANCH, BRH_SHORTNAME, BRH_MERCHANT, BRH_CREATETIME, BRH_UPDATETIME,
+    BRH_ORDERNUMBER, BRH_PARENTNAME, GMT_BRANCH_CODE
+  </sql>
+  <!-- 查询:机构表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from im_branch
+    where 1 = 1 
+      and BRH_ID = #{brhId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:机构表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from im_branch
+    where 1 = 1 
+      and BRH_ID = #{brhId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:机构表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImBranch">
+    insert into im_branch 
+    (BRH_ID, BRH_FARENDMA, BRH_FRENMINC, BRH_NAME, BRH_LEVEL, BRH_PARENTID, 
+      BRH_REGIONID, BRH_DESC, BRH_ADDRESS, BRH_DEALBRANCH, BRH_STT, BRH_PERSON, 
+      BRH_PHONE, BRH_LIQUIDATEBRANCH, BRH_SHORTNAME, BRH_MERCHANT, BRH_CREATETIME, BRH_UPDATETIME, 
+      BRH_ORDERNUMBER, BRH_PARENTNAME, GMT_BRANCH_CODE) 
+    values (#{brhId,jdbcType=VARCHAR}, 
+      #{brhFarendma,jdbcType=VARCHAR}, 
+      #{brhFrenminc,jdbcType=VARCHAR}, 
+      #{brhName,jdbcType=VARCHAR}, 
+      #{brhLevel,jdbcType=VARCHAR}, 
+      #{brhParentid,jdbcType=VARCHAR}, 
+      #{brhRegionid,jdbcType=VARCHAR}, 
+      #{brhDesc,jdbcType=VARCHAR}, 
+      #{brhAddress,jdbcType=VARCHAR}, 
+      #{brhDealbranch,jdbcType=VARCHAR}, 
+      #{brhStt,jdbcType=VARCHAR}, 
+      #{brhPerson,jdbcType=VARCHAR}, 
+      #{brhPhone,jdbcType=VARCHAR}, 
+      #{brhLiquidatebranch,jdbcType=VARCHAR}, 
+      #{brhShortname,jdbcType=VARCHAR}, 
+      #{brhMerchant,jdbcType=VARCHAR}, 
+      #{brhCreatetime,jdbcType=TIMESTAMP}, 
+      #{brhUpdatetime,jdbcType=TIMESTAMP}, 
+      #{brhOrdernumber,jdbcType=BIGINT}, 
+      #{brhParentname,jdbcType=VARCHAR}, 
+      #{gmtBranchCode,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:机构表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImBranch">
+    insert into im_branch 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="brhId != null">
+        BRH_ID, 
+      </if>
+      <if test="brhFarendma != null">
+        BRH_FARENDMA, 
+      </if>
+      <if test="brhFrenminc != null">
+        BRH_FRENMINC, 
+      </if>
+      <if test="brhName != null">
+        BRH_NAME, 
+      </if>
+      <if test="brhLevel != null">
+        BRH_LEVEL, 
+      </if>
+      <if test="brhParentid != null">
+        BRH_PARENTID, 
+      </if>
+      <if test="brhRegionid != null">
+        BRH_REGIONID, 
+      </if>
+      <if test="brhDesc != null">
+        BRH_DESC, 
+      </if>
+      <if test="brhAddress != null">
+        BRH_ADDRESS, 
+      </if>
+      <if test="brhDealbranch != null">
+        BRH_DEALBRANCH, 
+      </if>
+      <if test="brhStt != null">
+        BRH_STT, 
+      </if>
+      <if test="brhPerson != null">
+        BRH_PERSON, 
+      </if>
+      <if test="brhPhone != null">
+        BRH_PHONE, 
+      </if>
+      <if test="brhLiquidatebranch != null">
+        BRH_LIQUIDATEBRANCH, 
+      </if>
+      <if test="brhShortname != null">
+        BRH_SHORTNAME, 
+      </if>
+      <if test="brhMerchant != null">
+        BRH_MERCHANT, 
+      </if>
+      <if test="brhCreatetime != null">
+        BRH_CREATETIME, 
+      </if>
+      <if test="brhUpdatetime != null">
+        BRH_UPDATETIME, 
+      </if>
+      <if test="brhOrdernumber != null">
+        BRH_ORDERNUMBER, 
+      </if>
+      <if test="brhParentname != null">
+        BRH_PARENTNAME, 
+      </if>
+      <if test="gmtBranchCode != null">
+        GMT_BRANCH_CODE, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="brhId != null">
+        #{brhId,jdbcType=VARCHAR},
+      </if>
+      <if test="brhFarendma != null">
+        #{brhFarendma,jdbcType=VARCHAR},
+      </if>
+      <if test="brhFrenminc != null">
+        #{brhFrenminc,jdbcType=VARCHAR},
+      </if>
+      <if test="brhName != null">
+        #{brhName,jdbcType=VARCHAR},
+      </if>
+      <if test="brhLevel != null">
+        #{brhLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="brhParentid != null">
+        #{brhParentid,jdbcType=VARCHAR},
+      </if>
+      <if test="brhRegionid != null">
+        #{brhRegionid,jdbcType=VARCHAR},
+      </if>
+      <if test="brhDesc != null">
+        #{brhDesc,jdbcType=VARCHAR},
+      </if>
+      <if test="brhAddress != null">
+        #{brhAddress,jdbcType=VARCHAR},
+      </if>
+      <if test="brhDealbranch != null">
+        #{brhDealbranch,jdbcType=VARCHAR},
+      </if>
+      <if test="brhStt != null">
+        #{brhStt,jdbcType=VARCHAR},
+      </if>
+      <if test="brhPerson != null">
+        #{brhPerson,jdbcType=VARCHAR},
+      </if>
+      <if test="brhPhone != null">
+        #{brhPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="brhLiquidatebranch != null">
+        #{brhLiquidatebranch,jdbcType=VARCHAR},
+      </if>
+      <if test="brhShortname != null">
+        #{brhShortname,jdbcType=VARCHAR},
+      </if>
+      <if test="brhMerchant != null">
+        #{brhMerchant,jdbcType=VARCHAR},
+      </if>
+      <if test="brhCreatetime != null">
+        #{brhCreatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="brhUpdatetime != null">
+        #{brhUpdatetime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="brhOrdernumber != null">
+        #{brhOrdernumber,jdbcType=BIGINT},
+      </if>
+      <if test="brhParentname != null">
+        #{brhParentname,jdbcType=VARCHAR},
+      </if>
+      <if test="gmtBranchCode != null">
+        #{gmtBranchCode,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:机构表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImBranch">
+    insert into im_branch 
+    (BRH_ID, BRH_FARENDMA, BRH_FRENMINC, BRH_NAME, BRH_LEVEL, BRH_PARENTID, 
+      BRH_REGIONID, BRH_DESC, BRH_ADDRESS, BRH_DEALBRANCH, BRH_STT, BRH_PERSON, 
+      BRH_PHONE, BRH_LIQUIDATEBRANCH, BRH_SHORTNAME, BRH_MERCHANT, BRH_CREATETIME, BRH_UPDATETIME, 
+      BRH_ORDERNUMBER, BRH_PARENTNAME, GMT_BRANCH_CODE) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.brhId,jdbcType=VARCHAR}, 
+      #{value.brhFarendma,jdbcType=VARCHAR}, 
+      #{value.brhFrenminc,jdbcType=VARCHAR}, 
+      #{value.brhName,jdbcType=VARCHAR}, 
+      #{value.brhLevel,jdbcType=VARCHAR}, 
+      #{value.brhParentid,jdbcType=VARCHAR}, 
+      #{value.brhRegionid,jdbcType=VARCHAR}, 
+      #{value.brhDesc,jdbcType=VARCHAR}, 
+      #{value.brhAddress,jdbcType=VARCHAR}, 
+      #{value.brhDealbranch,jdbcType=VARCHAR}, 
+      #{value.brhStt,jdbcType=VARCHAR}, 
+      #{value.brhPerson,jdbcType=VARCHAR}, 
+      #{value.brhPhone,jdbcType=VARCHAR}, 
+      #{value.brhLiquidatebranch,jdbcType=VARCHAR}, 
+      #{value.brhShortname,jdbcType=VARCHAR}, 
+      #{value.brhMerchant,jdbcType=VARCHAR}, 
+      #{value.brhCreatetime,jdbcType=TIMESTAMP}, 
+      #{value.brhUpdatetime,jdbcType=TIMESTAMP}, 
+      #{value.brhOrdernumber,jdbcType=BIGINT}, 
+      #{value.brhParentname,jdbcType=VARCHAR}, 
+      #{value.gmtBranchCode,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:机构表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImBranch">
+    update im_branch 
+    <set>
+      <if test="brhFarendma != null">
+        BRH_FARENDMA = #{brhFarendma,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhFrenminc != null">
+        BRH_FRENMINC = #{brhFrenminc,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhName != null">
+        BRH_NAME = #{brhName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhLevel != null">
+        BRH_LEVEL = #{brhLevel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhParentid != null">
+        BRH_PARENTID = #{brhParentid,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhRegionid != null">
+        BRH_REGIONID = #{brhRegionid,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhDesc != null">
+        BRH_DESC = #{brhDesc,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhAddress != null">
+        BRH_ADDRESS = #{brhAddress,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhDealbranch != null">
+        BRH_DEALBRANCH = #{brhDealbranch,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhStt != null">
+        BRH_STT = #{brhStt,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhPerson != null">
+        BRH_PERSON = #{brhPerson,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhPhone != null">
+        BRH_PHONE = #{brhPhone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhLiquidatebranch != null">
+        BRH_LIQUIDATEBRANCH = #{brhLiquidatebranch,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhShortname != null">
+        BRH_SHORTNAME = #{brhShortname,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhMerchant != null">
+        BRH_MERCHANT = #{brhMerchant,jdbcType=VARCHAR}, 
+      </if>
+      <if test="brhCreatetime != null">
+        BRH_CREATETIME = #{brhCreatetime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="brhUpdatetime != null">
+        BRH_UPDATETIME = #{brhUpdatetime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="brhOrdernumber != null">
+        BRH_ORDERNUMBER = #{brhOrdernumber,jdbcType=BIGINT}, 
+      </if>
+      <if test="brhParentname != null">
+        BRH_PARENTNAME = #{brhParentname,jdbcType=VARCHAR}, 
+      </if>
+      <if test="gmtBranchCode != null">
+        GMT_BRANCH_CODE = #{gmtBranchCode,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and BRH_ID = #{brhId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:机构表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImBranch">
+    update im_branch 
+    set BRH_FARENDMA = #{brhFarendma,jdbcType=VARCHAR}, 
+      BRH_FRENMINC = #{brhFrenminc,jdbcType=VARCHAR}, 
+      BRH_NAME = #{brhName,jdbcType=VARCHAR}, 
+      BRH_LEVEL = #{brhLevel,jdbcType=VARCHAR}, 
+      BRH_PARENTID = #{brhParentid,jdbcType=VARCHAR}, 
+      BRH_REGIONID = #{brhRegionid,jdbcType=VARCHAR}, 
+      BRH_DESC = #{brhDesc,jdbcType=VARCHAR}, 
+      BRH_ADDRESS = #{brhAddress,jdbcType=VARCHAR}, 
+      BRH_DEALBRANCH = #{brhDealbranch,jdbcType=VARCHAR}, 
+      BRH_STT = #{brhStt,jdbcType=VARCHAR}, 
+      BRH_PERSON = #{brhPerson,jdbcType=VARCHAR}, 
+      BRH_PHONE = #{brhPhone,jdbcType=VARCHAR}, 
+      BRH_LIQUIDATEBRANCH = #{brhLiquidatebranch,jdbcType=VARCHAR}, 
+      BRH_SHORTNAME = #{brhShortname,jdbcType=VARCHAR}, 
+      BRH_MERCHANT = #{brhMerchant,jdbcType=VARCHAR}, 
+      BRH_CREATETIME = #{brhCreatetime,jdbcType=TIMESTAMP}, 
+      BRH_UPDATETIME = #{brhUpdatetime,jdbcType=TIMESTAMP}, 
+      BRH_ORDERNUMBER = #{brhOrdernumber,jdbcType=BIGINT}, 
+      BRH_PARENTNAME = #{brhParentname,jdbcType=VARCHAR}, 
+      GMT_BRANCH_CODE = #{gmtBranchCode,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and BRH_ID = #{brhId,jdbcType=VARCHAR}
+  </update>
+</mapper>

@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblParkCodeplateSignMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblParkCodeplateSign">
+    <result column="SIGN_ID" jdbcType="VARCHAR" property="signId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="CUST_NICKNM" jdbcType="VARCHAR" property="custNicknm"/>
+    <result column="PHONE" jdbcType="VARCHAR" property="phone"/>
+    <result column="LICPLATE_TYPE" jdbcType="VARCHAR" property="licplateType"/>
+    <result column="LICPLATE_NO" jdbcType="VARCHAR" property="licplateNo"/>
+    <result column="USE_IDENT" jdbcType="VARCHAR" property="useIdent"/>
+    <result column="SIGN_TIME" jdbcType="VARCHAR" property="signTime"/>
+    <result column="DISS_TIME" jdbcType="VARCHAR" property="dissTime"/>
+    <result column="WECHAT_AUTH" jdbcType="VARCHAR" property="wechatAuth"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="UPDATE_USER" jdbcType="VARCHAR" property="updateUser"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+    <result column="UPDATE_TIME" jdbcType="VARCHAR" property="updateTime"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    SIGN_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, CUST_NICKNM, PHONE, LICPLATE_TYPE,
+    LICPLATE_NO, USE_IDENT, SIGN_TIME, DISS_TIME, WECHAT_AUTH, RESERVE1,
+    RESERVE2, RESERVE3, UPDATE_USER, CREATE_USER, UPDATE_TIME, CREATE_TIME
+  </sql>
+  <!-- 查询:停车码牌签约表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_PARK_CODEPLATE_SIGN
+    where 1 = 1 
+      and SIGN_ID = #{signId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:停车码牌签约表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_PARK_CODEPLATE_SIGN
+    where 1 = 1 
+      and SIGN_ID = #{signId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:停车码牌签约表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblParkCodeplateSign">
+    insert into TBL_PARK_CODEPLATE_SIGN 
+    (SIGN_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, CUST_NICKNM, PHONE, LICPLATE_TYPE, 
+      LICPLATE_NO, USE_IDENT, SIGN_TIME, DISS_TIME, WECHAT_AUTH, RESERVE1, 
+      RESERVE2, RESERVE3, UPDATE_USER, CREATE_USER, UPDATE_TIME, CREATE_TIME) 
+    values (#{signId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{custNicknm,jdbcType=VARCHAR}, 
+      #{phone,jdbcType=VARCHAR}, 
+      #{licplateType,jdbcType=VARCHAR}, 
+      #{licplateNo,jdbcType=VARCHAR}, 
+      #{useIdent,jdbcType=VARCHAR}, 
+      #{signTime,jdbcType=VARCHAR}, 
+      #{dissTime,jdbcType=VARCHAR}, 
+      #{wechatAuth,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{updateUser,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:停车码牌签约表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblParkCodeplateSign">
+    insert into TBL_PARK_CODEPLATE_SIGN 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="signId != null">
+        SIGN_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="custNicknm != null">
+        CUST_NICKNM, 
+      </if>
+      <if test="phone != null">
+        PHONE, 
+      </if>
+      <if test="licplateType != null">
+        LICPLATE_TYPE, 
+      </if>
+      <if test="licplateNo != null">
+        LICPLATE_NO, 
+      </if>
+      <if test="useIdent != null">
+        USE_IDENT, 
+      </if>
+      <if test="signTime != null">
+        SIGN_TIME, 
+      </if>
+      <if test="dissTime != null">
+        DISS_TIME, 
+      </if>
+      <if test="wechatAuth != null">
+        WECHAT_AUTH, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="signId != null">
+        #{signId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="custNicknm != null">
+        #{custNicknm,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="licplateType != null">
+        #{licplateType,jdbcType=VARCHAR},
+      </if>
+      <if test="licplateNo != null">
+        #{licplateNo,jdbcType=VARCHAR},
+      </if>
+      <if test="useIdent != null">
+        #{useIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="signTime != null">
+        #{signTime,jdbcType=VARCHAR},
+      </if>
+      <if test="dissTime != null">
+        #{dissTime,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAuth != null">
+        #{wechatAuth,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="updateUser != null">
+        #{updateUser,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:停车码牌签约表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblParkCodeplateSign">
+    insert into TBL_PARK_CODEPLATE_SIGN 
+    (SIGN_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, CUST_NICKNM, PHONE, LICPLATE_TYPE, 
+      LICPLATE_NO, USE_IDENT, SIGN_TIME, DISS_TIME, WECHAT_AUTH, RESERVE1, 
+      RESERVE2, RESERVE3, UPDATE_USER, CREATE_USER, UPDATE_TIME, CREATE_TIME) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.signId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.custNicknm,jdbcType=VARCHAR}, 
+      #{value.phone,jdbcType=VARCHAR}, 
+      #{value.licplateType,jdbcType=VARCHAR}, 
+      #{value.licplateNo,jdbcType=VARCHAR}, 
+      #{value.useIdent,jdbcType=VARCHAR}, 
+      #{value.signTime,jdbcType=VARCHAR}, 
+      #{value.dissTime,jdbcType=VARCHAR}, 
+      #{value.wechatAuth,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.updateUser,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.updateTime,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:停车码牌签约表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblParkCodeplateSign">
+    update TBL_PARK_CODEPLATE_SIGN 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custNicknm != null">
+        CUST_NICKNM = #{custNicknm,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phone != null">
+        PHONE = #{phone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="licplateType != null">
+        LICPLATE_TYPE = #{licplateType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="licplateNo != null">
+        LICPLATE_NO = #{licplateNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="useIdent != null">
+        USE_IDENT = #{useIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="signTime != null">
+        SIGN_TIME = #{signTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dissTime != null">
+        DISS_TIME = #{dissTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatAuth != null">
+        WECHAT_AUTH = #{wechatAuth,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and SIGN_ID = #{signId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:停车码牌签约表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblParkCodeplateSign">
+    update TBL_PARK_CODEPLATE_SIGN 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      CUST_NICKNM = #{custNicknm,jdbcType=VARCHAR}, 
+      PHONE = #{phone,jdbcType=VARCHAR}, 
+      LICPLATE_TYPE = #{licplateType,jdbcType=VARCHAR}, 
+      LICPLATE_NO = #{licplateNo,jdbcType=VARCHAR}, 
+      USE_IDENT = #{useIdent,jdbcType=VARCHAR}, 
+      SIGN_TIME = #{signTime,jdbcType=VARCHAR}, 
+      DISS_TIME = #{dissTime,jdbcType=VARCHAR}, 
+      WECHAT_AUTH = #{wechatAuth,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and SIGN_ID = #{signId,jdbcType=VARCHAR}
+  </update>
+    <!-- 查询:停车码牌签约表-签约信息查询 -->
+  <select id="getVehicleMasterParkCodeplateList" resultMap="BaseResultMap">
+    select 
+      SIGN_ID, 
+      CUST_NICKNM, 
+      PHONE, 
+      LICPLATE_TYPE, 
+      LICPLATE_NO, 
+      USE_IDENT
+    from TBL_PARK_CODEPLATE_SIGN
+    where 1 = 1 
+      and WECHAT_APP_ID =  #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+    ORDER BY USE_IDENT DESC
+  </select>
+</mapper>

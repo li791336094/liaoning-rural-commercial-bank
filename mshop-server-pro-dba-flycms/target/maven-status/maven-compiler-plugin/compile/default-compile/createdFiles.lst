@@ -1,0 +1,12 @@
+com\cn\lnrcc\mshop\dba\flycms\base\MshopDbaFlycmsArticleMngSelectBaseService.class
+com\cn\lnrcc\mshop\config\DbaFlycmsConfig.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\dba\flycms\MshopDbaFlycmsCommonService.class
+com\cn\lnrcc\mshop\main\MshopProDbaFlycmsMain.class
+com\cn\lnrcc\mshop\dba\flycms\MshopDbaFlycmsArticleMngTransService.class
+com\cn\lnrcc\mshop\mapper\flycms\FlyArticleMapper.class
+com\cn\lnrcc\mshop\mapper\flycms\FlyArticleCategoryMapper.class
+com\cn\lnrcc\mshop\dba\flycms\base\MshopDbaFlycmsArticleMngTransBaseService.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class
+com\cn\lnrcc\mshop\mapper\flycms\FlyArticleColumnMapper.class
+com\cn\lnrcc\mshop\dba\flycms\MshopDbaFlycmsArticleMngSelectService.class

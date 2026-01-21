@@ -1,0 +1,15 @@
+dev-开发环境
+--spring.profiles.active=devBase,devDbaMobile
+
+sit-测试环境
+--spring.profiles.active=sitBase,sitDbaMobile
+
+uat-准生产
+--spring.profiles.active=uatBase,uatDbaMobile
+
+yanlian-演练环境
+--spring.profiles.active=yanlianBase,yanlianDbaMobile
+
+prod-生产环境
+--spring.profiles.active=prodBase,prodDbaMobile
+

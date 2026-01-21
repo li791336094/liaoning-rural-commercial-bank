@@ -1,0 +1,11 @@
+app:
+  cust:
+    mng:
+      param: #参数
+        sample: sample #样例
+        appPriKey: 64748a90f2d3db11c227f42f87a9c946057d4f9f09c2d716d5807a68d757c77a #SM2密钥
+        appPubKey: 04cf23f549ffdba73c491e8692a5171bb0fe9c167720cc068e63298f616f264b5db462a1ada379f82eebb2e899750ee5356ccb9fc7fdf49bcdaf17c8255665070d #SM2密钥
+        appId: wxde1c600bb85e9b88 #微信APPID
+        appSecret: 1bb7587b2ddadc0abefc40c3a93fadce
+        token: appMngToken #Session信息
+        webLoginTimeOut: 7200 #web服务登陆有效时间（单位秒）

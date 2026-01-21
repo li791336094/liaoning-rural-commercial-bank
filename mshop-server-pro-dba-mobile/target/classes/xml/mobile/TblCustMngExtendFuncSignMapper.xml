@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblCustMngExtendFuncSignMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSign">
+    <result column="SERVICE_IDENT" jdbcType="VARCHAR" property="serviceIdent"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="TELLER_NO" jdbcType="VARCHAR" property="tellerNo"/>
+    <result column="WECHAT_UNIQUE_IDENT" jdbcType="VARCHAR" property="wechatUniqueIdent"/>
+    <result column="TELLER_NAME" jdbcType="VARCHAR" property="tellerName"/>
+    <result column="TELLER_PHONE" jdbcType="VARCHAR" property="tellerPhone"/>
+    <result column="TELLER_OUTLET" jdbcType="VARCHAR" property="tellerOutlet"/>
+    <result column="TELLER_ARTIF" jdbcType="VARCHAR" property="tellerArtif"/>
+    <result column="CUST_MNG_ID" jdbcType="BIGINT" property="custMngId"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    SERVICE_IDENT, WECHAT_APP_ID, WECHAT_OPEN_ID, TELLER_NO, WECHAT_UNIQUE_IDENT, TELLER_NAME,
+    TELLER_PHONE, TELLER_OUTLET, TELLER_ARTIF, CUST_MNG_ID, RESERVE1, RESERVE2,
+    CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- 查询:客户经理扩展功能签约表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSignKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_CUST_MNG_EXTEND_FUNC_SIGN
+    where 1 = 1 
+      and SERVICE_IDENT = #{serviceIdent,jdbcType=VARCHAR}
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:客户经理扩展功能签约表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSignKey">
+    delete from TBL_CUST_MNG_EXTEND_FUNC_SIGN
+    where 1 = 1 
+      and SERVICE_IDENT = #{serviceIdent,jdbcType=VARCHAR}
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:客户经理扩展功能签约表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSign">
+    insert into TBL_CUST_MNG_EXTEND_FUNC_SIGN 
+    (SERVICE_IDENT, WECHAT_APP_ID, WECHAT_OPEN_ID, TELLER_NO, WECHAT_UNIQUE_IDENT, TELLER_NAME, 
+      TELLER_PHONE, TELLER_OUTLET, TELLER_ARTIF, CUST_MNG_ID, RESERVE1, RESERVE2, 
+      CREATE_TIME, CREATE_USER) 
+    values (#{serviceIdent,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{tellerNo,jdbcType=VARCHAR}, 
+      #{wechatUniqueIdent,jdbcType=VARCHAR}, 
+      #{tellerName,jdbcType=VARCHAR}, 
+      #{tellerPhone,jdbcType=VARCHAR}, 
+      #{tellerOutlet,jdbcType=VARCHAR}, 
+      #{tellerArtif,jdbcType=VARCHAR}, 
+      #{custMngId,jdbcType=BIGINT}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:客户经理扩展功能签约表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSign">
+    insert into TBL_CUST_MNG_EXTEND_FUNC_SIGN 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="serviceIdent != null">
+        SERVICE_IDENT, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="tellerNo != null">
+        TELLER_NO, 
+      </if>
+      <if test="wechatUniqueIdent != null">
+        WECHAT_UNIQUE_IDENT, 
+      </if>
+      <if test="tellerName != null">
+        TELLER_NAME, 
+      </if>
+      <if test="tellerPhone != null">
+        TELLER_PHONE, 
+      </if>
+      <if test="tellerOutlet != null">
+        TELLER_OUTLET, 
+      </if>
+      <if test="tellerArtif != null">
+        TELLER_ARTIF, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="serviceIdent != null">
+        #{serviceIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="tellerNo != null">
+        #{tellerNo,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatUniqueIdent != null">
+        #{wechatUniqueIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="tellerName != null">
+        #{tellerName,jdbcType=VARCHAR},
+      </if>
+      <if test="tellerPhone != null">
+        #{tellerPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="tellerOutlet != null">
+        #{tellerOutlet,jdbcType=VARCHAR},
+      </if>
+      <if test="tellerArtif != null">
+        #{tellerArtif,jdbcType=VARCHAR},
+      </if>
+      <if test="custMngId != null">
+        #{custMngId,jdbcType=BIGINT},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:客户经理扩展功能签约表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSign">
+    insert into TBL_CUST_MNG_EXTEND_FUNC_SIGN 
+    (SERVICE_IDENT, WECHAT_APP_ID, WECHAT_OPEN_ID, TELLER_NO, WECHAT_UNIQUE_IDENT, TELLER_NAME, 
+      TELLER_PHONE, TELLER_OUTLET, TELLER_ARTIF, CUST_MNG_ID, RESERVE1, RESERVE2, 
+      CREATE_TIME, CREATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.serviceIdent,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.tellerNo,jdbcType=VARCHAR}, 
+      #{value.wechatUniqueIdent,jdbcType=VARCHAR}, 
+      #{value.tellerName,jdbcType=VARCHAR}, 
+      #{value.tellerPhone,jdbcType=VARCHAR}, 
+      #{value.tellerOutlet,jdbcType=VARCHAR}, 
+      #{value.tellerArtif,jdbcType=VARCHAR}, 
+      #{value.custMngId,jdbcType=BIGINT}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:客户经理扩展功能签约表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSign">
+    update TBL_CUST_MNG_EXTEND_FUNC_SIGN 
+    <set>
+      <if test="tellerNo != null">
+        TELLER_NO = #{tellerNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatUniqueIdent != null">
+        WECHAT_UNIQUE_IDENT = #{wechatUniqueIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tellerName != null">
+        TELLER_NAME = #{tellerName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tellerPhone != null">
+        TELLER_PHONE = #{tellerPhone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tellerOutlet != null">
+        TELLER_OUTLET = #{tellerOutlet,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tellerArtif != null">
+        TELLER_ARTIF = #{tellerArtif,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID = #{custMngId,jdbcType=BIGINT}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and SERVICE_IDENT = #{serviceIdent,jdbcType=VARCHAR}
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:客户经理扩展功能签约表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngExtendFuncSign">
+    update TBL_CUST_MNG_EXTEND_FUNC_SIGN 
+    set TELLER_NO = #{tellerNo,jdbcType=VARCHAR}, 
+      WECHAT_UNIQUE_IDENT = #{wechatUniqueIdent,jdbcType=VARCHAR}, 
+      TELLER_NAME = #{tellerName,jdbcType=VARCHAR}, 
+      TELLER_PHONE = #{tellerPhone,jdbcType=VARCHAR}, 
+      TELLER_OUTLET = #{tellerOutlet,jdbcType=VARCHAR}, 
+      TELLER_ARTIF = #{tellerArtif,jdbcType=VARCHAR}, 
+      CUST_MNG_ID = #{custMngId,jdbcType=BIGINT}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and SERVICE_IDENT = #{serviceIdent,jdbcType=VARCHAR}
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </update>
+</mapper>

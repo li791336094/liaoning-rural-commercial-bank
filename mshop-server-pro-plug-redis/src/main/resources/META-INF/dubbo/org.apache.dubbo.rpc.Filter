@@ -1,0 +1,2 @@
+dubboProviderFilter=com.cn.lnrcc.mshop.filter.ProviderFilter
+dubboConsumerFilter=com.cn.lnrcc.mshop.filter.ConsumerFilter

@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblWechatSubscrNewsMouldMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMould">
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_MOULD_ID" jdbcType="VARCHAR" property="wechatMouldId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="NEWS_MOULD_TYPE" jdbcType="VARCHAR" property="newsMouldType"/>
+    <result column="NEWS_MOULD_SERVICE_TYPE" jdbcType="VARCHAR" property="newsMouldServiceType"/>
+    <result column="NEWS_MOULD_SUBSCR_IDENT" jdbcType="VARCHAR" property="newsMouldSubscrIdent"/>
+    <result column="NEWS_MOULD_NOT_USE_COUNT" jdbcType="VARCHAR" property="newsMouldNotUseCount"/>
+    <result column="NEWS_MOULD_USED_COUNT" jdbcType="VARCHAR" property="newsMouldUsedCount"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+    <result column="UPDATE_TIME" jdbcType="VARCHAR" property="updateTime"/>
+    <result column="UPDATE_USER" jdbcType="VARCHAR" property="updateUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    WECHAT_APP_ID, WECHAT_MOULD_ID, WECHAT_OPEN_ID, NEWS_MOULD_TYPE, NEWS_MOULD_SERVICE_TYPE, NEWS_MOULD_SUBSCR_IDENT,
+    NEWS_MOULD_NOT_USE_COUNT, NEWS_MOULD_USED_COUNT, RESERVE1, RESERVE2, RESERVE3, CREATE_TIME,
+    CREATE_USER, UPDATE_TIME, UPDATE_USER
+  </sql>
+  <!-- 查询:微信订阅消息模板表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMouldKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_WECHAT_SUBSCR_NEWS_MOULD
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_MOULD_ID = #{wechatMouldId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:微信订阅消息模板表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMouldKey">
+    delete from TBL_WECHAT_SUBSCR_NEWS_MOULD
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_MOULD_ID = #{wechatMouldId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:微信订阅消息模板表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMould">
+    insert into TBL_WECHAT_SUBSCR_NEWS_MOULD 
+    (WECHAT_APP_ID, WECHAT_MOULD_ID, WECHAT_OPEN_ID, NEWS_MOULD_TYPE, NEWS_MOULD_SERVICE_TYPE, NEWS_MOULD_SUBSCR_IDENT, 
+      NEWS_MOULD_NOT_USE_COUNT, NEWS_MOULD_USED_COUNT, RESERVE1, RESERVE2, RESERVE3, CREATE_TIME, 
+      CREATE_USER, UPDATE_TIME, UPDATE_USER) 
+    values (#{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatMouldId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{newsMouldType,jdbcType=VARCHAR}, 
+      #{newsMouldServiceType,jdbcType=VARCHAR}, 
+      #{newsMouldSubscrIdent,jdbcType=VARCHAR}, 
+      #{newsMouldNotUseCount,jdbcType=VARCHAR}, 
+      #{newsMouldUsedCount,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, 
+      #{updateUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:微信订阅消息模板表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMould">
+    insert into TBL_WECHAT_SUBSCR_NEWS_MOULD 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatMouldId != null">
+        WECHAT_MOULD_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="newsMouldType != null">
+        NEWS_MOULD_TYPE, 
+      </if>
+      <if test="newsMouldServiceType != null">
+        NEWS_MOULD_SERVICE_TYPE, 
+      </if>
+      <if test="newsMouldSubscrIdent != null">
+        NEWS_MOULD_SUBSCR_IDENT, 
+      </if>
+      <if test="newsMouldNotUseCount != null">
+        NEWS_MOULD_NOT_USE_COUNT, 
+      </if>
+      <if test="newsMouldUsedCount != null">
+        NEWS_MOULD_USED_COUNT, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatMouldId != null">
+        #{wechatMouldId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="newsMouldType != null">
+        #{newsMouldType,jdbcType=VARCHAR},
+      </if>
+      <if test="newsMouldServiceType != null">
+        #{newsMouldServiceType,jdbcType=VARCHAR},
+      </if>
+      <if test="newsMouldSubscrIdent != null">
+        #{newsMouldSubscrIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="newsMouldNotUseCount != null">
+        #{newsMouldNotUseCount,jdbcType=VARCHAR},
+      </if>
+      <if test="newsMouldUsedCount != null">
+        #{newsMouldUsedCount,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateUser != null">
+        #{updateUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:微信订阅消息模板表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMould">
+    insert into TBL_WECHAT_SUBSCR_NEWS_MOULD 
+    (WECHAT_APP_ID, WECHAT_MOULD_ID, WECHAT_OPEN_ID, NEWS_MOULD_TYPE, NEWS_MOULD_SERVICE_TYPE, NEWS_MOULD_SUBSCR_IDENT, 
+      NEWS_MOULD_NOT_USE_COUNT, NEWS_MOULD_USED_COUNT, RESERVE1, RESERVE2, RESERVE3, CREATE_TIME, 
+      CREATE_USER, UPDATE_TIME, UPDATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatMouldId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.newsMouldType,jdbcType=VARCHAR}, 
+      #{value.newsMouldServiceType,jdbcType=VARCHAR}, 
+      #{value.newsMouldSubscrIdent,jdbcType=VARCHAR}, 
+      #{value.newsMouldNotUseCount,jdbcType=VARCHAR}, 
+      #{value.newsMouldUsedCount,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.updateTime,jdbcType=VARCHAR}, 
+      #{value.updateUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:微信订阅消息模板表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMould">
+    update TBL_WECHAT_SUBSCR_NEWS_MOULD 
+    <set>
+      <if test="newsMouldType != null">
+        NEWS_MOULD_TYPE = #{newsMouldType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="newsMouldServiceType != null">
+        NEWS_MOULD_SERVICE_TYPE = #{newsMouldServiceType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="newsMouldSubscrIdent != null">
+        NEWS_MOULD_SUBSCR_IDENT = #{newsMouldSubscrIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="newsMouldNotUseCount != null">
+        NEWS_MOULD_NOT_USE_COUNT = #{newsMouldNotUseCount,jdbcType=VARCHAR}, 
+      </if>
+      <if test="newsMouldUsedCount != null">
+        NEWS_MOULD_USED_COUNT = #{newsMouldUsedCount,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_MOULD_ID = #{wechatMouldId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:微信订阅消息模板表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatSubscrNewsMould">
+    update TBL_WECHAT_SUBSCR_NEWS_MOULD 
+    set NEWS_MOULD_TYPE = #{newsMouldType,jdbcType=VARCHAR}, 
+      NEWS_MOULD_SERVICE_TYPE = #{newsMouldServiceType,jdbcType=VARCHAR}, 
+      NEWS_MOULD_SUBSCR_IDENT = #{newsMouldSubscrIdent,jdbcType=VARCHAR}, 
+      NEWS_MOULD_NOT_USE_COUNT = #{newsMouldNotUseCount,jdbcType=VARCHAR}, 
+      NEWS_MOULD_USED_COUNT = #{newsMouldUsedCount,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_MOULD_ID = #{wechatMouldId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:微信订阅消息模板表-订阅消息模板信息 -->
+  <select id="selectSubscrNewsMouldInfoByAppId" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      WECHAT_MOULD_ID as wechatMouldId, 
+      NEWS_MOULD_SUBSCR_IDENT as newsMouldSubscrIdent 
+    from TBL_WECHAT_SUBSCR_NEWS_MOULD 
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR} 
+      <if test="newsMouldType != null">
+        and NEWS_MOULD_TYPE = #{newsMouldType,jdbcType=VARCHAR} 
+      </if>
+      <if test="newsMouldServiceType != null">
+        and NEWS_MOULD_SERVICE_TYPE = #{newsMouldServiceType,jdbcType=VARCHAR} 
+      </if>
+    order by WECHAT_MOULD_ID 
+  </select>
+</mapper>

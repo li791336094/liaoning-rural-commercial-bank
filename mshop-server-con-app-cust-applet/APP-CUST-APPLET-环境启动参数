@@ -1,0 +1,15 @@
+dev-开发环境
+--spring.profiles.active=devBase,devAppCustApplet
+
+sit-测试环境
+--spring.profiles.active=sitBase,sitAppCustApplet
+
+uat-准生产
+--spring.profiles.active=uatBase,uatAppCustApplet
+
+yanlian-演练环境
+--spring.profiles.active=yanlianBase,yanlianAppCustApplet
+
+prod-生产环境
+--spring.profiles.active=prodBase,prodAppCustApplet
+

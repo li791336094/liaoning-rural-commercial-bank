@@ -1,0 +1,5 @@
+plug:
+  kafka:
+    param: #参数
+      sample: sample #样例
+    partCount: 8 #分区数

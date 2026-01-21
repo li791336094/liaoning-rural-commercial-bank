@@ -1,0 +1,4 @@
+spring:
+  application:
+    # 金信微金融业务层综合管理服务群
+    name: mshop-server-pro-service-comprs-mng

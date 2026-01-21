@@ -1,0 +1,15 @@
+dev-开发环境
+--spring.profiles.active=devBase,devDbaFlycms
+
+sit-测试环境
+--spring.profiles.active=sitBase,sitDbaFlycms
+
+uat-准生产
+--spring.profiles.active=uatBase,uatDbaFlycms
+
+yanlian-演练环境
+--spring.profiles.active=yanlianBase,yanlianDbaFlycms
+
+prod-生产环境
+--spring.profiles.active=prodBase,prodDbaFlycms
+

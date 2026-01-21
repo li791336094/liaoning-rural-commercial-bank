@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblUserServiceAmountTotalMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmountTotal">
+    <result column="TOTAL_ID" jdbcType="VARCHAR" property="totalId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="TOTAL_DATE" jdbcType="VARCHAR" property="totalDate"/>
+    <result column="ORIGIN_CHANNEL" jdbcType="VARCHAR" property="originChannel"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="CUST_MNG_ID" jdbcType="VARCHAR" property="custMngId"/>
+    <result column="SERVICE_TYPE" jdbcType="VARCHAR" property="serviceType"/>
+    <result column="VISIT_COUNT" jdbcType="VARCHAR" property="visitCount"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, ORIGIN_CHANNEL, ARTIF_ORG, OUTLETS_ORG,
+    CUST_MNG_ID, SERVICE_TYPE, VISIT_COUNT, RESERVE1, RESERVE2, RESERVE3
+  </sql>
+  <!-- 查询:用户业务量统计表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_USER_SERVICE_AMOUNT_TOTAL
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:用户业务量统计表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_USER_SERVICE_AMOUNT_TOTAL
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:用户业务量统计表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmountTotal">
+    insert into TBL_USER_SERVICE_AMOUNT_TOTAL 
+    (TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, ORIGIN_CHANNEL, ARTIF_ORG, OUTLETS_ORG, 
+      CUST_MNG_ID, SERVICE_TYPE, VISIT_COUNT, RESERVE1, RESERVE2, RESERVE3) 
+    values (#{totalId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{totalDate,jdbcType=VARCHAR}, 
+      #{originChannel,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{custMngId,jdbcType=VARCHAR}, 
+      #{serviceType,jdbcType=VARCHAR}, 
+      #{visitCount,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:用户业务量统计表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmountTotal">
+    insert into TBL_USER_SERVICE_AMOUNT_TOTAL 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="totalId != null">
+        TOTAL_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="totalDate != null">
+        TOTAL_DATE, 
+      </if>
+      <if test="originChannel != null">
+        ORIGIN_CHANNEL, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE, 
+      </if>
+      <if test="visitCount != null">
+        VISIT_COUNT, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="totalId != null">
+        #{totalId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="totalDate != null">
+        #{totalDate,jdbcType=VARCHAR},
+      </if>
+      <if test="originChannel != null">
+        #{originChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="custMngId != null">
+        #{custMngId,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceType != null">
+        #{serviceType,jdbcType=VARCHAR},
+      </if>
+      <if test="visitCount != null">
+        #{visitCount,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:用户业务量统计表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmountTotal">
+    insert into TBL_USER_SERVICE_AMOUNT_TOTAL 
+    (TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, ORIGIN_CHANNEL, ARTIF_ORG, OUTLETS_ORG, 
+      CUST_MNG_ID, SERVICE_TYPE, VISIT_COUNT, RESERVE1, RESERVE2, RESERVE3) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.totalId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.totalDate,jdbcType=VARCHAR}, 
+      #{value.originChannel,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.custMngId,jdbcType=VARCHAR}, 
+      #{value.serviceType,jdbcType=VARCHAR}, 
+      #{value.visitCount,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:用户业务量统计表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmountTotal">
+    update TBL_USER_SERVICE_AMOUNT_TOTAL 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="totalDate != null">
+        TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="originChannel != null">
+        ORIGIN_CHANNEL = #{originChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="visitCount != null">
+        VISIT_COUNT = #{visitCount,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:用户业务量统计表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmountTotal">
+    update TBL_USER_SERVICE_AMOUNT_TOTAL 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}, 
+      ORIGIN_CHANNEL = #{originChannel,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}, 
+      SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      VISIT_COUNT = #{visitCount,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:用户业务量统计表-分组查询 -->
+  <select id="selectUserServiceTotalByGroup" parameterType="java.util.Map" resultType="java.util.Map">
+    select t.WECHAT_APP_ID as wechatAppId, t.USER_TYPE as userType 
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE as serviceType 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID as custMngId 
+      </if>
+      , SUM(VISIT_COUNT) as totalCount 
+    from TBL_USER_SERVICE_AMOUNT_TOTAL t 
+    group by t.WECHAT_APP_ID, t.USER_TYPE 
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+    order by t.WECHAT_APP_ID, t.USER_TYPE 
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+  </select>
+  <!-- 查询:用户业务量统计表-指定条件分组查询 -->
+  <select id="selectUserServiceTotalByGroupCondit" parameterType="java.util.Map" resultType="java.util.Map">
+    select t.WECHAT_APP_ID as wechatAppId, t.USER_TYPE as userType 
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE as serviceType 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID as custMngId 
+      </if>
+      , SUM(VISIT_COUNT) as totalCount 
+    from TBL_USER_SERVICE_AMOUNT_TOTAL t 
+    where 1 = 1 
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="custMngId != null">
+        and t.CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR} 
+      </if>
+    group by t.WECHAT_APP_ID, t.USER_TYPE 
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+    order by t.WECHAT_APP_ID, t.USER_TYPE 
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+  </select>
+  <!-- 查询:用户业务量统计表-统计日期查询 -->
+  <select id="selectCountByTotalDate" parameterType="java.util.Map" resultType="java.lang.Integer">
+    select 
+      count(1) as TOTAL_QRY_NUM
+    from TBL_USER_SERVICE_AMOUNT_TOTAL
+    where 1 = 1 
+      and TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}
+  </select>
+  <!-- 统计:业务量 create by 牟林 -->
+  <select id="selectUserServiceTotal" parameterType="java.util.Map" resultType="java.util.Map">
+    select t.SERVICE_TYPE as serviceType 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID as custMngId 
+      </if>
+      , SUM(VISIT_COUNT) as totalCount 
+    from TBL_USER_SERVICE_AMOUNT_TOTAL t 
+    where 1 = 1 
+      <if test="wechatAppId != null">
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      </if>
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="custMngId != null">
+        and t.CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR} 
+      </if>
+    group by t.SERVICE_TYPE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+    order by t.SERVICE_TYPE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+  </select>
+  <!-- 查询:用户业务量统计表-查询客户经理业务量列表 -->
+  <select id="selectCustMngServiceAmountList" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.CUST_MNG_ID as custMngId, 
+      sum(t.VISIT_COUNT) as activeDegree 
+    from TBL_USER_SERVICE_AMOUNT_TOTAL t 
+    where 1 = 1 
+      and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      and ( t.CUST_MNG_ID is not null or t.CUST_MNG_ID != '' )
+    group by t.CUST_MNG_ID 
+    order by activeDegree desc, t.CUST_MNG_ID 
+  </select>
+</mapper>

@@ -1,0 +1,36 @@
+{
+	"$schema":"http://json-schema.org/draft-07/schema#",
+	"title":"C023002003",
+	"type":"object",
+	"properties":{
+		"Head":{
+			"type":"object",
+			"description":"引入公共报文头schema",
+			"$ref":"RSPheaderOfJSON.json#/properties/Head"
+		},
+		"Body":{
+			"type":"object",
+			"properties":{
+				"BsName":{
+					"type":"string",
+					"maxLength":50
+				},
+				"WaitNum":{
+					"type":"string",
+					"maxLength":5
+				},
+				"QueueGetTime":{
+					"type":"string",
+					"maxLength":6
+				}
+			},
+			"required":[
+				
+			]
+		}
+	},
+	"required":[
+		"Head",
+		"Body"
+	]
+}

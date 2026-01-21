@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.task.TblBatchHandleLogMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.task.TblBatchHandleLog">
+    <result column="LOG_ID" jdbcType="VARCHAR" property="logId"/>
+    <result column="LOG_STATUS" jdbcType="VARCHAR" property="logStatus"/>
+    <result column="EXE_DATE" jdbcType="VARCHAR" property="exeDate"/>
+    <result column="BATCH_ID" jdbcType="VARCHAR" property="batchId"/>
+    <result column="SERVICE_ID" jdbcType="VARCHAR" property="serviceId"/>
+    <result column="LOG_MAKE_IP" jdbcType="VARCHAR" property="logMakeIp"/>
+    <result column="LOG_MAKE_HOST_NAME" jdbcType="VARCHAR" property="logMakeHostName"/>
+    <result column="LOG_NOTE" jdbcType="VARCHAR" property="logNote"/>
+    <result column="LOG_MAKE_DATE" jdbcType="VARCHAR" property="logMakeDate"/>
+    <result column="LOG_MAKE_TIME" jdbcType="VARCHAR" property="logMakeTime"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="REC_UPD_USR_ID" jdbcType="VARCHAR" property="recUpdUsrId"/>
+    <result column="REC_CRT_USR_ID" jdbcType="VARCHAR" property="recCrtUsrId"/>
+    <result column="REC_UPD_TS" jdbcType="VARCHAR" property="recUpdTs"/>
+    <result column="REC_CRT_TS" jdbcType="VARCHAR" property="recCrtTs"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    LOG_ID, LOG_STATUS, EXE_DATE, BATCH_ID, SERVICE_ID, LOG_MAKE_IP,
+    LOG_MAKE_HOST_NAME, LOG_NOTE, LOG_MAKE_DATE, LOG_MAKE_TIME, RESERVE1, RESERVE2,
+    RESERVE3, RESERVE4, RESERVE5, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS,
+    REC_CRT_TS
+  </sql>
+  <!-- 查询:批量处理日志表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_BATCH_HANDLE_LOG
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:批量处理日志表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_BATCH_HANDLE_LOG
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:批量处理日志表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleLog">
+    insert into TBL_BATCH_HANDLE_LOG 
+    (LOG_ID, LOG_STATUS, EXE_DATE, BATCH_ID, SERVICE_ID, LOG_MAKE_IP, 
+      LOG_MAKE_HOST_NAME, LOG_NOTE, LOG_MAKE_DATE, LOG_MAKE_TIME, RESERVE1, RESERVE2, 
+      RESERVE3, RESERVE4, RESERVE5, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS, 
+      REC_CRT_TS) 
+    values (#{logId,jdbcType=VARCHAR}, 
+      #{logStatus,jdbcType=VARCHAR}, 
+      #{exeDate,jdbcType=VARCHAR}, 
+      #{batchId,jdbcType=VARCHAR}, 
+      #{serviceId,jdbcType=VARCHAR}, 
+      #{logMakeIp,jdbcType=VARCHAR}, 
+      #{logMakeHostName,jdbcType=VARCHAR}, 
+      #{logNote,jdbcType=VARCHAR}, 
+      #{logMakeDate,jdbcType=VARCHAR}, 
+      #{logMakeTime,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{recUpdUsrId,jdbcType=VARCHAR}, 
+      #{recCrtUsrId,jdbcType=VARCHAR}, 
+      #{recUpdTs,jdbcType=VARCHAR}, 
+      #{recCrtTs,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:批量处理日志表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleLog">
+    insert into TBL_BATCH_HANDLE_LOG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="logId != null">
+        LOG_ID, 
+      </if>
+      <if test="logStatus != null">
+        LOG_STATUS, 
+      </if>
+      <if test="exeDate != null">
+        EXE_DATE, 
+      </if>
+      <if test="batchId != null">
+        BATCH_ID, 
+      </if>
+      <if test="serviceId != null">
+        SERVICE_ID, 
+      </if>
+      <if test="logMakeIp != null">
+        LOG_MAKE_IP, 
+      </if>
+      <if test="logMakeHostName != null">
+        LOG_MAKE_HOST_NAME, 
+      </if>
+      <if test="logNote != null">
+        LOG_NOTE, 
+      </if>
+      <if test="logMakeDate != null">
+        LOG_MAKE_DATE, 
+      </if>
+      <if test="logMakeTime != null">
+        LOG_MAKE_TIME, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="recUpdUsrId != null">
+        REC_UPD_USR_ID, 
+      </if>
+      <if test="recCrtUsrId != null">
+        REC_CRT_USR_ID, 
+      </if>
+      <if test="recUpdTs != null">
+        REC_UPD_TS, 
+      </if>
+      <if test="recCrtTs != null">
+        REC_CRT_TS, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="logId != null">
+        #{logId,jdbcType=VARCHAR},
+      </if>
+      <if test="logStatus != null">
+        #{logStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="exeDate != null">
+        #{exeDate,jdbcType=VARCHAR},
+      </if>
+      <if test="batchId != null">
+        #{batchId,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceId != null">
+        #{serviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="logMakeIp != null">
+        #{logMakeIp,jdbcType=VARCHAR},
+      </if>
+      <if test="logMakeHostName != null">
+        #{logMakeHostName,jdbcType=VARCHAR},
+      </if>
+      <if test="logNote != null">
+        #{logNote,jdbcType=VARCHAR},
+      </if>
+      <if test="logMakeDate != null">
+        #{logMakeDate,jdbcType=VARCHAR},
+      </if>
+      <if test="logMakeTime != null">
+        #{logMakeTime,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="recUpdUsrId != null">
+        #{recUpdUsrId,jdbcType=VARCHAR},
+      </if>
+      <if test="recCrtUsrId != null">
+        #{recCrtUsrId,jdbcType=VARCHAR},
+      </if>
+      <if test="recUpdTs != null">
+        #{recUpdTs,jdbcType=VARCHAR},
+      </if>
+      <if test="recCrtTs != null">
+        #{recCrtTs,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:批量处理日志表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleLog">
+    insert into TBL_BATCH_HANDLE_LOG 
+    (LOG_ID, LOG_STATUS, EXE_DATE, BATCH_ID, SERVICE_ID, LOG_MAKE_IP, 
+      LOG_MAKE_HOST_NAME, LOG_NOTE, LOG_MAKE_DATE, LOG_MAKE_TIME, RESERVE1, RESERVE2, 
+      RESERVE3, RESERVE4, RESERVE5, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS, 
+      REC_CRT_TS) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.logId,jdbcType=VARCHAR}, 
+      #{value.logStatus,jdbcType=VARCHAR}, 
+      #{value.exeDate,jdbcType=VARCHAR}, 
+      #{value.batchId,jdbcType=VARCHAR}, 
+      #{value.serviceId,jdbcType=VARCHAR}, 
+      #{value.logMakeIp,jdbcType=VARCHAR}, 
+      #{value.logMakeHostName,jdbcType=VARCHAR}, 
+      #{value.logNote,jdbcType=VARCHAR}, 
+      #{value.logMakeDate,jdbcType=VARCHAR}, 
+      #{value.logMakeTime,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.recUpdUsrId,jdbcType=VARCHAR}, 
+      #{value.recCrtUsrId,jdbcType=VARCHAR}, 
+      #{value.recUpdTs,jdbcType=VARCHAR}, 
+      #{value.recCrtTs,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:批量处理日志表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleLog">
+    update TBL_BATCH_HANDLE_LOG 
+    <set>
+      <if test="logStatus != null">
+        LOG_STATUS = #{logStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="exeDate != null">
+        EXE_DATE = #{exeDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchId != null">
+        BATCH_ID = #{batchId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceId != null">
+        SERVICE_ID = #{serviceId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="logMakeIp != null">
+        LOG_MAKE_IP = #{logMakeIp,jdbcType=VARCHAR}, 
+      </if>
+      <if test="logMakeHostName != null">
+        LOG_MAKE_HOST_NAME = #{logMakeHostName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="logNote != null">
+        LOG_NOTE = #{logNote,jdbcType=VARCHAR}, 
+      </if>
+      <if test="logMakeDate != null">
+        LOG_MAKE_DATE = #{logMakeDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="logMakeTime != null">
+        LOG_MAKE_TIME = #{logMakeTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recUpdUsrId != null">
+        REC_UPD_USR_ID = #{recUpdUsrId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recCrtUsrId != null">
+        REC_CRT_USR_ID = #{recCrtUsrId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recUpdTs != null">
+        REC_UPD_TS = #{recUpdTs,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recCrtTs != null">
+        REC_CRT_TS = #{recCrtTs,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:批量处理日志表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleLog">
+    update TBL_BATCH_HANDLE_LOG 
+    set LOG_STATUS = #{logStatus,jdbcType=VARCHAR}, 
+      EXE_DATE = #{exeDate,jdbcType=VARCHAR}, 
+      BATCH_ID = #{batchId,jdbcType=VARCHAR}, 
+      SERVICE_ID = #{serviceId,jdbcType=VARCHAR}, 
+      LOG_MAKE_IP = #{logMakeIp,jdbcType=VARCHAR}, 
+      LOG_MAKE_HOST_NAME = #{logMakeHostName,jdbcType=VARCHAR}, 
+      LOG_NOTE = #{logNote,jdbcType=VARCHAR}, 
+      LOG_MAKE_DATE = #{logMakeDate,jdbcType=VARCHAR}, 
+      LOG_MAKE_TIME = #{logMakeTime,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      REC_UPD_USR_ID = #{recUpdUsrId,jdbcType=VARCHAR}, 
+      REC_CRT_USR_ID = #{recCrtUsrId,jdbcType=VARCHAR}, 
+      REC_UPD_TS = #{recUpdTs,jdbcType=VARCHAR}, 
+      REC_CRT_TS = #{recCrtTs,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </update>
+</mapper>

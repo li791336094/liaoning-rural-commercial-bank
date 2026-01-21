@@ -1,0 +1,35 @@
+api:
+  esb:
+    param: #参数
+      sample: sample #样例
+      sysName: MSHOP0 #系统名称
+      requestIpN: 3.2.31.118_3.2.31.167_3.2.31.156_3.2.16.220_3.2.10.118_127.0.0.1_3.1.13.19_3.1.13.200_3.1.12.201_3.1.15.199_3.1.15.200_3.1.15.235_3.1.15.236_3.1.17.31_3.1.17.32_3.1.17.33_3.1.17.34_3.1.17.35_3.1.17.36_3.1.17.37_3.1.15.236_3.1.17.42_3.1.17.43_3.1.17.44_3.2.6.189_3.1.18.189 #请求IP白名单
+      respCode: errorCode #应答码
+      respMsg: errorMsg #应答内容
+      mchntNo: 454NXKJ00010001 #金信微金融小程序商户号
+      appId: wx5ed9509878f7f9a8 #微信APPID
+    qRCodeInfo: #二维码信息
+      qRCodePath: /home/appuser/mshop/file/qRCodeInfo #二维码路径
+      rtimeTakenm: rtimeTakenm #实时取号
+      rtimeTakenmFormat: png #实时取号格式
+      rtimeTakenmIdent: update #实时取号标识
+      rtCodeWidth: 700 #二维码宽度
+      rtCodeHeight: 700 #二维码高度
+      rtTempPath: /home/appuser/mshop/file/qRCodeInfo/tempPath/ # #临时路径
+      rtLogoPathFileName: /home/appuser/mshop/file/LnrccLogo.png #logo路径文件名
+      rtLogoPathFileNameLnrcb: /home/appuser/mshop/file/LnrcbLogo.png #总行logo路径文件名
+      rtGeneralQRCodeAddr: https://mstore.lnrcb.cn:8446/mstore-web/code/rtimeTakenm/?data= #普通二维码地址
+    marketQRCodeInfo: #营销二维码信息
+      codeWidth: 700 #二维码宽度
+      codeHeight: 700 #二维码高度
+      tempPath: /home/appuser/mshop/file/qRCodeInfo/tempPath/ # #临时路径
+      logoPathFileName: /home/appuser/mshop/file/LnrccLogo.png #logo路径文件名
+      logoPathFileNameLnrcb: /home/appuser/mshop/file/LnrcbLogo.png #总行logo路径文件名
+      generalQRCodeAddr: https://mstore.lnrcb.cn:8446/mstore-web/code/questionnaire/?data= #普通二维码地址
+      appletAddr: myPackagesA/pages/questionnaire/questionnaire?ID= #小程序地址
+      generalQRCodeFormat: png #普通二维码格式
+      originalId: gh_93b667654a30 #原始ID
+      infoUrl: /myPackagesB/pages/web_view/index #小程序公共URL（uat环境）
+    mobileBank: #手机银行获取直营经理二维码
+      custMngId: 1730850843899106070 #专属客户经理号Id,用来统计手机银行渠道的
+      channNo: mobileBank

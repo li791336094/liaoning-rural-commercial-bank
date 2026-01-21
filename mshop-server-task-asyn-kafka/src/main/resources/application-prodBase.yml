@@ -1,0 +1,48 @@
+server: 
+  port: 12502
+dubbo: 
+  registry: 
+    address: zookeeper://6.1.18.84:2181?backup=6.1.18.85:2181,6.1.18.86:2181
+  application: 
+    # 服务名称
+    name: ${spring.application.name}
+  consumer: 
+    filter: dubboConsumerFilter 
+  provider: 
+    filter: dubboProviderFilter 
+  protocol: 
+    name: dubbo
+    port: 22502
+    threads: 2000 #业务线程池大小(固定大小)
+    threadpool: cached #线程池类型修改(dubbo 默认是fixed，固定线程)
+    actives: 10000 #每服务消费者每服务每方法最大并发调用数0表示不限制
+    loadbalance: leastactive #负载均衡策略，可选值：random,roundrobin,leastactive，分别表示：随机，轮循，最少活跃调用
+    timeout: 120000 #远程服务调用超时时间(毫秒)
+spring:
+  kafka:
+    bootstrap-servers: 6.1.18.79:9092,6.1.18.80:9092,6.1.18.81:9092
+    consumer:
+      auto-commit-interval: 1S # 自动提交的时间间隔 在spring boot 2.X 版本中这里采用的是值的类型为Duration 需要符合特定的格式，如1S,1M,2H,5D
+      auto-offset-reset: earliest # 该属性指定了消费者在读取一个没有偏移量的分区或者偏移量无效的情况下该作何处理： latest（默认值）在偏移量无效的情况下，消费者将从最新的记录开始读取数据（在消费者启动之后生成的记录） earliest ：在偏移量无效的情况下，消费者将从起始位置读取分区的记录
+      enable-auto-commit: false #是否自动提交偏移量，默认值是true,为了避免出现重复数据和数据丢失，可以把它设置为false,然后手动提交偏移量
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer #键的反序列化方式
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer #值的反序列化方式
+      session-timeout: 15S #客户端超时时间单位秒
+      heartbeat-interval: 5S #心跳间隔时间单位秒
+    listener:
+      concurrency: 8 #在侦听器容器中运行的线程数。
+      ack-mode: manual_immediate #listner负责ack，每调用一次，就立即commit
+      missing-topics-fatal: false
+logback: 
+  # 非开发环境是否开启控制台日志
+  enableConsoleLogWhenNotInDev: true
+  #**日志文件存放目录，目录后面无需再加"/"。备注如果这项不配置，则不输出日志文件
+  path: ./..
+  # 日志最大的历史 90天
+  maxHistory: 90
+  # 日志级别排序(由低到高)：OFF、FATAL、ERROR、WARN、INFO、DEBUG、TRACE、ALL
+  level: 
+    root: WARN
+endpoints:
+  jmx:
+    enabled: false #禁用jmx

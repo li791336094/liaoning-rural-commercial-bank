@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblWechatQuestionMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblWechatQuestion">
+    <result column="KEY_ID" jdbcType="VARCHAR" property="keyId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="PHONE" jdbcType="VARCHAR" property="phone"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    KEY_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, PHONE, RESERVE1, RESERVE2,
+    RESERVE3, RESERVE4, RESERVE5, CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- 查询:微信调查问卷表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_WECHAT_QUESTION
+    where 1 = 1 
+      and KEY_ID = #{keyId,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 查询:微信调查问卷表-基础查询 -->
+  <select id="selectByOpenId"  parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from TBL_WECHAT_QUESTION
+    where 1 = 1
+    and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+  </select>
+
+
+  <!-- 查询:微信调查问卷表-基础查询 -->
+  <select id="selectByPhone"  parameterType="java.lang.String" resultMap="BaseResultMap">
+    select
+    <include refid="Base_Column_List" />
+    from TBL_WECHAT_QUESTION
+    where 1 = 1
+    and PHONE = #{phone,jdbcType=VARCHAR}
+  </select>
+
+  <!-- 删除:微信调查问卷表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_WECHAT_QUESTION
+    where 1 = 1 
+      and KEY_ID = #{keyId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:微信调查问卷表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatQuestion">
+    insert into TBL_WECHAT_QUESTION 
+    (KEY_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, PHONE, RESERVE1, RESERVE2, 
+      RESERVE3, RESERVE4, RESERVE5, CREATE_TIME, CREATE_USER) 
+    values (#{keyId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{phone,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:微信调查问卷表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatQuestion">
+    insert into TBL_WECHAT_QUESTION 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="keyId != null">
+        KEY_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="phone != null">
+        PHONE, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="keyId != null">
+        #{keyId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:微信调查问卷表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatQuestion">
+    insert into TBL_WECHAT_QUESTION 
+    (KEY_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, PHONE, RESERVE1, RESERVE2, 
+      RESERVE3, RESERVE4, RESERVE5, CREATE_TIME, CREATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.keyId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.phone,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:微信调查问卷表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatQuestion">
+    update TBL_WECHAT_QUESTION 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phone != null">
+        PHONE = #{phone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and KEY_ID = #{keyId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:微信调查问卷表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatQuestion">
+    update TBL_WECHAT_QUESTION 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      PHONE = #{phone,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and KEY_ID = #{keyId,jdbcType=VARCHAR}
+  </update>
+</mapper>

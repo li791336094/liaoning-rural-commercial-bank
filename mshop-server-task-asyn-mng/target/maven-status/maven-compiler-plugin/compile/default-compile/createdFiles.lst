@@ -1,0 +1,8 @@
+com\cn\lnrcc\mshop\main\MshopTaskAsynMngMain.class
+com\cn\lnrcc\mshop\config\AsynMngConfig.class
+com\cn\lnrcc\mshop\task\asyn\mng\MshopAsynMngDelBakTask.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\task\MshopCommonTask.class
+com\cn\lnrcc\mshop\task\asyn\mng\MshopAsynMngCommonTask.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class
+com\cn\lnrcc\mshop\task\asyn\MshopAsynCommonTask.class

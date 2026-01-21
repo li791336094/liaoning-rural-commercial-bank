@@ -1,0 +1,14 @@
+service:
+  comprs:
+    mng:
+      param: #参数
+        sample: sample #样例
+      liveup: #实时取号
+        coreOrgCheck: 1 #是否开启机构签到校验 0-开启 1-不开启
+        outletsDobusiStartTime: '074000' #网点营业开始时间
+        outletsDobusiEndTime: '170000' #网点营业结束时间
+        custDeviceId: S01 #客户设备ID
+        custMngDeviceId: S02 #客户经理设备ID
+        custSubsActivateDeviceId: S03 #客户预约激活设备ID
+      wmp: #个人财富系统
+        nmetalImgAddr: http://fnclife.lnrcb.cn:8901/fnclife-clt-api/file/wmp/comm/showimg?prod_doc_url= #贵金属图片地址

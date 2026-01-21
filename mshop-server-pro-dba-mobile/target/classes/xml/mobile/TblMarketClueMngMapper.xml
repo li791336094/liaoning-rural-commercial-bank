@@ -1,0 +1,1024 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblMarketClueMngMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMng">
+    <result column="CLUE_ID" jdbcType="VARCHAR" property="clueId"/>
+    <result column="CLUE_ORIGIN_CHANNEL" jdbcType="VARCHAR" property="clueOriginChannel"/>
+    <result column="CLUE_TYPE" jdbcType="VARCHAR" property="clueType"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="WECHAT_UNION_ID" jdbcType="VARCHAR" property="wechatUnionId"/>
+    <result column="CUST_SNAME" jdbcType="VARCHAR" property="custSname"/>
+    <result column="PHONE" jdbcType="VARCHAR" property="phone"/>
+    <result column="CERT_NO" jdbcType="VARCHAR" property="certNo"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="ARTIF_CODE" jdbcType="VARCHAR" property="artifCode"/>
+    <result column="CUST_MNG" jdbcType="VARCHAR" property="custMng"/>
+    <result column="BELONG_ORG" jdbcType="VARCHAR" property="belongOrg"/>
+    <result column="CLUE_STATUS" jdbcType="VARCHAR" property="clueStatus"/>
+    <result column="CLUE_DATE" jdbcType="VARCHAR" property="clueDate"/>
+    <result column="COLLECT_DATE" jdbcType="VARCHAR" property="collectDate"/>
+    <result column="FINISH_HANDLE_DATE" jdbcType="VARCHAR" property="finishHandleDate"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="RESERVE6" jdbcType="VARCHAR" property="reserve6"/>
+    <result column="RESERVE7" jdbcType="VARCHAR" property="reserve7"/>
+    <result column="RESERVE8" jdbcType="VARCHAR" property="reserve8"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+    <result column="UPDATE_TIME" jdbcType="VARCHAR" property="updateTime"/>
+    <result column="UPDATE_USER" jdbcType="VARCHAR" property="updateUser"/>
+  </resultMap>
+  <!-- 返回值:中间件实体数据块返回值 -->
+  <resultMap id="ResultMapWithBLOBs" extends="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMngWithBLOBs">
+    <result column="CUST_MNG_LIST" jdbcType="CLOB" property="custMngList"/>
+    <result column="CUST_CLUE_TAG" jdbcType="CLOB" property="custClueTag"/>
+    <result column="RESERVE9" jdbcType="CLOB" property="reserve9"/>
+    <result column="RESERVE10" jdbcType="CLOB" property="reserve10"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    CLUE_ID, CLUE_ORIGIN_CHANNEL, CLUE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, WECHAT_UNION_ID,
+    CUST_SNAME, PHONE, CERT_NO, OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE,
+    CUST_MNG, BELONG_ORG, CLUE_STATUS, CLUE_DATE, COLLECT_DATE, FINISH_HANDLE_DATE,
+    RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5, RESERVE6,
+    RESERVE7, RESERVE8, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER
+  </sql>
+  <!-- SQL:中间件实体数据块SQL -->
+  <sql id="Blob_Column_List">
+    CUST_MNG_LIST, CUST_CLUE_TAG, RESERVE9, RESERVE10
+  </sql>
+  <!-- 查询:营销线索管理表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from TBL_MARKET_CLUE_MNG
+    where 1 = 1 
+      and CLUE_ID = #{clueId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:营销线索管理表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_MARKET_CLUE_MNG
+    where 1 = 1 
+      and CLUE_ID = #{clueId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:营销线索管理表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMngWithBLOBs">
+    insert into TBL_MARKET_CLUE_MNG 
+    (CLUE_ID, CLUE_ORIGIN_CHANNEL, CLUE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, WECHAT_UNION_ID, 
+      CUST_SNAME, PHONE, CERT_NO, OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, 
+      CUST_MNG, BELONG_ORG, CLUE_STATUS, CLUE_DATE, COLLECT_DATE, FINISH_HANDLE_DATE, 
+      RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5, RESERVE6, 
+      RESERVE7, RESERVE8, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER, 
+      CUST_MNG_LIST, CUST_CLUE_TAG, RESERVE9, RESERVE10) 
+    values (#{clueId,jdbcType=VARCHAR}, 
+      #{clueOriginChannel,jdbcType=VARCHAR}, 
+      #{clueType,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{wechatUnionId,jdbcType=VARCHAR}, 
+      #{custSname,jdbcType=VARCHAR}, 
+      #{phone,jdbcType=VARCHAR}, 
+      #{certNo,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{artifCode,jdbcType=VARCHAR}, 
+      #{custMng,jdbcType=VARCHAR}, 
+      #{belongOrg,jdbcType=VARCHAR}, 
+      #{clueStatus,jdbcType=VARCHAR}, 
+      #{clueDate,jdbcType=VARCHAR}, 
+      #{collectDate,jdbcType=VARCHAR}, 
+      #{finishHandleDate,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{reserve6,jdbcType=VARCHAR}, 
+      #{reserve7,jdbcType=VARCHAR}, 
+      #{reserve8,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, 
+      #{updateUser,jdbcType=VARCHAR}, 
+      #{custMngList,jdbcType=CLOB}, 
+      #{custClueTag,jdbcType=CLOB}, 
+      #{reserve9,jdbcType=CLOB}, 
+      #{reserve10,jdbcType=CLOB}) 
+  </insert>
+  <!-- 插入:营销线索管理表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMngWithBLOBs">
+    insert into TBL_MARKET_CLUE_MNG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="clueId != null">
+        CLUE_ID, 
+      </if>
+      <if test="clueOriginChannel != null">
+        CLUE_ORIGIN_CHANNEL, 
+      </if>
+      <if test="clueType != null">
+        CLUE_TYPE, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="wechatUnionId != null">
+        WECHAT_UNION_ID, 
+      </if>
+      <if test="custSname != null">
+        CUST_SNAME, 
+      </if>
+      <if test="phone != null">
+        PHONE, 
+      </if>
+      <if test="certNo != null">
+        CERT_NO, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE, 
+      </if>
+      <if test="custMng != null">
+        CUST_MNG, 
+      </if>
+      <if test="belongOrg != null">
+        BELONG_ORG, 
+      </if>
+      <if test="clueStatus != null">
+        CLUE_STATUS, 
+      </if>
+      <if test="clueDate != null">
+        CLUE_DATE, 
+      </if>
+      <if test="collectDate != null">
+        COLLECT_DATE, 
+      </if>
+      <if test="finishHandleDate != null">
+        FINISH_HANDLE_DATE, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="reserve6 != null">
+        RESERVE6, 
+      </if>
+      <if test="reserve7 != null">
+        RESERVE7, 
+      </if>
+      <if test="reserve8 != null">
+        RESERVE8, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER, 
+      </if>
+      <if test="custMngList != null">
+        CUST_MNG_LIST, 
+      </if>
+      <if test="custClueTag != null">
+        CUST_CLUE_TAG, 
+      </if>
+      <if test="reserve9 != null">
+        RESERVE9, 
+      </if>
+      <if test="reserve10 != null">
+        RESERVE10, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="clueId != null">
+        #{clueId,jdbcType=VARCHAR},
+      </if>
+      <if test="clueOriginChannel != null">
+        #{clueOriginChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="clueType != null">
+        #{clueType,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatUnionId != null">
+        #{wechatUnionId,jdbcType=VARCHAR},
+      </if>
+      <if test="custSname != null">
+        #{custSname,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="certNo != null">
+        #{certNo,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifCode != null">
+        #{artifCode,jdbcType=VARCHAR},
+      </if>
+      <if test="custMng != null">
+        #{custMng,jdbcType=VARCHAR},
+      </if>
+      <if test="belongOrg != null">
+        #{belongOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="clueStatus != null">
+        #{clueStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="clueDate != null">
+        #{clueDate,jdbcType=VARCHAR},
+      </if>
+      <if test="collectDate != null">
+        #{collectDate,jdbcType=VARCHAR},
+      </if>
+      <if test="finishHandleDate != null">
+        #{finishHandleDate,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve6 != null">
+        #{reserve6,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve7 != null">
+        #{reserve7,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve8 != null">
+        #{reserve8,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateUser != null">
+        #{updateUser,jdbcType=VARCHAR},
+      </if>
+      <if test="custMngList != null">
+        #{custMngList,jdbcType=CLOB},
+      </if>
+      <if test="custClueTag != null">
+        #{custClueTag,jdbcType=CLOB},
+      </if>
+      <if test="reserve9 != null">
+        #{reserve9,jdbcType=CLOB},
+      </if>
+      <if test="reserve10 != null">
+        #{reserve10,jdbcType=CLOB},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:营销线索管理表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMngWithBLOBs">
+    insert into TBL_MARKET_CLUE_MNG 
+    (CLUE_ID, CLUE_ORIGIN_CHANNEL, CLUE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, WECHAT_UNION_ID, 
+      CUST_SNAME, PHONE, CERT_NO, OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, 
+      CUST_MNG, BELONG_ORG, CLUE_STATUS, CLUE_DATE, COLLECT_DATE, FINISH_HANDLE_DATE, 
+      RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5, RESERVE6, 
+      RESERVE7, RESERVE8, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER, 
+      CUST_MNG_LIST, CUST_CLUE_TAG, RESERVE9, RESERVE10) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.clueId,jdbcType=VARCHAR}, 
+      #{value.clueOriginChannel,jdbcType=VARCHAR}, 
+      #{value.clueType,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.wechatUnionId,jdbcType=VARCHAR}, 
+      #{value.custSname,jdbcType=VARCHAR}, 
+      #{value.phone,jdbcType=VARCHAR}, 
+      #{value.certNo,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.artifCode,jdbcType=VARCHAR}, 
+      #{value.custMng,jdbcType=VARCHAR}, 
+      #{value.belongOrg,jdbcType=VARCHAR}, 
+      #{value.clueStatus,jdbcType=VARCHAR}, 
+      #{value.clueDate,jdbcType=VARCHAR}, 
+      #{value.collectDate,jdbcType=VARCHAR}, 
+      #{value.finishHandleDate,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.reserve6,jdbcType=VARCHAR}, 
+      #{value.reserve7,jdbcType=VARCHAR}, 
+      #{value.reserve8,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.updateTime,jdbcType=VARCHAR}, 
+      #{value.updateUser,jdbcType=VARCHAR}, 
+      #{value.custMngList,jdbcType=CLOB}, 
+      #{value.custClueTag,jdbcType=CLOB}, 
+      #{value.reserve9,jdbcType=CLOB}, 
+      #{value.reserve10,jdbcType=CLOB}) 
+    </foreach >
+  </insert>
+  <!-- 更新:营销线索管理表-基础更新-数据块实体-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMngWithBLOBs">
+    update TBL_MARKET_CLUE_MNG 
+    <set>
+      <if test="clueOriginChannel != null">
+        CLUE_ORIGIN_CHANNEL = #{clueOriginChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueType != null">
+        CLUE_TYPE = #{clueType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatUnionId != null">
+        WECHAT_UNION_ID = #{wechatUnionId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custSname != null">
+        CUST_SNAME = #{custSname,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phone != null">
+        PHONE = #{phone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="certNo != null">
+        CERT_NO = #{certNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMng != null">
+        CUST_MNG = #{custMng,jdbcType=VARCHAR}, 
+      </if>
+      <if test="belongOrg != null">
+        BELONG_ORG = #{belongOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueStatus != null">
+        CLUE_STATUS = #{clueStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueDate != null">
+        CLUE_DATE = #{clueDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="collectDate != null">
+        COLLECT_DATE = #{collectDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="finishHandleDate != null">
+        FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve6 != null">
+        RESERVE6 = #{reserve6,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve7 != null">
+        RESERVE7 = #{reserve7,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve8 != null">
+        RESERVE8 = #{reserve8,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMngList != null">
+        CUST_MNG_LIST = #{custMngList,jdbcType=CLOB}, 
+      </if>
+      <if test="custClueTag != null">
+        CUST_CLUE_TAG = #{custClueTag,jdbcType=CLOB}, 
+      </if>
+      <if test="reserve9 != null">
+        RESERVE9 = #{reserve9,jdbcType=CLOB}, 
+      </if>
+      <if test="reserve10 != null">
+        RESERVE10 = #{reserve10,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and CLUE_ID = #{clueId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:营销线索管理表-基础更新-数据块实体 -->
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMngWithBLOBs">
+    update TBL_MARKET_CLUE_MNG 
+    set CLUE_ORIGIN_CHANNEL = #{clueOriginChannel,jdbcType=VARCHAR}, 
+      CLUE_TYPE = #{clueType,jdbcType=VARCHAR}, 
+      WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      WECHAT_UNION_ID = #{wechatUnionId,jdbcType=VARCHAR}, 
+      CUST_SNAME = #{custSname,jdbcType=VARCHAR}, 
+      PHONE = #{phone,jdbcType=VARCHAR}, 
+      CERT_NO = #{certNo,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      CUST_MNG = #{custMng,jdbcType=VARCHAR}, 
+      BELONG_ORG = #{belongOrg,jdbcType=VARCHAR}, 
+      CLUE_STATUS = #{clueStatus,jdbcType=VARCHAR}, 
+      CLUE_DATE = #{clueDate,jdbcType=VARCHAR}, 
+      COLLECT_DATE = #{collectDate,jdbcType=VARCHAR}, 
+      FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      RESERVE6 = #{reserve6,jdbcType=VARCHAR}, 
+      RESERVE7 = #{reserve7,jdbcType=VARCHAR}, 
+      RESERVE8 = #{reserve8,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      CUST_MNG_LIST = #{custMngList,jdbcType=CLOB}, 
+      CUST_CLUE_TAG = #{custClueTag,jdbcType=CLOB}, 
+      RESERVE9 = #{reserve9,jdbcType=CLOB}, 
+      RESERVE10 = #{reserve10,jdbcType=CLOB} 
+    where 1 = 1 
+      and CLUE_ID = #{clueId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:营销线索管理表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueMng">
+    update TBL_MARKET_CLUE_MNG 
+    set CLUE_ORIGIN_CHANNEL = #{clueOriginChannel,jdbcType=VARCHAR}, 
+      CLUE_TYPE = #{clueType,jdbcType=VARCHAR}, 
+      WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      WECHAT_UNION_ID = #{wechatUnionId,jdbcType=VARCHAR}, 
+      CUST_SNAME = #{custSname,jdbcType=VARCHAR}, 
+      PHONE = #{phone,jdbcType=VARCHAR}, 
+      CERT_NO = #{certNo,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      CUST_MNG = #{custMng,jdbcType=VARCHAR}, 
+      BELONG_ORG = #{belongOrg,jdbcType=VARCHAR}, 
+      CLUE_STATUS = #{clueStatus,jdbcType=VARCHAR}, 
+      CLUE_DATE = #{clueDate,jdbcType=VARCHAR}, 
+      COLLECT_DATE = #{collectDate,jdbcType=VARCHAR}, 
+      FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      RESERVE6 = #{reserve6,jdbcType=VARCHAR}, 
+      RESERVE7 = #{reserve7,jdbcType=VARCHAR}, 
+      RESERVE8 = #{reserve8,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and CLUE_ID = #{clueId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:营销线索管理表-查询营销线索列表总条数 -->
+  <select id="selectMarketClueListCount" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      count(1) as totalCount  
+    from TBL_MARKET_CLUE_MNG t 
+    where 1 = 1 
+      and t.ARTIF_ORG is not null 
+      and t.ARTIF_ORG != '' 
+      and (t.CUST_MNG = #{custMng,jdbcType=VARCHAR} 
+        <if test="artifOrg != null"> 
+        or ( ( t.CUST_MNG is null or t.CUST_MNG = '' ) 
+          and ( t.OUTLETS_ORG is null or t.OUTLETS_ORG = '' ) 
+          and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} ) 
+        </if>
+        <if test="outletsOrg != null and artifOrg != null"> 
+        or ( ( t.CUST_MNG is null or t.CUST_MNG = '' ) 
+          and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+          and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}  )  
+        </if>      
+        ) 
+      <if test="custSname != null"> 
+     	 and t.CUST_SNAME like #{custSname,jdbcType=VARCHAR} 
+      </if>
+      <if test="phoneIdent != null"> 
+     	 and ( t.PHONE is not null and t.PHONE != '' ) 
+      </if>
+      <if test="phone != null"> 
+     	 and t.PHONE like #{phone,jdbcType=VARCHAR} 
+      </if>
+      <if test="certNo != null"> 
+     	 and t.CERT_NO like #{certNo,jdbcType=VARCHAR} 
+      </if>
+      <if test="clueStatus != null"> 
+     	 and t.CLUE_STATUS = #{clueStatus,jdbcType=VARCHAR} 
+      </if>
+      <if test="clueStatus == null"> 
+     	 and t.CLUE_STATUS in (2,3) 
+      </if>
+      <if test="clueDate != null"> 
+     	 and t.CLUE_DATE = #{clueDate,jdbcType=VARCHAR} 
+      </if>
+      <if test="collectDate != null"> 
+     	 and t.COLLECT_DATE = #{collectDate,jdbcType=VARCHAR} 
+      </if>
+      <if test="finishHandleDate != null"> 
+     	 and t.FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR} 
+      </if> 
+  </select>
+  <!-- 查询:营销线索管理表-查询营销线索列表 -->
+  <select id="selectMarketClueList" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.CLUE_ID as clueId, 
+      t2.CONST_NAME as clueOriginChannel, 
+      concat(t.CLUE_TYPE, '-', t1.CONST_NAME) as clueType, 
+      t.CUST_SNAME as custSname, 
+      t.PHONE as phone, 
+      t.CLUE_STATUS as clueStatus, 
+      t.CLUE_DATE as clueDate, 
+      t.COLLECT_DATE as collectDate, 
+      t.FINISH_HANDLE_DATE as finishHandleDate 
+    from TBL_MARKET_CLUE_MNG t 
+    left join TBL_COMMON_CODE_VALUE t1 on 
+      t1.APP_ID = 'MSHOP' 
+      and t1.TYPE_DIFF = '1006' 
+      and t1.CONST_ID = t.CLUE_TYPE 
+    left join TBL_COMMON_CODE_VALUE t2 on 
+      t2.APP_ID = 'MSHOP' 
+      and t2.TYPE_DIFF = '1011' 
+      and t2.CONST_ID = t.CLUE_ORIGIN_CHANNEL 
+    where 1 = 1 
+      and t.ARTIF_ORG is not null 
+      and t.ARTIF_ORG != '' 
+      and (t.CUST_MNG = #{custMng,jdbcType=VARCHAR} 
+        <if test="artifOrg != null"> 
+        or ( ( t.CUST_MNG is null or t.CUST_MNG = '' ) 
+          and ( t.OUTLETS_ORG is null or t.OUTLETS_ORG = '' ) 
+          and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} ) 
+        </if>
+        <if test="outletsOrg != null and artifOrg != null"> 
+        or ( ( t.CUST_MNG is null or t.CUST_MNG = '' ) 
+          and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+          and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}  )  
+        </if>      
+        ) 
+      <if test="custSname != null"> 
+     	 and t.CUST_SNAME like #{custSname,jdbcType=VARCHAR} 
+      </if>
+      <if test="phoneIdent != null"> 
+     	 and ( t.PHONE is not null and t.PHONE != '' ) 
+      </if>
+      <if test="phone != null"> 
+     	 and t.PHONE like #{phone,jdbcType=VARCHAR} 
+      </if>
+      <if test="certNo != null"> 
+     	 and t.CERT_NO like #{certNo,jdbcType=VARCHAR} 
+      </if>
+      <if test="clueStatus != null"> 
+     	 and t.CLUE_STATUS = #{clueStatus,jdbcType=VARCHAR} 
+      </if>
+      <if test="clueStatus == null"> 
+     	 and t.CLUE_STATUS in (2,3) 
+      </if>
+      <if test="clueDate != null"> 
+     	 and t.CLUE_DATE = #{clueDate,jdbcType=VARCHAR} 
+      </if>
+      <if test="collectDate != null"> 
+     	 and t.COLLECT_DATE = #{collectDate,jdbcType=VARCHAR} 
+      </if>
+      <if test="finishHandleDate != null"> 
+     	 and t.FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR} 
+      </if> 
+    order by t.CLUE_ID desc 
+    limit #{startLine,jdbcType=BIGINT}, #{pageSize,jdbcType=BIGINT} 
+  </select>
+  <!-- 更新:营销线索管理表-按状态和ID更新-数据块实体-null不更新 -->
+  <update id="updateSelectiveByPrimaryKeyAndStatus" parameterType="java.util.Map">
+    update TBL_MARKET_CLUE_MNG 
+    <set>
+      <if test="clueOriginChannel != null">
+        CLUE_ORIGIN_CHANNEL = #{clueOriginChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueType != null">
+        CLUE_TYPE = #{clueType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatUnionId != null">
+        WECHAT_UNION_ID = #{wechatUnionId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custSname != null">
+        CUST_SNAME = #{custSname,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phone != null">
+        PHONE = #{phone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="certNo != null">
+        CERT_NO = #{certNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMng != null">
+        CUST_MNG = #{custMng,jdbcType=VARCHAR}, 
+      </if>
+      <if test="belongOrg != null">
+        BELONG_ORG = #{belongOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueStatus != null">
+        CLUE_STATUS = #{clueStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueDate != null">
+        CLUE_DATE = #{clueDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="collectDate != null">
+        COLLECT_DATE = #{collectDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="finishHandleDate != null">
+        FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve6 != null">
+        RESERVE6 = #{reserve6,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve7 != null">
+        RESERVE7 = #{reserve7,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve8 != null">
+        RESERVE8 = #{reserve8,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMngList != null">
+        CUST_MNG_LIST = #{custMngList,jdbcType=CLOB}, 
+      </if>
+      <if test="custClueTag != null">
+        CUST_CLUE_TAG = #{custClueTag,jdbcType=CLOB}, 
+      </if>
+      <if test="reserve9 != null">
+        RESERVE9 = #{reserve9,jdbcType=CLOB}, 
+      </if>
+      <if test="reserve10 != null">
+        RESERVE10 = #{reserve10,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and CLUE_ID = #{clueId,jdbcType=VARCHAR}
+      <if test="clueStatusWhere != null">
+      and CLUE_STATUS = #{clueStatusWhere,jdbcType=VARCHAR} 
+      </if>
+  </update>
+    <!-- 查询:营销线索管理表-分组查询 -->
+  <select id="selectMarketClueTotalByGroup" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.CLUE_DATE as clueDate
+      <if test="clueOriginChannel != null">
+        , t.CLUE_ORIGIN_CHANNEL as clueOriginChannel 
+      </if>
+      <if test="clueStatus != null">
+        , t.CLUE_STATUS as clueStatus 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="marketStaff != null">
+        , t.CUST_MNG as marketStaff 
+      </if>
+      <if test="clueType != null">
+        , t.CLUE_TYPE as clueType 
+      </if>
+      , COUNT(1) as marketCount 
+    from TBL_MARKET_CLUE_MNG t 
+    where 1 = 1 
+      and t.CLUE_DATE = #{totalDate,jdbcType=VARCHAR} 
+    group by t.CLUE_DATE 
+      <if test="clueOriginChannel != null">
+        , t.CLUE_ORIGIN_CHANNEL
+      </if>
+      <if test="clueStatus != null">
+        , t.CLUE_STATUS
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.CUST_MNG 
+      </if>
+      <if test="clueType != null">
+        , t.CLUE_TYPE 
+      </if>
+    order by t.CLUE_DATE
+      <if test="clueOriginChannel != null">
+        , t.CLUE_ORIGIN_CHANNEL
+      </if>
+      <if test="clueStatus != null">
+        , t.CLUE_STATUS
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.CUST_MNG 
+      </if>
+      <if test="clueType != null">
+        , t.CLUE_TYPE 
+      </if>
+  </select>
+  <!-- 营销线索量 create by 牟林	 -->
+  <select id="selectUserClueTotal" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.CLUE_DATE as clueDate, t.CLUE_TYPE as clueType
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG as custMngId 
+      </if>
+      , COUNT(1) as dateCount 
+    from TBL_MARKET_CLUE_MNG t 
+    where 1 = 1 
+      and t.CLUE_DATE = #{totalDate,jdbcType=VARCHAR} 
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="custMngId != null">
+        and t.CUST_MNG = #{custMngId,jdbcType=VARCHAR} 
+      </if>
+    group by t.CLUE_DATE, t.CLUE_TYPE
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG
+      </if>
+    order by t.CLUE_DATE, t.CLUE_TYPE 
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG
+      </if>
+  </select>
+  <!-- 查询:营销线索管理表数据-备份查询 -->
+  <select id="selectBackUpByRow" parameterType="java.util.Map" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from TBL_MARKET_CLUE_MNG 
+    where 1 = 1 
+      and FINISH_HANDLE_DATE = #{finishHandleDate,jdbcType=VARCHAR}
+    order by CLUE_ID desc 
+    limit #{startCount,jdbcType=BIGINT}, #{bakCount,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:营销线索管理表-根据日期删除 -->
+  <delete id="deleteMarketClueMngByTotalDate" parameterType="java.util.Map">
+    delete from TBL_MARKET_CLUE_MNG 
+    where 1 = 1 
+      and FINISH_HANDLE_DATE = #{totalDate,jdbcType=VARCHAR} 
+    limit #{delCount,jdbcType=BIGINT}
+  </delete>
+  <!-- 更新:营销线索管理表-性能优化 -->
+  <update id="updateMarketClueMngOptim">
+    optimize table TBL_MARKET_CLUE_MNG  
+  </update>
+    <!-- 查询:营销线索管理表-分组查询数字转型数据 -->
+  <select id="selectNumTransfDataTotalByGroup" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      <if test="clueDate != null">
+        t.CLUE_DATE as clueDate 
+      </if>
+      <if test="clueDate == null">
+        t.FINISH_HANDLE_DATE as clueDate 
+      </if>
+      <if test="wechatAppId0 != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="artifOrg0 != null">
+        , t.ARTIF_ORG as artifOrg 
+	    , t1.BRH_SHORTNAME as artifOrgName 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+	    , t2.BRH_SHORTNAME as outletsOrgName 
+      </if>
+      <if test="marketStaff != null">
+        , t.CUST_MNG as marketStaff 
+	    , t3.name as custMngName 
+      </if>
+      <if test="clueType != null">
+        , t.CLUE_TYPE as clueType 
+        , t4.CONST_NAME as clueTypeName 
+      </if>
+      <if test="clueOriginChannel != null">
+        , t.CLUE_ORIGIN_CHANNEL as clueOriginChannel 
+      </if>
+      , COUNT(1) as marketCount 
+    from TBL_MARKET_CLUE_MNG t 
+	<if test="artifOrg0 != null">
+	left join im_branch t1 on 
+	  t.ARTIF_ORG = t1.BRH_ID 
+    </if>
+	<if test="outletsOrg != null">
+	left join im_branch t2 on 
+	  t.OUTLETS_ORG = t2.BRH_ID 
+    </if>
+	<if test="marketStaff != null">
+	left join im_manager t3 on 
+	  t.CUST_MNG = t3.emp_no 
+    </if>
+	<if test="clueType != null">
+	left join TBL_COMMON_CODE_VALUE t4 on 
+	  t4.APP_ID = 'MSHOP' 
+	  and t4.TYPE_DIFF = '1006' 
+	  and t.CLUE_TYPE = t4.CONST_ID 
+    </if>
+    where 1 = 1 
+      <if test="wechatAppId != null">
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      </if>
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="clueDate != null">
+        and t.CLUE_DATE = #{totalDate,jdbcType=VARCHAR} 
+      </if>
+      <if test="clueDate == null">
+        and t.FINISH_HANDLE_DATE = #{totalDate,jdbcType=VARCHAR} 
+      </if>
+    group by 
+      <if test="clueDate != null">
+        t.CLUE_DATE 
+      </if>
+      <if test="clueDate == null">
+        t.FINISH_HANDLE_DATE 
+      </if>
+      <if test="wechatAppId0 != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg0 != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.CUST_MNG 
+      </if>
+      <if test="clueType != null">
+        , t.CLUE_TYPE 
+      </if>
+      <if test="clueOriginChannel != null">
+        , t.CLUE_ORIGIN_CHANNEL 
+      </if>
+    order by 
+      <if test="clueDate != null">
+        t.CLUE_DATE 
+      </if>
+      <if test="clueDate == null">
+        t.FINISH_HANDLE_DATE 
+      </if>
+      <if test="wechatAppId0 != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg0 != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.CUST_MNG 
+      </if>
+      <if test="clueType != null">
+        , t.CLUE_TYPE 
+      </if>
+      <if test="clueOriginChannel != null">
+        , t.CLUE_ORIGIN_CHANNEL 
+      </if>
+  </select>
+</mapper>

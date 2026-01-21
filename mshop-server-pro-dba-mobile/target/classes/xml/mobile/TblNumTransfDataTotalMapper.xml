@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblNumTransfDataTotalMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblNumTransfDataTotal">
+    <result column="TOTAL_ID" jdbcType="VARCHAR" property="totalId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="TOTAL_DATE" jdbcType="VARCHAR" property="totalDate"/>
+    <result column="TOTAL_CLASSIFY" jdbcType="VARCHAR" property="totalClassify"/>
+    <result column="ORIGIN_CHANNEL" jdbcType="VARCHAR" property="originChannel"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="CUST_MNG_ID" jdbcType="VARCHAR" property="custMngId"/>
+    <result column="TYPE_ID" jdbcType="VARCHAR" property="typeId"/>
+    <result column="TYPE_NAME" jdbcType="VARCHAR" property="typeName"/>
+    <result column="DAY_TOTAL_COUNT_1" jdbcType="VARCHAR" property="dayTotalCount1"/>
+    <result column="DAY_TOTAL_COUNT_2" jdbcType="VARCHAR" property="dayTotalCount2"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, TOTAL_CLASSIFY, ORIGIN_CHANNEL, ARTIF_ORG,
+    OUTLETS_ORG, CUST_MNG_ID, TYPE_ID, TYPE_NAME, DAY_TOTAL_COUNT_1, DAY_TOTAL_COUNT_2,
+    RESERVE1, RESERVE2, RESERVE3
+  </sql>
+  <!-- 查询:数字转型数据统计表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_NUM_TRANSF_DATA_TOTAL
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:数字转型数据统计表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_NUM_TRANSF_DATA_TOTAL
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:数字转型数据统计表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblNumTransfDataTotal">
+    insert into TBL_NUM_TRANSF_DATA_TOTAL 
+    (TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, TOTAL_CLASSIFY, ORIGIN_CHANNEL, ARTIF_ORG, 
+      OUTLETS_ORG, CUST_MNG_ID, TYPE_ID, TYPE_NAME, DAY_TOTAL_COUNT_1, DAY_TOTAL_COUNT_2, 
+      RESERVE1, RESERVE2, RESERVE3) 
+    values (#{totalId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{totalDate,jdbcType=VARCHAR}, 
+      #{totalClassify,jdbcType=VARCHAR}, 
+      #{originChannel,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{custMngId,jdbcType=VARCHAR}, 
+      #{typeId,jdbcType=VARCHAR}, 
+      #{typeName,jdbcType=VARCHAR}, 
+      #{dayTotalCount1,jdbcType=VARCHAR}, 
+      #{dayTotalCount2,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:数字转型数据统计表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblNumTransfDataTotal">
+    insert into TBL_NUM_TRANSF_DATA_TOTAL 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="totalId != null">
+        TOTAL_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="totalDate != null">
+        TOTAL_DATE, 
+      </if>
+      <if test="totalClassify != null">
+        TOTAL_CLASSIFY, 
+      </if>
+      <if test="originChannel != null">
+        ORIGIN_CHANNEL, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID, 
+      </if>
+      <if test="typeId != null">
+        TYPE_ID, 
+      </if>
+      <if test="typeName != null">
+        TYPE_NAME, 
+      </if>
+      <if test="dayTotalCount1 != null">
+        DAY_TOTAL_COUNT_1, 
+      </if>
+      <if test="dayTotalCount2 != null">
+        DAY_TOTAL_COUNT_2, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="totalId != null">
+        #{totalId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="totalDate != null">
+        #{totalDate,jdbcType=VARCHAR},
+      </if>
+      <if test="totalClassify != null">
+        #{totalClassify,jdbcType=VARCHAR},
+      </if>
+      <if test="originChannel != null">
+        #{originChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="custMngId != null">
+        #{custMngId,jdbcType=VARCHAR},
+      </if>
+      <if test="typeId != null">
+        #{typeId,jdbcType=VARCHAR},
+      </if>
+      <if test="typeName != null">
+        #{typeName,jdbcType=VARCHAR},
+      </if>
+      <if test="dayTotalCount1 != null">
+        #{dayTotalCount1,jdbcType=VARCHAR},
+      </if>
+      <if test="dayTotalCount2 != null">
+        #{dayTotalCount2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:数字转型数据统计表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblNumTransfDataTotal">
+    insert into TBL_NUM_TRANSF_DATA_TOTAL 
+    (TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, TOTAL_CLASSIFY, ORIGIN_CHANNEL, ARTIF_ORG, 
+      OUTLETS_ORG, CUST_MNG_ID, TYPE_ID, TYPE_NAME, DAY_TOTAL_COUNT_1, DAY_TOTAL_COUNT_2, 
+      RESERVE1, RESERVE2, RESERVE3) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.totalId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.totalDate,jdbcType=VARCHAR}, 
+      #{value.totalClassify,jdbcType=VARCHAR}, 
+      #{value.originChannel,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.custMngId,jdbcType=VARCHAR}, 
+      #{value.typeId,jdbcType=VARCHAR}, 
+      #{value.typeName,jdbcType=VARCHAR}, 
+      #{value.dayTotalCount1,jdbcType=VARCHAR}, 
+      #{value.dayTotalCount2,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:数字转型数据统计表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblNumTransfDataTotal">
+    update TBL_NUM_TRANSF_DATA_TOTAL 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="totalDate != null">
+        TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="totalClassify != null">
+        TOTAL_CLASSIFY = #{totalClassify,jdbcType=VARCHAR}, 
+      </if>
+      <if test="originChannel != null">
+        ORIGIN_CHANNEL = #{originChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="typeId != null">
+        TYPE_ID = #{typeId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="typeName != null">
+        TYPE_NAME = #{typeName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dayTotalCount1 != null">
+        DAY_TOTAL_COUNT_1 = #{dayTotalCount1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dayTotalCount2 != null">
+        DAY_TOTAL_COUNT_2 = #{dayTotalCount2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:数字转型数据统计表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblNumTransfDataTotal">
+    update TBL_NUM_TRANSF_DATA_TOTAL 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}, 
+      TOTAL_CLASSIFY = #{totalClassify,jdbcType=VARCHAR}, 
+      ORIGIN_CHANNEL = #{originChannel,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}, 
+      TYPE_ID = #{typeId,jdbcType=VARCHAR}, 
+      TYPE_NAME = #{typeName,jdbcType=VARCHAR}, 
+      DAY_TOTAL_COUNT_1 = #{dayTotalCount1,jdbcType=VARCHAR}, 
+      DAY_TOTAL_COUNT_2 = #{dayTotalCount2,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:数字转型数据统计表-统计日期查询 -->
+  <select id="selectCountByTotalDate" parameterType="java.util.Map" resultType="java.lang.Integer">
+    select 
+      count(1) as TOTAL_QRY_NUM 
+    from TBL_NUM_TRANSF_DATA_TOTAL 
+    where 1 = 1 
+      and TOTAL_DATE = #{totalDate,jdbcType=VARCHAR} 
+      and TOTAL_CLASSIFY = #{totalClassify,jdbcType=VARCHAR} 
+  </select>
+  <select id="selectNumTransfTotal" parameterType="java.util.Map" resultType="java.util.Map">
+	select t.TOTAL_DATE as totalDate 
+      <if test="wechatAppId != null">
+	  , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+	  <if test="artifOrg0 != null">
+	  , t.ARTIF_ORG as artifOrg 
+	  , t1.BRH_SHORTNAME as artifOrgName 
+      </if>
+	  <if test="outletsOrg != null">
+	  , t.OUTLETS_ORG as outletsOrg 
+	  , t1.BRH_SHORTNAME as outletsOrgName 
+      </if>
+      <if test="custMngId != null">
+	  , t.CUST_MNG_ID as custMngId 
+	  , t1.name as custMngName 
+      </if>
+	  <if test="typeName != null"> 
+	  , t.TYPE_NAME as typeName 
+	  </if>
+	  , sum(t.DAY_TOTAL_COUNT_1) as totalCount1 
+	  , sum(t.DAY_TOTAL_COUNT_2) as totalCount2 
+	from TBL_NUM_TRANSF_DATA_TOTAL t 
+	<if test="artifOrg0 != null">
+	left join im_branch t1 on 
+	  t.ARTIF_ORG = t1.BRH_ID 
+    </if>
+	<if test="outletsOrg != null">
+	left join im_branch t1 on 
+	  t.OUTLETS_ORG = t1.BRH_ID 
+    </if>
+	<if test="custMngId != null">
+	left join im_manager t1 on 
+	  t.CUST_MNG_ID = t1.emp_no 
+    </if>
+	where 1 = 1 
+	  and t.TOTAL_CLASSIFY = #{totalClassify,jdbcType=VARCHAR} 
+	  and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+	  <if test="artifOrg != null">
+	  and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}
+      </if>
+	  <if test="startDate != null">
+      and t.TOTAL_DATE &gt;= #{startDate,jdbcType=VARCHAR}
+      </if>
+	  <if test="totalDate != null"> 
+	  and t.TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}
+	  </if>
+	group by t.TOTAL_DATE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg0 != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+	  <if test="typeName != null"> 
+	    , t.TYPE_NAME 
+	  </if>
+    order by t.TOTAL_DATE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg0 != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+	  <if test="typeName != null"> 
+	    , t.TYPE_NAME 
+	  </if>
+  </select>
+</mapper>

@@ -1,0 +1,5 @@
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\main\MshopProPlugRedisMain.class
+com\cn\lnrcc\mshop\plug\redis\CacheService.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class
+com\cn\lnrcc\mshop\config\PlugRedisConfig.class

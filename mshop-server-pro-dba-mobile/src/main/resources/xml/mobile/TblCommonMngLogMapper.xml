@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblCommonMngLogMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLog">
+    <result column="LOG_ID" jdbcType="VARCHAR" property="logId"/>
+    <result column="LOG_DATE" jdbcType="VARCHAR" property="logDate"/>
+    <result column="OPR_MODE" jdbcType="VARCHAR" property="oprMode"/>
+    <result column="TBL_NAME" jdbcType="VARCHAR" property="tblName"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- 返回值:中间件实体数据块返回值 -->
+  <resultMap id="ResultMapWithBLOBs" extends="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLogWithBLOBs">
+    <result column="CHANGE_CONTENT" jdbcType="CLOB" property="changeContent"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    LOG_ID, LOG_DATE, OPR_MODE, TBL_NAME, WECHAT_APP_ID, WECHAT_OPEN_ID,
+    RESERVE1, RESERVE2, CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- SQL:中间件实体数据块SQL -->
+  <sql id="Blob_Column_List">
+    CHANGE_CONTENT
+  </sql>
+  <!-- 查询:通用管理日志表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from TBL_COMMON_MNG_LOG
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:通用管理日志表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_COMMON_MNG_LOG
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:通用管理日志表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLogWithBLOBs">
+    insert into TBL_COMMON_MNG_LOG 
+    (LOG_ID, LOG_DATE, OPR_MODE, TBL_NAME, WECHAT_APP_ID, WECHAT_OPEN_ID, 
+      RESERVE1, RESERVE2, CREATE_TIME, CREATE_USER, CHANGE_CONTENT) 
+    values (#{logId,jdbcType=VARCHAR}, 
+      #{logDate,jdbcType=VARCHAR}, 
+      #{oprMode,jdbcType=VARCHAR}, 
+      #{tblName,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{changeContent,jdbcType=CLOB}) 
+  </insert>
+  <!-- 插入:通用管理日志表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLogWithBLOBs">
+    insert into TBL_COMMON_MNG_LOG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="logId != null">
+        LOG_ID, 
+      </if>
+      <if test="logDate != null">
+        LOG_DATE, 
+      </if>
+      <if test="oprMode != null">
+        OPR_MODE, 
+      </if>
+      <if test="tblName != null">
+        TBL_NAME, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="changeContent != null">
+        CHANGE_CONTENT, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="logId != null">
+        #{logId,jdbcType=VARCHAR},
+      </if>
+      <if test="logDate != null">
+        #{logDate,jdbcType=VARCHAR},
+      </if>
+      <if test="oprMode != null">
+        #{oprMode,jdbcType=VARCHAR},
+      </if>
+      <if test="tblName != null">
+        #{tblName,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="changeContent != null">
+        #{changeContent,jdbcType=CLOB},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:通用管理日志表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLogWithBLOBs">
+    insert into TBL_COMMON_MNG_LOG 
+    (LOG_ID, LOG_DATE, OPR_MODE, TBL_NAME, WECHAT_APP_ID, WECHAT_OPEN_ID, 
+      RESERVE1, RESERVE2, CREATE_TIME, CREATE_USER, CHANGE_CONTENT) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.logId,jdbcType=VARCHAR}, 
+      #{value.logDate,jdbcType=VARCHAR}, 
+      #{value.oprMode,jdbcType=VARCHAR}, 
+      #{value.tblName,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.changeContent,jdbcType=CLOB}) 
+    </foreach >
+  </insert>
+  <!-- 更新:通用管理日志表-基础更新-数据块实体-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLogWithBLOBs">
+    update TBL_COMMON_MNG_LOG 
+    <set>
+      <if test="logDate != null">
+        LOG_DATE = #{logDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="oprMode != null">
+        OPR_MODE = #{oprMode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tblName != null">
+        TBL_NAME = #{tblName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="changeContent != null">
+        CHANGE_CONTENT = #{changeContent,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:通用管理日志表-基础更新-数据块实体 -->
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLogWithBLOBs">
+    update TBL_COMMON_MNG_LOG 
+    set LOG_DATE = #{logDate,jdbcType=VARCHAR}, 
+      OPR_MODE = #{oprMode,jdbcType=VARCHAR}, 
+      TBL_NAME = #{tblName,jdbcType=VARCHAR}, 
+      WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      CHANGE_CONTENT = #{changeContent,jdbcType=CLOB} 
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:通用管理日志表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCommonMngLog">
+    update TBL_COMMON_MNG_LOG 
+    set LOG_DATE = #{logDate,jdbcType=VARCHAR}, 
+      OPR_MODE = #{oprMode,jdbcType=VARCHAR}, 
+      TBL_NAME = #{tblName,jdbcType=VARCHAR}, 
+      WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and LOG_ID = #{logId,jdbcType=VARCHAR}
+  </update>
+</mapper>

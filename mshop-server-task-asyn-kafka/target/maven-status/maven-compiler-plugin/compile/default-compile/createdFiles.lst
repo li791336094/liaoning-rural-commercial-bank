@@ -1,0 +1,9 @@
+com\cn\lnrcc\mshop\task\asyn\kafka\MshopAsynKafkaInsideConTask.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\task\asyn\kafka\MshopAsynKafkaCommonTask.class
+com\cn\lnrcc\mshop\task\MshopCommonTask.class
+com\cn\lnrcc\mshop\task\asyn\kafka\MshopAsynKafkaOutsideConTask.class
+com\cn\lnrcc\mshop\main\MshopTaskAsynKafkaMain.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class
+com\cn\lnrcc\mshop\task\asyn\MshopAsynCommonTask.class
+com\cn\lnrcc\mshop\config\AsynKafkaConfig.class

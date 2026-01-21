@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.ImNetworkMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.ImNetwork">
+    <result column="NETWORK_ID" jdbcType="BIGINT" property="networkId"/>
+    <result column="NAME" jdbcType="VARCHAR" property="name"/>
+    <result column="BRANCH_ID" jdbcType="VARCHAR" property="branchId"/>
+    <result column="PROVINCE_ID" jdbcType="VARCHAR" property="provinceId"/>
+    <result column="CITY_ID" jdbcType="VARCHAR" property="cityId"/>
+    <result column="REGINAL_ID" jdbcType="VARCHAR" property="reginalId"/>
+    <result column="ADDRESS" jdbcType="VARCHAR" property="address"/>
+    <result column="LONGITUDE" jdbcType="VARCHAR" property="longitude"/>
+    <result column="LATITUDE" jdbcType="VARCHAR" property="latitude"/>
+    <result column="TEL" jdbcType="VARCHAR" property="tel"/>
+    <result column="OPENING_TIME" jdbcType="VARCHAR" property="openingTime"/>
+    <result column="CLOSING_TIME" jdbcType="VARCHAR" property="closingTime"/>
+    <result column="STATUS" jdbcType="VARCHAR" property="status"/>
+    <result column="GMT_CREATE" jdbcType="TIMESTAMP" property="gmtCreate"/>
+    <result column="GMT_MODIFIED" jdbcType="TIMESTAMP" property="gmtModified"/>
+    <result column="POINT" jdbcType="VARCHAR" property="point"/>
+  </resultMap>
+  <!-- 返回值:中间件实体数据块返回值 -->
+  <resultMap id="ResultMapWithBLOBs" extends="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.ImNetworkWithBLOBs">
+    <result column="LOCATION" jdbcType="CLOB" property="location"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    NETWORK_ID, NAME, BRANCH_ID, PROVINCE_ID, CITY_ID, REGINAL_ID,
+    ADDRESS, LONGITUDE, LATITUDE, TEL, OPENING_TIME, CLOSING_TIME,
+    STATUS, GMT_CREATE, GMT_MODIFIED, POINT
+  </sql>
+  <!-- SQL:中间件实体数据块SQL -->
+  <sql id="Blob_Column_List">
+    LOCATION
+  </sql>
+  <!-- 查询:网点表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="java.math.BigDecimal" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from im_network
+    where 1 = 1 
+      and NETWORK_ID = #{networkId,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:网点表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+    delete from im_network
+    where 1 = 1 
+      and NETWORK_ID = #{networkId,jdbcType=BIGINT}
+  </delete>
+  <!-- 插入:网点表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImNetworkWithBLOBs">
+    insert into im_network 
+    (NETWORK_ID, NAME, BRANCH_ID, PROVINCE_ID, CITY_ID, REGINAL_ID, 
+      ADDRESS, LONGITUDE, LATITUDE, TEL, OPENING_TIME, CLOSING_TIME, 
+      STATUS, GMT_CREATE, GMT_MODIFIED, POINT, LOCATION) 
+    values (#{networkId,jdbcType=BIGINT}, 
+      #{name,jdbcType=VARCHAR}, 
+      #{branchId,jdbcType=VARCHAR}, 
+      #{provinceId,jdbcType=VARCHAR}, 
+      #{cityId,jdbcType=VARCHAR}, 
+      #{reginalId,jdbcType=VARCHAR}, 
+      #{address,jdbcType=VARCHAR}, 
+      #{longitude,jdbcType=VARCHAR}, 
+      #{latitude,jdbcType=VARCHAR}, 
+      #{tel,jdbcType=VARCHAR}, 
+      #{openingTime,jdbcType=VARCHAR}, 
+      #{closingTime,jdbcType=VARCHAR}, 
+      #{status,jdbcType=VARCHAR}, 
+      #{gmtCreate,jdbcType=TIMESTAMP}, 
+      #{gmtModified,jdbcType=TIMESTAMP}, 
+      #{point,jdbcType=VARCHAR}, 
+      #{location,jdbcType=CLOB}) 
+  </insert>
+  <!-- 插入:网点表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImNetworkWithBLOBs">
+    insert into im_network 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="networkId != null">
+        NETWORK_ID, 
+      </if>
+      <if test="name != null">
+        NAME, 
+      </if>
+      <if test="branchId != null">
+        BRANCH_ID, 
+      </if>
+      <if test="provinceId != null">
+        PROVINCE_ID, 
+      </if>
+      <if test="cityId != null">
+        CITY_ID, 
+      </if>
+      <if test="reginalId != null">
+        REGINAL_ID, 
+      </if>
+      <if test="address != null">
+        ADDRESS, 
+      </if>
+      <if test="longitude != null">
+        LONGITUDE, 
+      </if>
+      <if test="latitude != null">
+        LATITUDE, 
+      </if>
+      <if test="tel != null">
+        TEL, 
+      </if>
+      <if test="openingTime != null">
+        OPENING_TIME, 
+      </if>
+      <if test="closingTime != null">
+        CLOSING_TIME, 
+      </if>
+      <if test="status != null">
+        STATUS, 
+      </if>
+      <if test="gmtCreate != null">
+        GMT_CREATE, 
+      </if>
+      <if test="gmtModified != null">
+        GMT_MODIFIED, 
+      </if>
+      <if test="point != null">
+        POINT, 
+      </if>
+      <if test="location != null">
+        LOCATION, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="networkId != null">
+        #{networkId,jdbcType=BIGINT},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="branchId != null">
+        #{branchId,jdbcType=VARCHAR},
+      </if>
+      <if test="provinceId != null">
+        #{provinceId,jdbcType=VARCHAR},
+      </if>
+      <if test="cityId != null">
+        #{cityId,jdbcType=VARCHAR},
+      </if>
+      <if test="reginalId != null">
+        #{reginalId,jdbcType=VARCHAR},
+      </if>
+      <if test="address != null">
+        #{address,jdbcType=VARCHAR},
+      </if>
+      <if test="longitude != null">
+        #{longitude,jdbcType=VARCHAR},
+      </if>
+      <if test="latitude != null">
+        #{latitude,jdbcType=VARCHAR},
+      </if>
+      <if test="tel != null">
+        #{tel,jdbcType=VARCHAR},
+      </if>
+      <if test="openingTime != null">
+        #{openingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="closingTime != null">
+        #{closingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="gmtCreate != null">
+        #{gmtCreate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="gmtModified != null">
+        #{gmtModified,jdbcType=TIMESTAMP},
+      </if>
+      <if test="point != null">
+        #{point,jdbcType=VARCHAR},
+      </if>
+      <if test="location != null">
+        #{location,jdbcType=CLOB},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:网点表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImNetworkWithBLOBs">
+    insert into im_network 
+    (NETWORK_ID, NAME, BRANCH_ID, PROVINCE_ID, CITY_ID, REGINAL_ID, 
+      ADDRESS, LONGITUDE, LATITUDE, TEL, OPENING_TIME, CLOSING_TIME, 
+      STATUS, GMT_CREATE, GMT_MODIFIED, POINT, LOCATION) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.networkId,jdbcType=BIGINT}, 
+      #{value.name,jdbcType=VARCHAR}, 
+      #{value.branchId,jdbcType=VARCHAR}, 
+      #{value.provinceId,jdbcType=VARCHAR}, 
+      #{value.cityId,jdbcType=VARCHAR}, 
+      #{value.reginalId,jdbcType=VARCHAR}, 
+      #{value.address,jdbcType=VARCHAR}, 
+      #{value.longitude,jdbcType=VARCHAR}, 
+      #{value.latitude,jdbcType=VARCHAR}, 
+      #{value.tel,jdbcType=VARCHAR}, 
+      #{value.openingTime,jdbcType=VARCHAR}, 
+      #{value.closingTime,jdbcType=VARCHAR}, 
+      #{value.status,jdbcType=VARCHAR}, 
+      #{value.gmtCreate,jdbcType=TIMESTAMP}, 
+      #{value.gmtModified,jdbcType=TIMESTAMP}, 
+      #{value.point,jdbcType=VARCHAR}, 
+      #{value.location,jdbcType=CLOB}) 
+    </foreach >
+  </insert>
+  <!-- 更新:网点表-基础更新-数据块实体-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImNetworkWithBLOBs">
+    update im_network 
+    <set>
+      <if test="name != null">
+        NAME = #{name,jdbcType=VARCHAR}, 
+      </if>
+      <if test="branchId != null">
+        BRANCH_ID = #{branchId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="provinceId != null">
+        PROVINCE_ID = #{provinceId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="cityId != null">
+        CITY_ID = #{cityId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reginalId != null">
+        REGINAL_ID = #{reginalId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="address != null">
+        ADDRESS = #{address,jdbcType=VARCHAR}, 
+      </if>
+      <if test="longitude != null">
+        LONGITUDE = #{longitude,jdbcType=VARCHAR}, 
+      </if>
+      <if test="latitude != null">
+        LATITUDE = #{latitude,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tel != null">
+        TEL = #{tel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="openingTime != null">
+        OPENING_TIME = #{openingTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="closingTime != null">
+        CLOSING_TIME = #{closingTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=VARCHAR}, 
+      </if>
+      <if test="gmtCreate != null">
+        GMT_CREATE = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="gmtModified != null">
+        GMT_MODIFIED = #{gmtModified,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="point != null">
+        POINT = #{point,jdbcType=VARCHAR}, 
+      </if>
+      <if test="location != null">
+        LOCATION = #{location,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and NETWORK_ID = #{networkId,jdbcType=BIGINT}
+  </update>
+  <!-- 更新:网点表-基础更新-数据块实体 -->
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImNetworkWithBLOBs">
+    update im_network 
+    set NAME = #{name,jdbcType=VARCHAR}, 
+      BRANCH_ID = #{branchId,jdbcType=VARCHAR}, 
+      PROVINCE_ID = #{provinceId,jdbcType=VARCHAR}, 
+      CITY_ID = #{cityId,jdbcType=VARCHAR}, 
+      REGINAL_ID = #{reginalId,jdbcType=VARCHAR}, 
+      ADDRESS = #{address,jdbcType=VARCHAR}, 
+      LONGITUDE = #{longitude,jdbcType=VARCHAR}, 
+      LATITUDE = #{latitude,jdbcType=VARCHAR}, 
+      TEL = #{tel,jdbcType=VARCHAR}, 
+      OPENING_TIME = #{openingTime,jdbcType=VARCHAR}, 
+      CLOSING_TIME = #{closingTime,jdbcType=VARCHAR}, 
+      STATUS = #{status,jdbcType=VARCHAR}, 
+      GMT_CREATE = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      GMT_MODIFIED = #{gmtModified,jdbcType=TIMESTAMP}, 
+      POINT = #{point,jdbcType=VARCHAR}, 
+      LOCATION = #{location,jdbcType=CLOB} 
+    where 1 = 1 
+      and NETWORK_ID = #{networkId,jdbcType=BIGINT}
+  </update>
+  <!-- 更新:网点表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImNetwork">
+    update im_network 
+    set NAME = #{name,jdbcType=VARCHAR}, 
+      BRANCH_ID = #{branchId,jdbcType=VARCHAR}, 
+      PROVINCE_ID = #{provinceId,jdbcType=VARCHAR}, 
+      CITY_ID = #{cityId,jdbcType=VARCHAR}, 
+      REGINAL_ID = #{reginalId,jdbcType=VARCHAR}, 
+      ADDRESS = #{address,jdbcType=VARCHAR}, 
+      LONGITUDE = #{longitude,jdbcType=VARCHAR}, 
+      LATITUDE = #{latitude,jdbcType=VARCHAR}, 
+      TEL = #{tel,jdbcType=VARCHAR}, 
+      OPENING_TIME = #{openingTime,jdbcType=VARCHAR}, 
+      CLOSING_TIME = #{closingTime,jdbcType=VARCHAR}, 
+      STATUS = #{status,jdbcType=VARCHAR}, 
+      GMT_CREATE = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      GMT_MODIFIED = #{gmtModified,jdbcType=TIMESTAMP}, 
+      POINT = #{point,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and NETWORK_ID = #{networkId,jdbcType=BIGINT}
+  </update>
+  <!-- 查询:网点表 -->
+  <select id="selectByBranchId" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from im_network
+    where 1 = 1 
+      and BRANCH_ID = #{branchId,jdbcType=VARCHAR} 
+  </select>
+</mapper>

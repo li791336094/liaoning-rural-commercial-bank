@@ -1,0 +1,531 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.flycms.FlyArticleMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.flycms.FlyArticle">
+    <result column="id" jdbcType="BIGINT" property="id"/>
+    <result column="short_url" jdbcType="VARCHAR" property="shortUrl"/>
+    <result column="user_id" jdbcType="BIGINT" property="userId"/>
+    <result column="user_name" jdbcType="VARCHAR" property="userName"/>
+    <result column="user_type" jdbcType="TINYINT" property="userType"/>
+    <result column="title" jdbcType="VARCHAR" property="title"/>
+    <result column="keywords" jdbcType="VARCHAR" property="keywords"/>
+    <result column="description" jdbcType="VARCHAR" property="description"/>
+    <result column="style" jdbcType="TINYINT" property="style"/>
+    <result column="color" jdbcType="VARCHAR" property="color"/>
+    <result column="recommend" jdbcType="BIGINT" property="recommend"/>
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    <result column="status" jdbcType="TINYINT" property="status"/>
+    <result column="author" jdbcType="VARCHAR" property="author"/>
+    <result column="article_column" jdbcType="VARCHAR" property="articleColumn"/>
+    <result column="article_label" jdbcType="VARCHAR" property="articleLabel"/>
+    <result column="article_cover" jdbcType="VARCHAR" property="articleCover"/>
+    <result column="article_outline" jdbcType="VARCHAR" property="articleOutline"/>
+    <result column="sync_enterprise_article" jdbcType="TINYINT" property="syncEnterpriseArticle"/>
+    <result column="auto_tag" jdbcType="TINYINT" property="autoTag"/>
+    <result column="browse_time" jdbcType="TINYINT" property="browseTime"/>
+    <result column="customer_label" jdbcType="VARCHAR" property="customerLabel"/>
+    <result column="branch_id" jdbcType="VARCHAR" property="branchId"/>
+    <result column="suggestion" jdbcType="VARCHAR" property="suggestion"/>
+    <result column="review_user_name" jdbcType="VARCHAR" property="reviewUserName"/>
+    <result column="review_date" jdbcType="TIMESTAMP" property="reviewDate"/>
+  </resultMap>
+  <!-- 返回值:中间件实体数据块返回值 -->
+  <resultMap id="ResultMapWithBLOBs" extends="BaseResultMap" type="com.cn.lnrcc.mshop.bean.flycms.FlyArticleWithBLOBs">
+    <result column="content" jdbcType="CLOB" property="content"/>
+    <result column="review_user_id" jdbcType="CLOB" property="reviewUserId"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    id, short_url, user_id, user_name, user_type, title,
+    keywords, description, style, color, recommend, create_time,
+    update_time, status, author, article_column, article_label, article_cover,
+    article_outline, sync_enterprise_article, auto_tag, browse_time, customer_label, branch_id,
+    suggestion, review_user_name, review_date
+  </sql>
+  <!-- SQL:中间件实体数据块SQL -->
+  <sql id="Blob_Column_List">
+    content, review_user_id
+  </sql>
+  <!-- 查询:文章表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleKey" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from fly_article
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+      and short_url = #{shortUrl,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:文章表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleKey">
+    delete from fly_article
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+      and short_url = #{shortUrl,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:文章表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleWithBLOBs">
+    insert into fly_article 
+    (id, short_url, user_id, user_name, user_type, title, 
+      keywords, description, style, color, recommend, create_time, 
+      update_time, status, author, article_column, article_label, article_cover, 
+      article_outline, sync_enterprise_article, auto_tag, browse_time, customer_label, branch_id, 
+      suggestion, review_user_name, review_date, content, review_user_id) 
+    values (#{id,jdbcType=BIGINT}, 
+      #{shortUrl,jdbcType=VARCHAR}, 
+      #{userId,jdbcType=BIGINT}, 
+      #{userName,jdbcType=VARCHAR}, 
+      #{userType,jdbcType=TINYINT}, 
+      #{title,jdbcType=VARCHAR}, 
+      #{keywords,jdbcType=VARCHAR}, 
+      #{description,jdbcType=VARCHAR}, 
+      #{style,jdbcType=TINYINT}, 
+      #{color,jdbcType=VARCHAR}, 
+      #{recommend,jdbcType=BIGINT}, 
+      #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, 
+      #{status,jdbcType=TINYINT}, 
+      #{author,jdbcType=VARCHAR}, 
+      #{articleColumn,jdbcType=VARCHAR}, 
+      #{articleLabel,jdbcType=VARCHAR}, 
+      #{articleCover,jdbcType=VARCHAR}, 
+      #{articleOutline,jdbcType=VARCHAR}, 
+      #{syncEnterpriseArticle,jdbcType=TINYINT}, 
+      #{autoTag,jdbcType=TINYINT}, 
+      #{browseTime,jdbcType=TINYINT}, 
+      #{customerLabel,jdbcType=VARCHAR}, 
+      #{branchId,jdbcType=VARCHAR}, 
+      #{suggestion,jdbcType=VARCHAR}, 
+      #{reviewUserName,jdbcType=VARCHAR}, 
+      #{reviewDate,jdbcType=TIMESTAMP}, 
+      #{content,jdbcType=CLOB}, 
+      #{reviewUserId,jdbcType=CLOB}) 
+  </insert>
+  <!-- 插入:文章表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleWithBLOBs">
+    insert into fly_article 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id, 
+      </if>
+      <if test="shortUrl != null">
+        short_url, 
+      </if>
+      <if test="userId != null">
+        user_id, 
+      </if>
+      <if test="userName != null">
+        user_name, 
+      </if>
+      <if test="userType != null">
+        user_type, 
+      </if>
+      <if test="title != null">
+        title, 
+      </if>
+      <if test="keywords != null">
+        keywords, 
+      </if>
+      <if test="description != null">
+        description, 
+      </if>
+      <if test="style != null">
+        style, 
+      </if>
+      <if test="color != null">
+        color, 
+      </if>
+      <if test="recommend != null">
+        recommend, 
+      </if>
+      <if test="createTime != null">
+        create_time, 
+      </if>
+      <if test="updateTime != null">
+        update_time, 
+      </if>
+      <if test="status != null">
+        status, 
+      </if>
+      <if test="author != null">
+        author, 
+      </if>
+      <if test="articleColumn != null">
+        article_column, 
+      </if>
+      <if test="articleLabel != null">
+        article_label, 
+      </if>
+      <if test="articleCover != null">
+        article_cover, 
+      </if>
+      <if test="articleOutline != null">
+        article_outline, 
+      </if>
+      <if test="syncEnterpriseArticle != null">
+        sync_enterprise_article, 
+      </if>
+      <if test="autoTag != null">
+        auto_tag, 
+      </if>
+      <if test="browseTime != null">
+        browse_time, 
+      </if>
+      <if test="customerLabel != null">
+        customer_label, 
+      </if>
+      <if test="branchId != null">
+        branch_id, 
+      </if>
+      <if test="suggestion != null">
+        suggestion, 
+      </if>
+      <if test="reviewUserName != null">
+        review_user_name, 
+      </if>
+      <if test="reviewDate != null">
+        review_date, 
+      </if>
+      <if test="content != null">
+        content, 
+      </if>
+      <if test="reviewUserId != null">
+        review_user_id, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="shortUrl != null">
+        #{shortUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=BIGINT},
+      </if>
+      <if test="userName != null">
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="userType != null">
+        #{userType,jdbcType=TINYINT},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="keywords != null">
+        #{keywords,jdbcType=VARCHAR},
+      </if>
+      <if test="description != null">
+        #{description,jdbcType=VARCHAR},
+      </if>
+      <if test="style != null">
+        #{style,jdbcType=TINYINT},
+      </if>
+      <if test="color != null">
+        #{color,jdbcType=VARCHAR},
+      </if>
+      <if test="recommend != null">
+        #{recommend,jdbcType=BIGINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="author != null">
+        #{author,jdbcType=VARCHAR},
+      </if>
+      <if test="articleColumn != null">
+        #{articleColumn,jdbcType=VARCHAR},
+      </if>
+      <if test="articleLabel != null">
+        #{articleLabel,jdbcType=VARCHAR},
+      </if>
+      <if test="articleCover != null">
+        #{articleCover,jdbcType=VARCHAR},
+      </if>
+      <if test="articleOutline != null">
+        #{articleOutline,jdbcType=VARCHAR},
+      </if>
+      <if test="syncEnterpriseArticle != null">
+        #{syncEnterpriseArticle,jdbcType=TINYINT},
+      </if>
+      <if test="autoTag != null">
+        #{autoTag,jdbcType=TINYINT},
+      </if>
+      <if test="browseTime != null">
+        #{browseTime,jdbcType=TINYINT},
+      </if>
+      <if test="customerLabel != null">
+        #{customerLabel,jdbcType=VARCHAR},
+      </if>
+      <if test="branchId != null">
+        #{branchId,jdbcType=VARCHAR},
+      </if>
+      <if test="suggestion != null">
+        #{suggestion,jdbcType=VARCHAR},
+      </if>
+      <if test="reviewUserName != null">
+        #{reviewUserName,jdbcType=VARCHAR},
+      </if>
+      <if test="reviewDate != null">
+        #{reviewDate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="content != null">
+        #{content,jdbcType=CLOB},
+      </if>
+      <if test="reviewUserId != null">
+        #{reviewUserId,jdbcType=CLOB},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:文章表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleWithBLOBs">
+    insert into fly_article 
+    (id, short_url, user_id, user_name, user_type, title, 
+      keywords, description, style, color, recommend, create_time, 
+      update_time, status, author, article_column, article_label, article_cover, 
+      article_outline, sync_enterprise_article, auto_tag, browse_time, customer_label, branch_id, 
+      suggestion, review_user_name, review_date, content, review_user_id) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.id,jdbcType=BIGINT}, 
+      #{value.shortUrl,jdbcType=VARCHAR}, 
+      #{value.userId,jdbcType=BIGINT}, 
+      #{value.userName,jdbcType=VARCHAR}, 
+      #{value.userType,jdbcType=TINYINT}, 
+      #{value.title,jdbcType=VARCHAR}, 
+      #{value.keywords,jdbcType=VARCHAR}, 
+      #{value.description,jdbcType=VARCHAR}, 
+      #{value.style,jdbcType=TINYINT}, 
+      #{value.color,jdbcType=VARCHAR}, 
+      #{value.recommend,jdbcType=BIGINT}, 
+      #{value.createTime,jdbcType=TIMESTAMP}, 
+      #{value.updateTime,jdbcType=TIMESTAMP}, 
+      #{value.status,jdbcType=TINYINT}, 
+      #{value.author,jdbcType=VARCHAR}, 
+      #{value.articleColumn,jdbcType=VARCHAR}, 
+      #{value.articleLabel,jdbcType=VARCHAR}, 
+      #{value.articleCover,jdbcType=VARCHAR}, 
+      #{value.articleOutline,jdbcType=VARCHAR}, 
+      #{value.syncEnterpriseArticle,jdbcType=TINYINT}, 
+      #{value.autoTag,jdbcType=TINYINT}, 
+      #{value.browseTime,jdbcType=TINYINT}, 
+      #{value.customerLabel,jdbcType=VARCHAR}, 
+      #{value.branchId,jdbcType=VARCHAR}, 
+      #{value.suggestion,jdbcType=VARCHAR}, 
+      #{value.reviewUserName,jdbcType=VARCHAR}, 
+      #{value.reviewDate,jdbcType=TIMESTAMP}, 
+      #{value.content,jdbcType=CLOB}, 
+      #{value.reviewUserId,jdbcType=CLOB}) 
+    </foreach >
+  </insert>
+  <!-- 更新:文章表-基础更新-数据块实体-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleWithBLOBs">
+    update fly_article 
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=BIGINT}, 
+      </if>
+      <if test="userName != null">
+        user_name = #{userName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="userType != null">
+        user_type = #{userType,jdbcType=TINYINT}, 
+      </if>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR}, 
+      </if>
+      <if test="keywords != null">
+        keywords = #{keywords,jdbcType=VARCHAR}, 
+      </if>
+      <if test="description != null">
+        description = #{description,jdbcType=VARCHAR}, 
+      </if>
+      <if test="style != null">
+        style = #{style,jdbcType=TINYINT}, 
+      </if>
+      <if test="color != null">
+        color = #{color,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recommend != null">
+        recommend = #{recommend,jdbcType=BIGINT}, 
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=TINYINT}, 
+      </if>
+      <if test="author != null">
+        author = #{author,jdbcType=VARCHAR}, 
+      </if>
+      <if test="articleColumn != null">
+        article_column = #{articleColumn,jdbcType=VARCHAR}, 
+      </if>
+      <if test="articleLabel != null">
+        article_label = #{articleLabel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="articleCover != null">
+        article_cover = #{articleCover,jdbcType=VARCHAR}, 
+      </if>
+      <if test="articleOutline != null">
+        article_outline = #{articleOutline,jdbcType=VARCHAR}, 
+      </if>
+      <if test="syncEnterpriseArticle != null">
+        sync_enterprise_article = #{syncEnterpriseArticle,jdbcType=TINYINT}, 
+      </if>
+      <if test="autoTag != null">
+        auto_tag = #{autoTag,jdbcType=TINYINT}, 
+      </if>
+      <if test="browseTime != null">
+        browse_time = #{browseTime,jdbcType=TINYINT}, 
+      </if>
+      <if test="customerLabel != null">
+        customer_label = #{customerLabel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="branchId != null">
+        branch_id = #{branchId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="suggestion != null">
+        suggestion = #{suggestion,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reviewUserName != null">
+        review_user_name = #{reviewUserName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reviewDate != null">
+        review_date = #{reviewDate,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="content != null">
+        content = #{content,jdbcType=CLOB}, 
+      </if>
+      <if test="reviewUserId != null">
+        review_user_id = #{reviewUserId,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+      and short_url = #{shortUrl,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:文章表-基础更新-数据块实体 -->
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleWithBLOBs">
+    update fly_article 
+    set user_id = #{userId,jdbcType=BIGINT}, 
+      user_name = #{userName,jdbcType=VARCHAR}, 
+      user_type = #{userType,jdbcType=TINYINT}, 
+      title = #{title,jdbcType=VARCHAR}, 
+      keywords = #{keywords,jdbcType=VARCHAR}, 
+      description = #{description,jdbcType=VARCHAR}, 
+      style = #{style,jdbcType=TINYINT}, 
+      color = #{color,jdbcType=VARCHAR}, 
+      recommend = #{recommend,jdbcType=BIGINT}, 
+      create_time = #{createTime,jdbcType=TIMESTAMP}, 
+      update_time = #{updateTime,jdbcType=TIMESTAMP}, 
+      status = #{status,jdbcType=TINYINT}, 
+      author = #{author,jdbcType=VARCHAR}, 
+      article_column = #{articleColumn,jdbcType=VARCHAR}, 
+      article_label = #{articleLabel,jdbcType=VARCHAR}, 
+      article_cover = #{articleCover,jdbcType=VARCHAR}, 
+      article_outline = #{articleOutline,jdbcType=VARCHAR}, 
+      sync_enterprise_article = #{syncEnterpriseArticle,jdbcType=TINYINT}, 
+      auto_tag = #{autoTag,jdbcType=TINYINT}, 
+      browse_time = #{browseTime,jdbcType=TINYINT}, 
+      customer_label = #{customerLabel,jdbcType=VARCHAR}, 
+      branch_id = #{branchId,jdbcType=VARCHAR}, 
+      suggestion = #{suggestion,jdbcType=VARCHAR}, 
+      review_user_name = #{reviewUserName,jdbcType=VARCHAR}, 
+      review_date = #{reviewDate,jdbcType=TIMESTAMP}, 
+      content = #{content,jdbcType=CLOB}, 
+      review_user_id = #{reviewUserId,jdbcType=CLOB} 
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+      and short_url = #{shortUrl,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:文章表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticle">
+    update fly_article 
+    set user_id = #{userId,jdbcType=BIGINT}, 
+      user_name = #{userName,jdbcType=VARCHAR}, 
+      user_type = #{userType,jdbcType=TINYINT}, 
+      title = #{title,jdbcType=VARCHAR}, 
+      keywords = #{keywords,jdbcType=VARCHAR}, 
+      description = #{description,jdbcType=VARCHAR}, 
+      style = #{style,jdbcType=TINYINT}, 
+      color = #{color,jdbcType=VARCHAR}, 
+      recommend = #{recommend,jdbcType=BIGINT}, 
+      create_time = #{createTime,jdbcType=TIMESTAMP}, 
+      update_time = #{updateTime,jdbcType=TIMESTAMP}, 
+      status = #{status,jdbcType=TINYINT}, 
+      author = #{author,jdbcType=VARCHAR}, 
+      article_column = #{articleColumn,jdbcType=VARCHAR}, 
+      article_label = #{articleLabel,jdbcType=VARCHAR}, 
+      article_cover = #{articleCover,jdbcType=VARCHAR}, 
+      article_outline = #{articleOutline,jdbcType=VARCHAR}, 
+      sync_enterprise_article = #{syncEnterpriseArticle,jdbcType=TINYINT}, 
+      auto_tag = #{autoTag,jdbcType=TINYINT}, 
+      browse_time = #{browseTime,jdbcType=TINYINT}, 
+      customer_label = #{customerLabel,jdbcType=VARCHAR}, 
+      branch_id = #{branchId,jdbcType=VARCHAR}, 
+      suggestion = #{suggestion,jdbcType=VARCHAR}, 
+      review_user_name = #{reviewUserName,jdbcType=VARCHAR}, 
+      review_date = #{reviewDate,jdbcType=TIMESTAMP} 
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+      and short_url = #{shortUrl,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:文章表-根据法人和标签查询文章信息 -->
+  <select id="selectArticleInfoByArtifOrgTag" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      a.id as id, 
+      a.user_id as userId, 
+      a.title as title, 
+      a.create_time as createTime, 
+      a.status as status, 
+      b.title as articleColumn, 
+      b.color as color, 
+      a.author as author, 
+      a.article_cover as articleCover, 
+      a.article_outline as articleOutline 
+    FROM fly_article AS a 
+    INNER JOIN fly_article_column AS b ON 
+      a.article_column = b.id		
+    where 1 = 1 
+      and a.status = '1' 
+      and a.branch_id = #{branchId,jdbcType=VARCHAR} 
+      and a.article_label = #{recomResType,jdbcType=VARCHAR} 
+    order by a.branch_id, a.id desc 
+    limit #{startRow}, #{pageSize} 
+  </select>
+  <!-- 查询:文章表-根据法人和标签查询文章信息列表 -->
+  <select id="selectArticleInfoListByArtifOrgTag" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      a.id as id, 
+      a.user_id as userId, 
+      a.title as title, 
+      a.create_time as createTime, 
+      a.status as status, 
+      b.title as articleColumn, 
+      b.color as color, 
+      a.author as author, 
+      a.article_cover as articleCover, 
+      a.article_outline as articleOutline 
+    FROM fly_article AS a 
+    INNER JOIN fly_article_column AS b ON 
+      a.article_column = b.id		
+    where 1 = 1 
+      and a.status = '1' 
+      and a.branch_id = #{branchId,jdbcType=VARCHAR} 
+      and a.article_label = #{recomResType,jdbcType=VARCHAR} 
+    order by a.branch_id, a.id desc 
+  </select>
+</mapper>

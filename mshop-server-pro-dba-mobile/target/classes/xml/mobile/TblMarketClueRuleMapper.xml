@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblMarketClueRuleMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRule">
+    <result column="CLUE_TYPE" jdbcType="VARCHAR" property="clueType"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- 返回值:中间件实体数据块返回值 -->
+  <resultMap id="ResultMapWithBLOBs" extends="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleWithBLOBs">
+    <result column="CLUE_RULE" jdbcType="CLOB" property="clueRule"/>
+    <result column="RESERVE4" jdbcType="CLOB" property="reserve4"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    CLUE_TYPE, ARTIF_ORG, OUTLETS_ORG, RESERVE1, RESERVE2, RESERVE3,
+    CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- SQL:中间件实体数据块SQL -->
+  <sql id="Blob_Column_List">
+    CLUE_RULE, RESERVE4
+  </sql>
+  <!-- 查询:营销线索规则表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleKey" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from TBL_MARKET_CLUE_RULE
+    where 1 = 1 
+      and CLUE_TYPE = #{clueType,jdbcType=VARCHAR}
+      and ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}
+      and OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:营销线索规则表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleKey">
+    delete from TBL_MARKET_CLUE_RULE
+    where 1 = 1 
+      and CLUE_TYPE = #{clueType,jdbcType=VARCHAR}
+      and ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}
+      and OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:营销线索规则表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleWithBLOBs">
+    insert into TBL_MARKET_CLUE_RULE 
+    (CLUE_TYPE, ARTIF_ORG, OUTLETS_ORG, RESERVE1, RESERVE2, RESERVE3, 
+      CREATE_TIME, CREATE_USER, CLUE_RULE, RESERVE4) 
+    values (#{clueType,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{clueRule,jdbcType=CLOB}, 
+      #{reserve4,jdbcType=CLOB}) 
+  </insert>
+  <!-- 插入:营销线索规则表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleWithBLOBs">
+    insert into TBL_MARKET_CLUE_RULE 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="clueType != null">
+        CLUE_TYPE, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="clueRule != null">
+        CLUE_RULE, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="clueType != null">
+        #{clueType,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="clueRule != null">
+        #{clueRule,jdbcType=CLOB},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=CLOB},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:营销线索规则表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleWithBLOBs">
+    insert into TBL_MARKET_CLUE_RULE 
+    (CLUE_TYPE, ARTIF_ORG, OUTLETS_ORG, RESERVE1, RESERVE2, RESERVE3, 
+      CREATE_TIME, CREATE_USER, CLUE_RULE, RESERVE4) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.clueType,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.clueRule,jdbcType=CLOB}, 
+      #{value.reserve4,jdbcType=CLOB}) 
+    </foreach >
+  </insert>
+  <!-- 更新:营销线索规则表-基础更新-数据块实体-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleWithBLOBs">
+    update TBL_MARKET_CLUE_RULE 
+    <set>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="clueRule != null">
+        CLUE_RULE = #{clueRule,jdbcType=CLOB}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and CLUE_TYPE = #{clueType,jdbcType=VARCHAR}
+      and ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}
+      and OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:营销线索规则表-基础更新-数据块实体 -->
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRuleWithBLOBs">
+    update TBL_MARKET_CLUE_RULE 
+    set RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      CLUE_RULE = #{clueRule,jdbcType=CLOB}, 
+      RESERVE4 = #{reserve4,jdbcType=CLOB} 
+    where 1 = 1 
+      and CLUE_TYPE = #{clueType,jdbcType=VARCHAR}
+      and ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}
+      and OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:营销线索规则表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketClueRule">
+    update TBL_MARKET_CLUE_RULE 
+    set RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and CLUE_TYPE = #{clueType,jdbcType=VARCHAR}
+      and ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}
+      and OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:营销线索规则表-根据线索类型查询营销线索规则列表 -->
+  <select id="selectMarketClueRuleListByClueType" parameterType="java.lang.String" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from TBL_MARKET_CLUE_RULE
+    where 1 = 1 
+      and CLUE_TYPE = #{clueType,jdbcType=VARCHAR}
+  </select>
+</mapper>

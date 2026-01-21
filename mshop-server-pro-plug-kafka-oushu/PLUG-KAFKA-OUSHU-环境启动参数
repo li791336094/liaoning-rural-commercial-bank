@@ -1,0 +1,15 @@
+dev-开发环境
+--spring.profiles.active=devBase,devPlugKafkaOushu
+
+sit-测试环境
+--spring.profiles.active=sitBase,sitPlugKafkaOushu
+
+uat-准生产
+--spring.profiles.active=uatBase,uatPlugKafkaOushu
+
+yanlian-演练环境
+--spring.profiles.active=yanlianBase,yanlianPlugKafkaOushu
+
+prod-生产环境
+--spring.profiles.active=prodBase,prodPlugKafkaOushu
+

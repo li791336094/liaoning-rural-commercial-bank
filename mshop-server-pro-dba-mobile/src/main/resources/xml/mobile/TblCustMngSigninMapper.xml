@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblCustMngSigninMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblCustMngSignin">
+    <result column="CUST_MNG_ID" jdbcType="VARCHAR" property="custMngId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="ARTIF_CODE" jdbcType="VARCHAR" property="artifCode"/>
+    <result column="SIGNIN_IDENT" jdbcType="VARCHAR" property="signinIdent"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+    <result column="UPDATE_TIME" jdbcType="VARCHAR" property="updateTime"/>
+    <result column="UPDATE_USER" jdbcType="VARCHAR" property="updateUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    CUST_MNG_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE,
+    SIGNIN_IDENT, RESERVE1, RESERVE2, RESERVE3, CREATE_TIME, CREATE_USER,
+    UPDATE_TIME, UPDATE_USER
+  </sql>
+  <!-- 查询:客户经理签到表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_CUST_MNG_SIGNIN
+    where 1 = 1 
+      and CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:客户经理签到表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_CUST_MNG_SIGNIN
+    where 1 = 1 
+      and CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:客户经理签到表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngSignin">
+    insert into TBL_CUST_MNG_SIGNIN 
+    (CUST_MNG_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, 
+      SIGNIN_IDENT, RESERVE1, RESERVE2, RESERVE3, CREATE_TIME, CREATE_USER, 
+      UPDATE_TIME, UPDATE_USER) 
+    values (#{custMngId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{artifCode,jdbcType=VARCHAR}, 
+      #{signinIdent,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, 
+      #{updateUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:客户经理签到表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngSignin">
+    insert into TBL_CUST_MNG_SIGNIN 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="custMngId != null">
+        CUST_MNG_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE, 
+      </if>
+      <if test="signinIdent != null">
+        SIGNIN_IDENT, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="custMngId != null">
+        #{custMngId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifCode != null">
+        #{artifCode,jdbcType=VARCHAR},
+      </if>
+      <if test="signinIdent != null">
+        #{signinIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateUser != null">
+        #{updateUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:客户经理签到表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngSignin">
+    insert into TBL_CUST_MNG_SIGNIN 
+    (CUST_MNG_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, 
+      SIGNIN_IDENT, RESERVE1, RESERVE2, RESERVE3, CREATE_TIME, CREATE_USER, 
+      UPDATE_TIME, UPDATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.custMngId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.artifCode,jdbcType=VARCHAR}, 
+      #{value.signinIdent,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.updateTime,jdbcType=VARCHAR}, 
+      #{value.updateUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:客户经理签到表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngSignin">
+    update TBL_CUST_MNG_SIGNIN 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="signinIdent != null">
+        SIGNIN_IDENT = #{signinIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:客户经理签到表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustMngSignin">
+    update TBL_CUST_MNG_SIGNIN 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      SIGNIN_IDENT = #{signinIdent,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:客户经理签到表-根据网点机构获取客户经理签到信息 -->
+  <select id="selectCustMngSigninInfoByOutletsOrg" resultType="java.util.Map">
+    select 
+      CUST_MNG_ID as custMngId, 
+      WECHAT_APP_ID as wechatAppId, 
+      WECHAT_OPEN_ID as wechatOpenId, 
+      OUTLETS_ORG as outletsOrg, 
+      ARTIF_ORG as artifOrg, 
+      ARTIF_CODE as artifCode 
+    from TBL_CUST_MNG_SIGNIN 
+    where 1 = 1 
+      and OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      and SIGNIN_IDENT = '0'
+    order by CUST_MNG_ID 
+  </select>
+</mapper>

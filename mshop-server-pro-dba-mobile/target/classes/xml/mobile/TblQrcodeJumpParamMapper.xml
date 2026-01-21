@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblQrcodeJumpParamMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblQrcodeJumpParam">
+    <result column="JUMP_ID" jdbcType="VARCHAR" property="jumpId"/>
+    <result column="JUMP_NAME" jdbcType="VARCHAR" property="jumpName"/>
+    <result column="JUMP_ADDR" jdbcType="VARCHAR" property="jumpAddr"/>
+    <result column="JUMP_ROUTE" jdbcType="VARCHAR" property="jumpRoute"/>
+    <result column="JUMP_EXPLAIN" jdbcType="VARCHAR" property="jumpExplain"/>
+    <result column="SERVICE_TYPE" jdbcType="VARCHAR" property="serviceType"/>
+    <result column="SOURCE_ADDR" jdbcType="VARCHAR" property="sourceAddr"/>
+    <result column="DYNAMIC_PARAM" jdbcType="VARCHAR" property="dynamicParam"/>
+    <result column="SOURCE_PARAM_EXPLAIN" jdbcType="VARCHAR" property="sourceParamExplain"/>
+    <result column="JUMP_GROUP" jdbcType="VARCHAR" property="jumpGroup"/>
+    <result column="LIST_IDENT" jdbcType="VARCHAR" property="listIdent"/>
+    <result column="LIST_SORT" jdbcType="VARCHAR" property="listSort"/>
+    <result column="SERVICE_BURYPT" jdbcType="VARCHAR" property="serviceBurypt"/>
+    <result column="PEROFTM_BURYPT" jdbcType="VARCHAR" property="peroftmBurypt"/>
+    <result column="PRODUCT_SUPERM_IDENT" jdbcType="VARCHAR" property="productSupermIdent"/>
+    <result column="USE_IDENT" jdbcType="VARCHAR" property="useIdent"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    JUMP_ID, JUMP_NAME, JUMP_ADDR, JUMP_ROUTE, JUMP_EXPLAIN, SERVICE_TYPE,
+    SOURCE_ADDR, DYNAMIC_PARAM, SOURCE_PARAM_EXPLAIN, JUMP_GROUP, LIST_IDENT, LIST_SORT,
+    SERVICE_BURYPT, PEROFTM_BURYPT, PRODUCT_SUPERM_IDENT, USE_IDENT, RESERVE1, RESERVE2,
+    RESERVE3, RESERVE4, RESERVE5, CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- 查询:二维码跳转参数表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_QRCODE_JUMP_PARAM
+    where 1 = 1 
+      and JUMP_ID = #{jumpId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:二维码跳转参数表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_QRCODE_JUMP_PARAM
+    where 1 = 1 
+      and JUMP_ID = #{jumpId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:二维码跳转参数表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblQrcodeJumpParam">
+    insert into TBL_QRCODE_JUMP_PARAM 
+    (JUMP_ID, JUMP_NAME, JUMP_ADDR, JUMP_ROUTE, JUMP_EXPLAIN, SERVICE_TYPE, 
+      SOURCE_ADDR, DYNAMIC_PARAM, SOURCE_PARAM_EXPLAIN, JUMP_GROUP, LIST_IDENT, LIST_SORT, 
+      SERVICE_BURYPT, PEROFTM_BURYPT, PRODUCT_SUPERM_IDENT, USE_IDENT, RESERVE1, RESERVE2, 
+      RESERVE3, RESERVE4, RESERVE5, CREATE_TIME, CREATE_USER) 
+    values (#{jumpId,jdbcType=VARCHAR}, 
+      #{jumpName,jdbcType=VARCHAR}, 
+      #{jumpAddr,jdbcType=VARCHAR}, 
+      #{jumpRoute,jdbcType=VARCHAR}, 
+      #{jumpExplain,jdbcType=VARCHAR}, 
+      #{serviceType,jdbcType=VARCHAR}, 
+      #{sourceAddr,jdbcType=VARCHAR}, 
+      #{dynamicParam,jdbcType=VARCHAR}, 
+      #{sourceParamExplain,jdbcType=VARCHAR}, 
+      #{jumpGroup,jdbcType=VARCHAR}, 
+      #{listIdent,jdbcType=VARCHAR}, 
+      #{listSort,jdbcType=VARCHAR}, 
+      #{serviceBurypt,jdbcType=VARCHAR}, 
+      #{peroftmBurypt,jdbcType=VARCHAR}, 
+      #{productSupermIdent,jdbcType=VARCHAR}, 
+      #{useIdent,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:二维码跳转参数表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblQrcodeJumpParam">
+    insert into TBL_QRCODE_JUMP_PARAM 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="jumpId != null">
+        JUMP_ID, 
+      </if>
+      <if test="jumpName != null">
+        JUMP_NAME, 
+      </if>
+      <if test="jumpAddr != null">
+        JUMP_ADDR, 
+      </if>
+      <if test="jumpRoute != null">
+        JUMP_ROUTE, 
+      </if>
+      <if test="jumpExplain != null">
+        JUMP_EXPLAIN, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE, 
+      </if>
+      <if test="sourceAddr != null">
+        SOURCE_ADDR, 
+      </if>
+      <if test="dynamicParam != null">
+        DYNAMIC_PARAM, 
+      </if>
+      <if test="sourceParamExplain != null">
+        SOURCE_PARAM_EXPLAIN, 
+      </if>
+      <if test="jumpGroup != null">
+        JUMP_GROUP, 
+      </if>
+      <if test="listIdent != null">
+        LIST_IDENT, 
+      </if>
+      <if test="listSort != null">
+        LIST_SORT, 
+      </if>
+      <if test="serviceBurypt != null">
+        SERVICE_BURYPT, 
+      </if>
+      <if test="peroftmBurypt != null">
+        PEROFTM_BURYPT, 
+      </if>
+      <if test="productSupermIdent != null">
+        PRODUCT_SUPERM_IDENT, 
+      </if>
+      <if test="useIdent != null">
+        USE_IDENT, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="jumpId != null">
+        #{jumpId,jdbcType=VARCHAR},
+      </if>
+      <if test="jumpName != null">
+        #{jumpName,jdbcType=VARCHAR},
+      </if>
+      <if test="jumpAddr != null">
+        #{jumpAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="jumpRoute != null">
+        #{jumpRoute,jdbcType=VARCHAR},
+      </if>
+      <if test="jumpExplain != null">
+        #{jumpExplain,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceType != null">
+        #{serviceType,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceAddr != null">
+        #{sourceAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="dynamicParam != null">
+        #{dynamicParam,jdbcType=VARCHAR},
+      </if>
+      <if test="sourceParamExplain != null">
+        #{sourceParamExplain,jdbcType=VARCHAR},
+      </if>
+      <if test="jumpGroup != null">
+        #{jumpGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="listIdent != null">
+        #{listIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="listSort != null">
+        #{listSort,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceBurypt != null">
+        #{serviceBurypt,jdbcType=VARCHAR},
+      </if>
+      <if test="peroftmBurypt != null">
+        #{peroftmBurypt,jdbcType=VARCHAR},
+      </if>
+      <if test="productSupermIdent != null">
+        #{productSupermIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="useIdent != null">
+        #{useIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:二维码跳转参数表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblQrcodeJumpParam">
+    insert into TBL_QRCODE_JUMP_PARAM 
+    (JUMP_ID, JUMP_NAME, JUMP_ADDR, JUMP_ROUTE, JUMP_EXPLAIN, SERVICE_TYPE, 
+      SOURCE_ADDR, DYNAMIC_PARAM, SOURCE_PARAM_EXPLAIN, JUMP_GROUP, LIST_IDENT, LIST_SORT, 
+      SERVICE_BURYPT, PEROFTM_BURYPT, PRODUCT_SUPERM_IDENT, USE_IDENT, RESERVE1, RESERVE2, 
+      RESERVE3, RESERVE4, RESERVE5, CREATE_TIME, CREATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.jumpId,jdbcType=VARCHAR}, 
+      #{value.jumpName,jdbcType=VARCHAR}, 
+      #{value.jumpAddr,jdbcType=VARCHAR}, 
+      #{value.jumpRoute,jdbcType=VARCHAR}, 
+      #{value.jumpExplain,jdbcType=VARCHAR}, 
+      #{value.serviceType,jdbcType=VARCHAR}, 
+      #{value.sourceAddr,jdbcType=VARCHAR}, 
+      #{value.dynamicParam,jdbcType=VARCHAR}, 
+      #{value.sourceParamExplain,jdbcType=VARCHAR}, 
+      #{value.jumpGroup,jdbcType=VARCHAR}, 
+      #{value.listIdent,jdbcType=VARCHAR}, 
+      #{value.listSort,jdbcType=VARCHAR}, 
+      #{value.serviceBurypt,jdbcType=VARCHAR}, 
+      #{value.peroftmBurypt,jdbcType=VARCHAR}, 
+      #{value.productSupermIdent,jdbcType=VARCHAR}, 
+      #{value.useIdent,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:二维码跳转参数表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblQrcodeJumpParam">
+    update TBL_QRCODE_JUMP_PARAM 
+    <set>
+      <if test="jumpName != null">
+        JUMP_NAME = #{jumpName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="jumpAddr != null">
+        JUMP_ADDR = #{jumpAddr,jdbcType=VARCHAR}, 
+      </if>
+      <if test="jumpRoute != null">
+        JUMP_ROUTE = #{jumpRoute,jdbcType=VARCHAR}, 
+      </if>
+      <if test="jumpExplain != null">
+        JUMP_EXPLAIN = #{jumpExplain,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="sourceAddr != null">
+        SOURCE_ADDR = #{sourceAddr,jdbcType=VARCHAR}, 
+      </if>
+      <if test="dynamicParam != null">
+        DYNAMIC_PARAM = #{dynamicParam,jdbcType=VARCHAR}, 
+      </if>
+      <if test="sourceParamExplain != null">
+        SOURCE_PARAM_EXPLAIN = #{sourceParamExplain,jdbcType=VARCHAR}, 
+      </if>
+      <if test="jumpGroup != null">
+        JUMP_GROUP = #{jumpGroup,jdbcType=VARCHAR}, 
+      </if>
+      <if test="listIdent != null">
+        LIST_IDENT = #{listIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="listSort != null">
+        LIST_SORT = #{listSort,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceBurypt != null">
+        SERVICE_BURYPT = #{serviceBurypt,jdbcType=VARCHAR}, 
+      </if>
+      <if test="peroftmBurypt != null">
+        PEROFTM_BURYPT = #{peroftmBurypt,jdbcType=VARCHAR}, 
+      </if>
+      <if test="productSupermIdent != null">
+        PRODUCT_SUPERM_IDENT = #{productSupermIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="useIdent != null">
+        USE_IDENT = #{useIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and JUMP_ID = #{jumpId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:二维码跳转参数表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblQrcodeJumpParam">
+    update TBL_QRCODE_JUMP_PARAM 
+    set JUMP_NAME = #{jumpName,jdbcType=VARCHAR}, 
+      JUMP_ADDR = #{jumpAddr,jdbcType=VARCHAR}, 
+      JUMP_ROUTE = #{jumpRoute,jdbcType=VARCHAR}, 
+      JUMP_EXPLAIN = #{jumpExplain,jdbcType=VARCHAR}, 
+      SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      SOURCE_ADDR = #{sourceAddr,jdbcType=VARCHAR}, 
+      DYNAMIC_PARAM = #{dynamicParam,jdbcType=VARCHAR}, 
+      SOURCE_PARAM_EXPLAIN = #{sourceParamExplain,jdbcType=VARCHAR}, 
+      JUMP_GROUP = #{jumpGroup,jdbcType=VARCHAR}, 
+      LIST_IDENT = #{listIdent,jdbcType=VARCHAR}, 
+      LIST_SORT = #{listSort,jdbcType=VARCHAR}, 
+      SERVICE_BURYPT = #{serviceBurypt,jdbcType=VARCHAR}, 
+      PEROFTM_BURYPT = #{peroftmBurypt,jdbcType=VARCHAR}, 
+      PRODUCT_SUPERM_IDENT = #{productSupermIdent,jdbcType=VARCHAR}, 
+      USE_IDENT = #{useIdent,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and JUMP_ID = #{jumpId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:二维码跳转参数表-查询营销二维码类别列表 -->
+  <select id="selectMarketQRCodeTypeList" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.typeId, 
+      t3.CONST_VALUE AS typeName, 
+      CASE WHEN t.count > 1 THEN '1' WHEN t2.LIST_IDENT = '1' THEN '3' ELSE '2' END as typeType, 
+      t2.JUMP_ID as serviceJumpId, 
+      t2.JUMP_NAME as serviceJumpName,  
+      t2.SERVICE_TYPE as serviceType, 
+      t2.DYNAMIC_PARAM as dynamicParam, 
+      t3.RESERVE4 as typeAddr 
+    from (
+      select t1.JUMP_GROUP as typeId, COUNT(1) as count 
+      from TBL_QRCODE_JUMP_PARAM t1 
+      where 1 = 1 
+        and t1.USE_IDENT = '0' 
+        and t1.PRODUCT_SUPERM_IDENT = '0' 
+      group by t1.JUMP_GROUP) t 
+    left join TBL_QRCODE_JUMP_PARAM t2 on  
+      t.typeId = t2.JUMP_GROUP 
+      and t.count = 1 
+    inner join TBL_COMMON_CODE_VALUE t3 on 
+      t3.APP_ID = 'MSHOP' 
+      and t3.TYPE_DIFF = '1005' 
+      and t3.CONST_ID = t.typeId 
+    where 1 = 1 
+      <if test="ori != null">
+      and not exists (
+        select t9.APP_ID 
+        from TBL_COMMON_CODE_VALUE t9 
+        where t9.APP_ID = 'MSHOP' and t9.CONST_ID = t.typeId 
+          and t9.TYPE_DIFF = #{ori,jdbcType=VARCHAR} )
+      </if>
+    order by t.typeId 
+  </select> 
+  <!-- 查询:二维码跳转参数表-通过跳转组查询营销二维码类别列表 -->
+  <select id="selectMarketQRCodeTypeListByJumpGroup" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.JUMP_GROUP as typeId, 
+      t2.CONST_VALUE AS typeName, 
+      '2' as typeType, 
+      t.JUMP_ID as serviceJumpId, 
+      t.JUMP_NAME as serviceJumpName, 
+      t.SERVICE_TYPE as serviceType, 
+      t.DYNAMIC_PARAM as dynamicParam, 
+      t.RESERVE4 as typeAddr, 
+      t.RESERVE5 as typeIntrod 
+    from TBL_QRCODE_JUMP_PARAM t 
+    inner join TBL_COMMON_CODE_VALUE t2 on 
+      t2.APP_ID = 'MSHOP' 
+      and t2.TYPE_DIFF = '1005' 
+      and t2.CONST_ID = t.JUMP_GROUP 
+    where 1 = 1 
+      and t.USE_IDENT = '0' 
+      and t.PRODUCT_SUPERM_IDENT = '0' 
+      and t.JUMP_GROUP = #{jumpGroup,jdbcType=VARCHAR} 
+      <if test="ori != null">
+      and not exists (
+        select t9.APP_ID 
+        from TBL_COMMON_CODE_VALUE t9 
+        where t9.APP_ID = 'MSHOP' and t9.CONST_ID = t.JUMP_GROUP 
+          and t9.TYPE_DIFF = #{ori,jdbcType=VARCHAR} )
+      </if>
+    order by t.LIST_SORT 
+  </select>
+</mapper>

@@ -1,0 +1,8 @@
+dba:
+  flycms:
+    param: #参数
+      sample: sample #样例
+      homepNmetalCount: 3 #首页贵金属数
+      homepInformCount: 5 #首页资讯数
+      custMngHomepNmetalCount: 3 #客户经理首页贵金属数
+      custMngHomepInformCount: 5 #客户经理首页资讯数

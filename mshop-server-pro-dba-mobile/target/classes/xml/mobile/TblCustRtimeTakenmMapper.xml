@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblCustRtimeTakenmMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblCustRtimeTakenm">
+    <result column="RTIME_TAKENM_ID" jdbcType="VARCHAR" property="rtimeTakenmId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="ORG_NO" jdbcType="VARCHAR" property="orgNo"/>
+    <result column="PHONE" jdbcType="VARCHAR" property="phone"/>
+    <result column="LIVEUP_NO" jdbcType="VARCHAR" property="liveupNo"/>
+    <result column="QUEUENM_CHECKC" jdbcType="VARCHAR" property="queuenmCheckc"/>
+    <result column="TAKENM_DATE" jdbcType="VARCHAR" property="takenmDate"/>
+    <result column="TAKENM_TIME" jdbcType="VARCHAR" property="takenmTime"/>
+    <result column="LIVEUP_STATUS" jdbcType="VARCHAR" property="liveupStatus"/>
+    <result column="SERVICE_ID" jdbcType="VARCHAR" property="serviceId"/>
+    <result column="SERVICE_NAME" jdbcType="VARCHAR" property="serviceName"/>
+    <result column="CAN_HANDLE_WINDOW" jdbcType="VARCHAR" property="canHandleWindow"/>
+    <result column="CUR_HANDLE_WINDOW" jdbcType="VARCHAR" property="curHandleWindow"/>
+    <result column="WAIT_NEMOP" jdbcType="VARCHAR" property="waitNemop"/>
+    <result column="OUTLETS_TOTAL_WAIT_NEMOP" jdbcType="VARCHAR" property="outletsTotalWaitNemop"/>
+    <result column="SUBS_CHAGENO_IDENT" jdbcType="VARCHAR" property="subsChagenoIdent"/>
+    <result column="SUBS_NO" jdbcType="VARCHAR" property="subsNo"/>
+    <result column="DEVICE_NUM" jdbcType="VARCHAR" property="deviceNum"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="DEL_IDENT" jdbcType="VARCHAR" property="delIdent"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+    <result column="UPDATE_TIME" jdbcType="VARCHAR" property="updateTime"/>
+    <result column="UPDATE_USER" jdbcType="VARCHAR" property="updateUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    RTIME_TAKENM_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, ORG_NO, PHONE, LIVEUP_NO,
+    QUEUENM_CHECKC, TAKENM_DATE, TAKENM_TIME, LIVEUP_STATUS, SERVICE_ID, SERVICE_NAME,
+    CAN_HANDLE_WINDOW, CUR_HANDLE_WINDOW, WAIT_NEMOP, OUTLETS_TOTAL_WAIT_NEMOP, SUBS_CHAGENO_IDENT, SUBS_NO,
+    DEVICE_NUM, RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5,
+    DEL_IDENT, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER
+  </sql>
+  <!-- 查询:客户实时取号表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_CUST_RTIME_TAKENM
+    where 1 = 1 
+      and RTIME_TAKENM_ID = #{rtimeTakenmId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:客户实时取号表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_CUST_RTIME_TAKENM
+    where 1 = 1 
+      and RTIME_TAKENM_ID = #{rtimeTakenmId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:客户实时取号表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustRtimeTakenm">
+    insert into TBL_CUST_RTIME_TAKENM 
+    (RTIME_TAKENM_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, ORG_NO, PHONE, LIVEUP_NO, 
+      QUEUENM_CHECKC, TAKENM_DATE, TAKENM_TIME, LIVEUP_STATUS, SERVICE_ID, SERVICE_NAME, 
+      CAN_HANDLE_WINDOW, CUR_HANDLE_WINDOW, WAIT_NEMOP, OUTLETS_TOTAL_WAIT_NEMOP, SUBS_CHAGENO_IDENT, SUBS_NO, 
+      DEVICE_NUM, RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5, 
+      DEL_IDENT, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER) 
+    values (#{rtimeTakenmId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{orgNo,jdbcType=VARCHAR}, 
+      #{phone,jdbcType=VARCHAR}, 
+      #{liveupNo,jdbcType=VARCHAR}, 
+      #{queuenmCheckc,jdbcType=VARCHAR}, 
+      #{takenmDate,jdbcType=VARCHAR}, 
+      #{takenmTime,jdbcType=VARCHAR}, 
+      #{liveupStatus,jdbcType=VARCHAR}, 
+      #{serviceId,jdbcType=VARCHAR}, 
+      #{serviceName,jdbcType=VARCHAR}, 
+      #{canHandleWindow,jdbcType=VARCHAR}, 
+      #{curHandleWindow,jdbcType=VARCHAR}, 
+      #{waitNemop,jdbcType=VARCHAR}, 
+      #{outletsTotalWaitNemop,jdbcType=VARCHAR}, 
+      #{subsChagenoIdent,jdbcType=VARCHAR}, 
+      #{subsNo,jdbcType=VARCHAR}, 
+      #{deviceNum,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{delIdent,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, 
+      #{updateUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:客户实时取号表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustRtimeTakenm">
+    insert into TBL_CUST_RTIME_TAKENM 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="rtimeTakenmId != null">
+        RTIME_TAKENM_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="orgNo != null">
+        ORG_NO, 
+      </if>
+      <if test="phone != null">
+        PHONE, 
+      </if>
+      <if test="liveupNo != null">
+        LIVEUP_NO, 
+      </if>
+      <if test="queuenmCheckc != null">
+        QUEUENM_CHECKC, 
+      </if>
+      <if test="takenmDate != null">
+        TAKENM_DATE, 
+      </if>
+      <if test="takenmTime != null">
+        TAKENM_TIME, 
+      </if>
+      <if test="liveupStatus != null">
+        LIVEUP_STATUS, 
+      </if>
+      <if test="serviceId != null">
+        SERVICE_ID, 
+      </if>
+      <if test="serviceName != null">
+        SERVICE_NAME, 
+      </if>
+      <if test="canHandleWindow != null">
+        CAN_HANDLE_WINDOW, 
+      </if>
+      <if test="curHandleWindow != null">
+        CUR_HANDLE_WINDOW, 
+      </if>
+      <if test="waitNemop != null">
+        WAIT_NEMOP, 
+      </if>
+      <if test="outletsTotalWaitNemop != null">
+        OUTLETS_TOTAL_WAIT_NEMOP, 
+      </if>
+      <if test="subsChagenoIdent != null">
+        SUBS_CHAGENO_IDENT, 
+      </if>
+      <if test="subsNo != null">
+        SUBS_NO, 
+      </if>
+      <if test="deviceNum != null">
+        DEVICE_NUM, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="delIdent != null">
+        DEL_IDENT, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="rtimeTakenmId != null">
+        #{rtimeTakenmId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="orgNo != null">
+        #{orgNo,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="liveupNo != null">
+        #{liveupNo,jdbcType=VARCHAR},
+      </if>
+      <if test="queuenmCheckc != null">
+        #{queuenmCheckc,jdbcType=VARCHAR},
+      </if>
+      <if test="takenmDate != null">
+        #{takenmDate,jdbcType=VARCHAR},
+      </if>
+      <if test="takenmTime != null">
+        #{takenmTime,jdbcType=VARCHAR},
+      </if>
+      <if test="liveupStatus != null">
+        #{liveupStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceId != null">
+        #{serviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceName != null">
+        #{serviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="canHandleWindow != null">
+        #{canHandleWindow,jdbcType=VARCHAR},
+      </if>
+      <if test="curHandleWindow != null">
+        #{curHandleWindow,jdbcType=VARCHAR},
+      </if>
+      <if test="waitNemop != null">
+        #{waitNemop,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsTotalWaitNemop != null">
+        #{outletsTotalWaitNemop,jdbcType=VARCHAR},
+      </if>
+      <if test="subsChagenoIdent != null">
+        #{subsChagenoIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="subsNo != null">
+        #{subsNo,jdbcType=VARCHAR},
+      </if>
+      <if test="deviceNum != null">
+        #{deviceNum,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="delIdent != null">
+        #{delIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateUser != null">
+        #{updateUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:客户实时取号表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustRtimeTakenm">
+    insert into TBL_CUST_RTIME_TAKENM 
+    (RTIME_TAKENM_ID, WECHAT_APP_ID, WECHAT_OPEN_ID, ORG_NO, PHONE, LIVEUP_NO, 
+      QUEUENM_CHECKC, TAKENM_DATE, TAKENM_TIME, LIVEUP_STATUS, SERVICE_ID, SERVICE_NAME, 
+      CAN_HANDLE_WINDOW, CUR_HANDLE_WINDOW, WAIT_NEMOP, OUTLETS_TOTAL_WAIT_NEMOP, SUBS_CHAGENO_IDENT, SUBS_NO, 
+      DEVICE_NUM, RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5, 
+      DEL_IDENT, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.rtimeTakenmId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.orgNo,jdbcType=VARCHAR}, 
+      #{value.phone,jdbcType=VARCHAR}, 
+      #{value.liveupNo,jdbcType=VARCHAR}, 
+      #{value.queuenmCheckc,jdbcType=VARCHAR}, 
+      #{value.takenmDate,jdbcType=VARCHAR}, 
+      #{value.takenmTime,jdbcType=VARCHAR}, 
+      #{value.liveupStatus,jdbcType=VARCHAR}, 
+      #{value.serviceId,jdbcType=VARCHAR}, 
+      #{value.serviceName,jdbcType=VARCHAR}, 
+      #{value.canHandleWindow,jdbcType=VARCHAR}, 
+      #{value.curHandleWindow,jdbcType=VARCHAR}, 
+      #{value.waitNemop,jdbcType=VARCHAR}, 
+      #{value.outletsTotalWaitNemop,jdbcType=VARCHAR}, 
+      #{value.subsChagenoIdent,jdbcType=VARCHAR}, 
+      #{value.subsNo,jdbcType=VARCHAR}, 
+      #{value.deviceNum,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.delIdent,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.updateTime,jdbcType=VARCHAR}, 
+      #{value.updateUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:客户实时取号表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustRtimeTakenm">
+    update TBL_CUST_RTIME_TAKENM 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="orgNo != null">
+        ORG_NO = #{orgNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phone != null">
+        PHONE = #{phone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="liveupNo != null">
+        LIVEUP_NO = #{liveupNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="queuenmCheckc != null">
+        QUEUENM_CHECKC = #{queuenmCheckc,jdbcType=VARCHAR}, 
+      </if>
+      <if test="takenmDate != null">
+        TAKENM_DATE = #{takenmDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="takenmTime != null">
+        TAKENM_TIME = #{takenmTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="liveupStatus != null">
+        LIVEUP_STATUS = #{liveupStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceId != null">
+        SERVICE_ID = #{serviceId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceName != null">
+        SERVICE_NAME = #{serviceName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="canHandleWindow != null">
+        CAN_HANDLE_WINDOW = #{canHandleWindow,jdbcType=VARCHAR}, 
+      </if>
+      <if test="curHandleWindow != null">
+        CUR_HANDLE_WINDOW = #{curHandleWindow,jdbcType=VARCHAR}, 
+      </if>
+      <if test="waitNemop != null">
+        WAIT_NEMOP = #{waitNemop,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsTotalWaitNemop != null">
+        OUTLETS_TOTAL_WAIT_NEMOP = #{outletsTotalWaitNemop,jdbcType=VARCHAR}, 
+      </if>
+      <if test="subsChagenoIdent != null">
+        SUBS_CHAGENO_IDENT = #{subsChagenoIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="subsNo != null">
+        SUBS_NO = #{subsNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="deviceNum != null">
+        DEVICE_NUM = #{deviceNum,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="delIdent != null">
+        DEL_IDENT = #{delIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and RTIME_TAKENM_ID = #{rtimeTakenmId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:客户实时取号表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblCustRtimeTakenm">
+    update TBL_CUST_RTIME_TAKENM 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      ORG_NO = #{orgNo,jdbcType=VARCHAR}, 
+      PHONE = #{phone,jdbcType=VARCHAR}, 
+      LIVEUP_NO = #{liveupNo,jdbcType=VARCHAR}, 
+      QUEUENM_CHECKC = #{queuenmCheckc,jdbcType=VARCHAR}, 
+      TAKENM_DATE = #{takenmDate,jdbcType=VARCHAR}, 
+      TAKENM_TIME = #{takenmTime,jdbcType=VARCHAR}, 
+      LIVEUP_STATUS = #{liveupStatus,jdbcType=VARCHAR}, 
+      SERVICE_ID = #{serviceId,jdbcType=VARCHAR}, 
+      SERVICE_NAME = #{serviceName,jdbcType=VARCHAR}, 
+      CAN_HANDLE_WINDOW = #{canHandleWindow,jdbcType=VARCHAR}, 
+      CUR_HANDLE_WINDOW = #{curHandleWindow,jdbcType=VARCHAR}, 
+      WAIT_NEMOP = #{waitNemop,jdbcType=VARCHAR}, 
+      OUTLETS_TOTAL_WAIT_NEMOP = #{outletsTotalWaitNemop,jdbcType=VARCHAR}, 
+      SUBS_CHAGENO_IDENT = #{subsChagenoIdent,jdbcType=VARCHAR}, 
+      SUBS_NO = #{subsNo,jdbcType=VARCHAR}, 
+      DEVICE_NUM = #{deviceNum,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      DEL_IDENT = #{delIdent,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and RTIME_TAKENM_ID = #{rtimeTakenmId,jdbcType=VARCHAR}
+  </update>
+  <!-- 删除:客户实时取号表-根据日期删除 -->
+  <delete id="deleteInfoByTakenmDate" parameterType="java.util.Map">
+    delete from TBL_CUST_RTIME_TAKENM
+    where 1 = 1 
+      and TAKENM_DATE &lt;= #{takenmDate,jdbcType=VARCHAR} 
+    limit #{delCount,jdbcType=BIGINT}
+  </delete>
+  <!-- 更新:客户实时取号表-性能优化 -->
+  <update id="updatePerformOptim">
+    optimize table TBL_CUST_RTIME_TAKENM 
+  </update>
+  <resultMap id="OrgLiveUpInfoMap" type="java.util.Map">
+	<result column="RESERVE1" jdbcType="VARCHAR" property="custName" />
+	<result column="SERVICE_NAME" jdbcType="VARCHAR" property="serviceName" />
+	<result column="LIVEUP_NO" jdbcType="VARCHAR" property="liveUpNo" />
+	<result column="QUEUENM_CHECKC" jdbcType="VARCHAR" property="queuenmCheckc" />
+	<result column="WAIT_NEMOP" jdbcType="VARCHAR" property="waitNemop" />
+	<result column="TAKENM_TIME" jdbcType="VARCHAR" property="takenmTime" />
+	<result column="LIVEUP_STATUS" jdbcType="VARCHAR" property="liveUpStatus" />
+  </resultMap>
+  <!-- 查询:客户实时取号表-查询客户经理排号列表 -->
+  <select id="selectOrgLiveUpInfoByOrgCustMng" parameterType="java.util.Map" resultMap="OrgLiveUpInfoMap">
+    select 
+      RESERVE1, SERVICE_NAME, LIVEUP_NO, QUEUENM_CHECKC, WAIT_NEMOP, TAKENM_TIME, LIVEUP_STATUS 
+    from TBL_CUST_RTIME_TAKENM 
+    where 1 = 1 
+      and ORG_NO = #{orgNo,jdbcType=VARCHAR} 
+      <if test="custMngNo != null">
+        and WECHAT_OPEN_ID = #{custMngNo,jdbcType=VARCHAR} 
+      </if>
+      and TAKENM_DATE = #{takenmDate,jdbcType=VARCHAR} 
+      <if test="liveupStatus != null">
+        and LIVEUP_STATUS = #{liveupStatus,jdbcType=VARCHAR} 
+      </if>
+      <if test="liveupStatus == null">
+        and LIVEUP_STATUS in ('1', '2') 
+      </if>
+      and ( DEL_IDENT is null or DEL_IDENT = '2' ) 
+  </select>
+  <!-- 查询:客户实时取号表-根据机构号和柜面参数查询客户实时取号信息 -->
+  <select id="selectCustRtimeTakenmInfoByOrgFtsParam" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_CUST_RTIME_TAKENM 
+    where 1 = 1 
+      and ORG_NO = #{orgNo,jdbcType=VARCHAR} 
+      and LIVEUP_NO = #{liveupNo,jdbcType=VARCHAR} 
+      and QUEUENM_CHECKC = #{queuenmCheckc,jdbcType=VARCHAR} 
+      and TAKENM_DATE = #{takenmDate,jdbcType=VARCHAR}  
+  </select>
+  <!-- 查询:用户访问量表-备份查询 -->
+  <select id="selectBackUpByRow" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_CUST_RTIME_TAKENM
+    where 1 = 1 
+      and TAKENM_DATE = #{takenmDate,jdbcType=VARCHAR}
+    order by RTIME_TAKENM_ID desc 
+    limit #{startCount,jdbcType=BIGINT}, #{bakCount,jdbcType=BIGINT}
+  </select>
+  <!-- 查询:营销微信推送表-取号日期查询 -->
+  <select id="selectCountByTakenmDate" parameterType="java.util.Map" resultType="java.lang.Integer">
+    select 
+      count(1) as TAKENM_QRY_NUM
+    from TBL_CUST_RTIME_TAKENM
+    where 1 = 1 
+      and TAKENM_DATE = #{takenmDate,jdbcType=VARCHAR}
+  </select>
+</mapper>

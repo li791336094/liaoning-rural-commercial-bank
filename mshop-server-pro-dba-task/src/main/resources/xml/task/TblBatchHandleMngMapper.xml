@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.task.TblBatchHandleMngMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMng">
+    <result column="BATCH_ID" jdbcType="VARCHAR" property="batchId"/>
+    <result column="SERVICE_ID" jdbcType="VARCHAR" property="serviceId"/>
+    <result column="BATCH_NAME" jdbcType="VARCHAR" property="batchName"/>
+    <result column="SERVICE_NAME" jdbcType="VARCHAR" property="serviceName"/>
+    <result column="UP_BATCH_ID" jdbcType="VARCHAR" property="upBatchId"/>
+    <result column="UP_SERVICE_ID" jdbcType="VARCHAR" property="upServiceId"/>
+    <result column="EXE_DATE" jdbcType="VARCHAR" property="exeDate"/>
+    <result column="BATCH_STATUS" jdbcType="VARCHAR" property="batchStatus"/>
+    <result column="EXE_START_DATE" jdbcType="VARCHAR" property="exeStartDate"/>
+    <result column="EXE_END_DATE" jdbcType="VARCHAR" property="exeEndDate"/>
+    <result column="BATCH_EFFECT" jdbcType="VARCHAR" property="batchEffect"/>
+    <result column="BATCH_MODE" jdbcType="VARCHAR" property="batchMode"/>
+    <result column="BATCH_COLL_GROUP_MODE" jdbcType="VARCHAR" property="batchCollGroupMode"/>
+    <result column="BATCH_EXE_MODE" jdbcType="VARCHAR" property="batchExeMode"/>
+    <result column="BATCH_DISP_MODE" jdbcType="VARCHAR" property="batchDispMode"/>
+    <result column="BATCH_EXE_NODE" jdbcType="VARCHAR" property="batchExeNode"/>
+    <result column="BATCH_EXE_EXPRES" jdbcType="VARCHAR" property="batchExeExpres"/>
+    <result column="BATCH_TYPE" jdbcType="VARCHAR" property="batchType"/>
+    <result column="BATCH_CONDIT" jdbcType="VARCHAR" property="batchCondit"/>
+    <result column="BATCH_EXPLAIN" jdbcType="VARCHAR" property="batchExplain"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="REC_UPD_USR_ID" jdbcType="VARCHAR" property="recUpdUsrId"/>
+    <result column="REC_CRT_USR_ID" jdbcType="VARCHAR" property="recCrtUsrId"/>
+    <result column="REC_UPD_TS" jdbcType="VARCHAR" property="recUpdTs"/>
+    <result column="REC_CRT_TS" jdbcType="VARCHAR" property="recCrtTs"/>
+  </resultMap>
+  <!-- 返回值:中间件实体数据块返回值 -->
+  <resultMap id="ResultMapWithBLOBs" extends="BaseResultMap" type="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngWithBLOBs">
+    <result column="BATCH_PARAM" jdbcType="CLOB" property="batchParam"/>
+    <result column="BATCH_ERROR_LOG" jdbcType="CLOB" property="batchErrorLog"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    BATCH_ID, SERVICE_ID, BATCH_NAME, SERVICE_NAME, UP_BATCH_ID, UP_SERVICE_ID,
+    EXE_DATE, BATCH_STATUS, EXE_START_DATE, EXE_END_DATE, BATCH_EFFECT, BATCH_MODE,
+    BATCH_COLL_GROUP_MODE, BATCH_EXE_MODE, BATCH_DISP_MODE, BATCH_EXE_NODE, BATCH_EXE_EXPRES, BATCH_TYPE,
+    BATCH_CONDIT, BATCH_EXPLAIN, RESERVE1, RESERVE2, RESERVE3, RESERVE4,
+    RESERVE5, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS, REC_CRT_TS
+  </sql>
+  <!-- SQL:中间件实体数据块SQL -->
+  <sql id="Blob_Column_List">
+    BATCH_PARAM, BATCH_ERROR_LOG
+  </sql>
+  <!-- 查询:批量处理管理表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngKey" resultMap="ResultMapWithBLOBs">
+    select 
+      <include refid="Base_Column_List" />
+      ,
+      <include refid="Blob_Column_List" />
+    from TBL_BATCH_HANDLE_MNG
+    where 1 = 1 
+      and BATCH_ID = #{batchId,jdbcType=VARCHAR}
+      and SERVICE_ID = #{serviceId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:批量处理管理表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngKey">
+    delete from TBL_BATCH_HANDLE_MNG
+    where 1 = 1 
+      and BATCH_ID = #{batchId,jdbcType=VARCHAR}
+      and SERVICE_ID = #{serviceId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:批量处理管理表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngWithBLOBs">
+    insert into TBL_BATCH_HANDLE_MNG 
+    (BATCH_ID, SERVICE_ID, BATCH_NAME, SERVICE_NAME, UP_BATCH_ID, UP_SERVICE_ID, 
+      EXE_DATE, BATCH_STATUS, EXE_START_DATE, EXE_END_DATE, BATCH_EFFECT, BATCH_MODE, 
+      BATCH_COLL_GROUP_MODE, BATCH_EXE_MODE, BATCH_DISP_MODE, BATCH_EXE_NODE, BATCH_EXE_EXPRES, BATCH_TYPE, 
+      BATCH_CONDIT, BATCH_EXPLAIN, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS, REC_CRT_TS, BATCH_PARAM, 
+      BATCH_ERROR_LOG) 
+    values (#{batchId,jdbcType=VARCHAR}, 
+      #{serviceId,jdbcType=VARCHAR}, 
+      #{batchName,jdbcType=VARCHAR}, 
+      #{serviceName,jdbcType=VARCHAR}, 
+      #{upBatchId,jdbcType=VARCHAR}, 
+      #{upServiceId,jdbcType=VARCHAR}, 
+      #{exeDate,jdbcType=VARCHAR}, 
+      #{batchStatus,jdbcType=VARCHAR}, 
+      #{exeStartDate,jdbcType=VARCHAR}, 
+      #{exeEndDate,jdbcType=VARCHAR}, 
+      #{batchEffect,jdbcType=VARCHAR}, 
+      #{batchMode,jdbcType=VARCHAR}, 
+      #{batchCollGroupMode,jdbcType=VARCHAR}, 
+      #{batchExeMode,jdbcType=VARCHAR}, 
+      #{batchDispMode,jdbcType=VARCHAR}, 
+      #{batchExeNode,jdbcType=VARCHAR}, 
+      #{batchExeExpres,jdbcType=VARCHAR}, 
+      #{batchType,jdbcType=VARCHAR}, 
+      #{batchCondit,jdbcType=VARCHAR}, 
+      #{batchExplain,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{recUpdUsrId,jdbcType=VARCHAR}, 
+      #{recCrtUsrId,jdbcType=VARCHAR}, 
+      #{recUpdTs,jdbcType=VARCHAR}, 
+      #{recCrtTs,jdbcType=VARCHAR}, 
+      #{batchParam,jdbcType=CLOB}, 
+      #{batchErrorLog,jdbcType=CLOB}) 
+  </insert>
+  <!-- 插入:批量处理管理表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngWithBLOBs">
+    insert into TBL_BATCH_HANDLE_MNG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="batchId != null">
+        BATCH_ID, 
+      </if>
+      <if test="serviceId != null">
+        SERVICE_ID, 
+      </if>
+      <if test="batchName != null">
+        BATCH_NAME, 
+      </if>
+      <if test="serviceName != null">
+        SERVICE_NAME, 
+      </if>
+      <if test="upBatchId != null">
+        UP_BATCH_ID, 
+      </if>
+      <if test="upServiceId != null">
+        UP_SERVICE_ID, 
+      </if>
+      <if test="exeDate != null">
+        EXE_DATE, 
+      </if>
+      <if test="batchStatus != null">
+        BATCH_STATUS, 
+      </if>
+      <if test="exeStartDate != null">
+        EXE_START_DATE, 
+      </if>
+      <if test="exeEndDate != null">
+        EXE_END_DATE, 
+      </if>
+      <if test="batchEffect != null">
+        BATCH_EFFECT, 
+      </if>
+      <if test="batchMode != null">
+        BATCH_MODE, 
+      </if>
+      <if test="batchCollGroupMode != null">
+        BATCH_COLL_GROUP_MODE, 
+      </if>
+      <if test="batchExeMode != null">
+        BATCH_EXE_MODE, 
+      </if>
+      <if test="batchDispMode != null">
+        BATCH_DISP_MODE, 
+      </if>
+      <if test="batchExeNode != null">
+        BATCH_EXE_NODE, 
+      </if>
+      <if test="batchExeExpres != null">
+        BATCH_EXE_EXPRES, 
+      </if>
+      <if test="batchType != null">
+        BATCH_TYPE, 
+      </if>
+      <if test="batchCondit != null">
+        BATCH_CONDIT, 
+      </if>
+      <if test="batchExplain != null">
+        BATCH_EXPLAIN, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="recUpdUsrId != null">
+        REC_UPD_USR_ID, 
+      </if>
+      <if test="recCrtUsrId != null">
+        REC_CRT_USR_ID, 
+      </if>
+      <if test="recUpdTs != null">
+        REC_UPD_TS, 
+      </if>
+      <if test="recCrtTs != null">
+        REC_CRT_TS, 
+      </if>
+      <if test="batchParam != null">
+        BATCH_PARAM, 
+      </if>
+      <if test="batchErrorLog != null">
+        BATCH_ERROR_LOG, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="batchId != null">
+        #{batchId,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceId != null">
+        #{serviceId,jdbcType=VARCHAR},
+      </if>
+      <if test="batchName != null">
+        #{batchName,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceName != null">
+        #{serviceName,jdbcType=VARCHAR},
+      </if>
+      <if test="upBatchId != null">
+        #{upBatchId,jdbcType=VARCHAR},
+      </if>
+      <if test="upServiceId != null">
+        #{upServiceId,jdbcType=VARCHAR},
+      </if>
+      <if test="exeDate != null">
+        #{exeDate,jdbcType=VARCHAR},
+      </if>
+      <if test="batchStatus != null">
+        #{batchStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="exeStartDate != null">
+        #{exeStartDate,jdbcType=VARCHAR},
+      </if>
+      <if test="exeEndDate != null">
+        #{exeEndDate,jdbcType=VARCHAR},
+      </if>
+      <if test="batchEffect != null">
+        #{batchEffect,jdbcType=VARCHAR},
+      </if>
+      <if test="batchMode != null">
+        #{batchMode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchCollGroupMode != null">
+        #{batchCollGroupMode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchExeMode != null">
+        #{batchExeMode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchDispMode != null">
+        #{batchDispMode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchExeNode != null">
+        #{batchExeNode,jdbcType=VARCHAR},
+      </if>
+      <if test="batchExeExpres != null">
+        #{batchExeExpres,jdbcType=VARCHAR},
+      </if>
+      <if test="batchType != null">
+        #{batchType,jdbcType=VARCHAR},
+      </if>
+      <if test="batchCondit != null">
+        #{batchCondit,jdbcType=VARCHAR},
+      </if>
+      <if test="batchExplain != null">
+        #{batchExplain,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="recUpdUsrId != null">
+        #{recUpdUsrId,jdbcType=VARCHAR},
+      </if>
+      <if test="recCrtUsrId != null">
+        #{recCrtUsrId,jdbcType=VARCHAR},
+      </if>
+      <if test="recUpdTs != null">
+        #{recUpdTs,jdbcType=VARCHAR},
+      </if>
+      <if test="recCrtTs != null">
+        #{recCrtTs,jdbcType=VARCHAR},
+      </if>
+      <if test="batchParam != null">
+        #{batchParam,jdbcType=CLOB},
+      </if>
+      <if test="batchErrorLog != null">
+        #{batchErrorLog,jdbcType=CLOB},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:批量处理管理表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngWithBLOBs">
+    insert into TBL_BATCH_HANDLE_MNG 
+    (BATCH_ID, SERVICE_ID, BATCH_NAME, SERVICE_NAME, UP_BATCH_ID, UP_SERVICE_ID, 
+      EXE_DATE, BATCH_STATUS, EXE_START_DATE, EXE_END_DATE, BATCH_EFFECT, BATCH_MODE, 
+      BATCH_COLL_GROUP_MODE, BATCH_EXE_MODE, BATCH_DISP_MODE, BATCH_EXE_NODE, BATCH_EXE_EXPRES, BATCH_TYPE, 
+      BATCH_CONDIT, BATCH_EXPLAIN, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS, REC_CRT_TS, BATCH_PARAM, 
+      BATCH_ERROR_LOG) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.batchId,jdbcType=VARCHAR}, 
+      #{value.serviceId,jdbcType=VARCHAR}, 
+      #{value.batchName,jdbcType=VARCHAR}, 
+      #{value.serviceName,jdbcType=VARCHAR}, 
+      #{value.upBatchId,jdbcType=VARCHAR}, 
+      #{value.upServiceId,jdbcType=VARCHAR}, 
+      #{value.exeDate,jdbcType=VARCHAR}, 
+      #{value.batchStatus,jdbcType=VARCHAR}, 
+      #{value.exeStartDate,jdbcType=VARCHAR}, 
+      #{value.exeEndDate,jdbcType=VARCHAR}, 
+      #{value.batchEffect,jdbcType=VARCHAR}, 
+      #{value.batchMode,jdbcType=VARCHAR}, 
+      #{value.batchCollGroupMode,jdbcType=VARCHAR}, 
+      #{value.batchExeMode,jdbcType=VARCHAR}, 
+      #{value.batchDispMode,jdbcType=VARCHAR}, 
+      #{value.batchExeNode,jdbcType=VARCHAR}, 
+      #{value.batchExeExpres,jdbcType=VARCHAR}, 
+      #{value.batchType,jdbcType=VARCHAR}, 
+      #{value.batchCondit,jdbcType=VARCHAR}, 
+      #{value.batchExplain,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.recUpdUsrId,jdbcType=VARCHAR}, 
+      #{value.recCrtUsrId,jdbcType=VARCHAR}, 
+      #{value.recUpdTs,jdbcType=VARCHAR}, 
+      #{value.recCrtTs,jdbcType=VARCHAR}, 
+      #{value.batchParam,jdbcType=CLOB}, 
+      #{value.batchErrorLog,jdbcType=CLOB}) 
+    </foreach >
+  </insert>
+  <!-- 更新:批量处理管理表-基础更新-数据块实体-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngWithBLOBs">
+    update TBL_BATCH_HANDLE_MNG 
+    <set>
+      <if test="batchName != null">
+        BATCH_NAME = #{batchName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceName != null">
+        SERVICE_NAME = #{serviceName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="upBatchId != null">
+        UP_BATCH_ID = #{upBatchId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="upServiceId != null">
+        UP_SERVICE_ID = #{upServiceId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="exeDate != null">
+        EXE_DATE = #{exeDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchStatus != null">
+        BATCH_STATUS = #{batchStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="exeStartDate != null">
+        EXE_START_DATE = #{exeStartDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="exeEndDate != null">
+        EXE_END_DATE = #{exeEndDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchEffect != null">
+        BATCH_EFFECT = #{batchEffect,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchMode != null">
+        BATCH_MODE = #{batchMode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchCollGroupMode != null">
+        BATCH_COLL_GROUP_MODE = #{batchCollGroupMode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchExeMode != null">
+        BATCH_EXE_MODE = #{batchExeMode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchDispMode != null">
+        BATCH_DISP_MODE = #{batchDispMode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchExeNode != null">
+        BATCH_EXE_NODE = #{batchExeNode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchExeExpres != null">
+        BATCH_EXE_EXPRES = #{batchExeExpres,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchType != null">
+        BATCH_TYPE = #{batchType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchCondit != null">
+        BATCH_CONDIT = #{batchCondit,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchExplain != null">
+        BATCH_EXPLAIN = #{batchExplain,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recUpdUsrId != null">
+        REC_UPD_USR_ID = #{recUpdUsrId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recCrtUsrId != null">
+        REC_CRT_USR_ID = #{recCrtUsrId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recUpdTs != null">
+        REC_UPD_TS = #{recUpdTs,jdbcType=VARCHAR}, 
+      </if>
+      <if test="recCrtTs != null">
+        REC_CRT_TS = #{recCrtTs,jdbcType=VARCHAR}, 
+      </if>
+      <if test="batchParam != null">
+        BATCH_PARAM = #{batchParam,jdbcType=CLOB}, 
+      </if>
+      <if test="batchErrorLog != null">
+        BATCH_ERROR_LOG = #{batchErrorLog,jdbcType=CLOB}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and BATCH_ID = #{batchId,jdbcType=VARCHAR}
+      and SERVICE_ID = #{serviceId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:批量处理管理表-基础更新-数据块实体 -->
+  <update id="updateByPrimaryKeyWithBLOBs" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMngWithBLOBs">
+    update TBL_BATCH_HANDLE_MNG 
+    set BATCH_NAME = #{batchName,jdbcType=VARCHAR}, 
+      SERVICE_NAME = #{serviceName,jdbcType=VARCHAR}, 
+      UP_BATCH_ID = #{upBatchId,jdbcType=VARCHAR}, 
+      UP_SERVICE_ID = #{upServiceId,jdbcType=VARCHAR}, 
+      EXE_DATE = #{exeDate,jdbcType=VARCHAR}, 
+      BATCH_STATUS = #{batchStatus,jdbcType=VARCHAR}, 
+      EXE_START_DATE = #{exeStartDate,jdbcType=VARCHAR}, 
+      EXE_END_DATE = #{exeEndDate,jdbcType=VARCHAR}, 
+      BATCH_EFFECT = #{batchEffect,jdbcType=VARCHAR}, 
+      BATCH_MODE = #{batchMode,jdbcType=VARCHAR}, 
+      BATCH_COLL_GROUP_MODE = #{batchCollGroupMode,jdbcType=VARCHAR}, 
+      BATCH_EXE_MODE = #{batchExeMode,jdbcType=VARCHAR}, 
+      BATCH_DISP_MODE = #{batchDispMode,jdbcType=VARCHAR}, 
+      BATCH_EXE_NODE = #{batchExeNode,jdbcType=VARCHAR}, 
+      BATCH_EXE_EXPRES = #{batchExeExpres,jdbcType=VARCHAR}, 
+      BATCH_TYPE = #{batchType,jdbcType=VARCHAR}, 
+      BATCH_CONDIT = #{batchCondit,jdbcType=VARCHAR}, 
+      BATCH_EXPLAIN = #{batchExplain,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      REC_UPD_USR_ID = #{recUpdUsrId,jdbcType=VARCHAR}, 
+      REC_CRT_USR_ID = #{recCrtUsrId,jdbcType=VARCHAR}, 
+      REC_UPD_TS = #{recUpdTs,jdbcType=VARCHAR}, 
+      REC_CRT_TS = #{recCrtTs,jdbcType=VARCHAR}, 
+      BATCH_PARAM = #{batchParam,jdbcType=CLOB}, 
+      BATCH_ERROR_LOG = #{batchErrorLog,jdbcType=CLOB} 
+    where 1 = 1 
+      and BATCH_ID = #{batchId,jdbcType=VARCHAR}
+      and SERVICE_ID = #{serviceId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:批量处理管理表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.task.TblBatchHandleMng">
+    update TBL_BATCH_HANDLE_MNG 
+    set BATCH_NAME = #{batchName,jdbcType=VARCHAR}, 
+      SERVICE_NAME = #{serviceName,jdbcType=VARCHAR}, 
+      UP_BATCH_ID = #{upBatchId,jdbcType=VARCHAR}, 
+      UP_SERVICE_ID = #{upServiceId,jdbcType=VARCHAR}, 
+      EXE_DATE = #{exeDate,jdbcType=VARCHAR}, 
+      BATCH_STATUS = #{batchStatus,jdbcType=VARCHAR}, 
+      EXE_START_DATE = #{exeStartDate,jdbcType=VARCHAR}, 
+      EXE_END_DATE = #{exeEndDate,jdbcType=VARCHAR}, 
+      BATCH_EFFECT = #{batchEffect,jdbcType=VARCHAR}, 
+      BATCH_MODE = #{batchMode,jdbcType=VARCHAR}, 
+      BATCH_COLL_GROUP_MODE = #{batchCollGroupMode,jdbcType=VARCHAR}, 
+      BATCH_EXE_MODE = #{batchExeMode,jdbcType=VARCHAR}, 
+      BATCH_DISP_MODE = #{batchDispMode,jdbcType=VARCHAR}, 
+      BATCH_EXE_NODE = #{batchExeNode,jdbcType=VARCHAR}, 
+      BATCH_EXE_EXPRES = #{batchExeExpres,jdbcType=VARCHAR}, 
+      BATCH_TYPE = #{batchType,jdbcType=VARCHAR}, 
+      BATCH_CONDIT = #{batchCondit,jdbcType=VARCHAR}, 
+      BATCH_EXPLAIN = #{batchExplain,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      REC_UPD_USR_ID = #{recUpdUsrId,jdbcType=VARCHAR}, 
+      REC_CRT_USR_ID = #{recCrtUsrId,jdbcType=VARCHAR}, 
+      REC_UPD_TS = #{recUpdTs,jdbcType=VARCHAR}, 
+      REC_CRT_TS = #{recCrtTs,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and BATCH_ID = #{batchId,jdbcType=VARCHAR}
+      and SERVICE_ID = #{serviceId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:批量处理管理表-批量处理表达式信息查询 -->
+  <select id="selectBatchHandleExpresInfo" resultType="java.util.Map">
+    select 
+      BATCH_ID as batchId, 
+      SERVICE_ID as serviceId, 
+      BATCH_EXE_EXPRES as batchExeExpres 
+    from TBL_BATCH_HANDLE_MNG 
+    where 1 = 1 
+      and BATCH_EFFECT = '0' 
+      and BATCH_DISP_MODE != '1' 
+    order by BATCH_ID, SERVICE_ID 
+  </select>
+</mapper>

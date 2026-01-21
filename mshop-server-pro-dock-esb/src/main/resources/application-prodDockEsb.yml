@@ -1,0 +1,21 @@
+dock:
+  esb:
+    param: #参数
+      sample: sample #样例
+      sysName: MSHOP #系统名称
+      sysCnName: 金融微店 #系统中文名称
+      channelNumName: 701039 #渠道编号名称
+      channelNumCnName: 业务管理渠道-业务系统-金融微店 #渠道编号中文名称
+      sysPadd: M #系统填充
+      transTeller: ZZ0050 #交易柜员
+      transOrg: '0001' #交易机构
+    http: #ESB代理
+      httpUrl: http://127.0.0.1:3251/ #请求接口地址
+      httpUrlDirectcPMS: http://6.1.18.91:5002 #直连产品营销平台请求接口地址
+      httpUrlDirectcCFTS: http://127.0.0.1:3251/ #更改为UAT环境请求接口地址线上营业厅
+      httpUrlDirectcCCSP: http://127.0.0.1:3251/ #更改为UAT环境请求接口地址10-CCSP-法人特色服务平台
+      httpUrlDirectcCRM: http://127.0.0.1:3251/ #更改为UAT环境请求接口地址CRM-客户关系管理系统
+      httpUrlDirectcOCRM: http://127.0.0.1:3251/ #更改为UAT环境请求接口地址OCRM-客户关系管理系统（旧）
+      httpEncode: UTF-8 #编码格式
+      httpTimeOut: 60 #超时时间
+      httpMessageFormat: text/json #报文格式

@@ -1,0 +1,8 @@
+dock:
+  outside:
+    directc:
+      param: #参数
+        sample: sample #样例
+      weChat:
+        baseUrl: http://11.2.13.11:8092/wechatpayAuth
+        jsCodeUrl: http://11.2.13.11:8092/wechatpayAuth/sns/jscode2session

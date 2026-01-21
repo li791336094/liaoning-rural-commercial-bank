@@ -1,0 +1,8 @@
+com\cn\lnrcc\mshop\dock\outside\directc\MshopDockOutsideDirectcCommonService.class
+com\cn\lnrcc\mshop\dock\outside\directc\wechat\MshopDockOutsideDirectcWechatAuthService.class
+com\cn\lnrcc\mshop\config\DockOutsideDirectcConfig.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\dock\outside\directc\wechat\MshopDockOutsideDirectcWechatCommonService.class
+com\cn\lnrcc\mshop\main\MshopProDockOutsideDirectcMain.class
+com\cn\lnrcc\mshop\dock\outside\directc\wechat\MshopDockOutsideDirectcWechatPushService.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class

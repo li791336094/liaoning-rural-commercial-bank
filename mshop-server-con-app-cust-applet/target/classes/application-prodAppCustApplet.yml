@@ -1,0 +1,28 @@
+app:
+  cust:
+    applet:
+      param: #参数
+        sample: sample #样例
+        appKey: mykey123456 #MD5密钥
+        mchntNo: 454NXKJ60120001 #金信微金融小程序商户号
+        merchantId: 100001 #企业微信商户ID
+        appId: wxe60ac8d0cb3293c0 #微信APPID
+        appSecret: db5a16caa5ac2d781b8d5575d4e1943b
+        wechatBindCardPrivatekeyName: /mshop/file/cert/wechatBindCardPrivatekey-20221110.key #微信绑卡私钥
+        headscpStorePath: /mshop/file/headscp/ #头像存储路径
+        headscpFileHead: 'USER_' #头像文件头
+        headscpDefaultIcon: https://mstore.lnrcb.cn:8446/images/appImg/bg/headscpDefaultIcon.png #头像默认图标
+        wechatOfficlNoQRCode: https://mstore.lnrcb.cn:8446/images/showCode/wechatOfficlNoQRCode.png #微信公众号二维码
+        tencentMapSk: w7c0rmgsrKb0RK5K8okGkXNkgSSncZWS #腾讯地图组件SK
+      marketQRCodeInfo: #营销二维码信息
+        codeWidth: 700 #二维码宽度
+        codeHeight: 700 #二维码高度
+        tempPath: /mshop/file/qRCodeInfo/tempPath/ # #临时路径
+        generalQRCodeAddr: https://mstore.lnrcb.cn:8446/mstore-web/code/questionnaire/?data= #普通二维码地址
+        appletAddr: myPackagesA/pages/questionnaire/questionnaire?ID= #小程序地址
+        generalQRCodeFormat: png #普通二维码格式
+      remoteBank: #远程银行
+        remoteBankDeviceType: online #设备类型
+        remoteBankAppId: LNNX #应用ID
+        remoteBankAPPLYCHANNELCODE: C008 #应用渠道
+        remoteBankJudgeFlag: NORMAL #视频流程标志

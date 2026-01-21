@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.flycms.FlyArticleColumnMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.flycms.FlyArticleColumn">
+    <result column="id" jdbcType="BIGINT" property="id"/>
+    <result column="title" jdbcType="VARCHAR" property="title"/>
+    <result column="color" jdbcType="VARCHAR" property="color"/>
+    <result column="status" jdbcType="TINYINT" property="status"/>
+    <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
+    <result column="update_time" jdbcType="TIMESTAMP" property="updateTime"/>
+    <result column="branch_id" jdbcType="VARCHAR" property="branchId"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    id, title, color, status, create_time, update_time,
+    branch_id
+  </sql>
+  <!-- 查询:文章栏目关系表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="java.math.BigDecimal" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from fly_article_column
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:文章栏目关系表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+    delete from fly_article_column
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+  </delete>
+  <!-- 插入:文章栏目关系表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleColumn">
+    insert into fly_article_column 
+    (id, title, color, status, create_time, update_time, 
+      branch_id) 
+    values (#{id,jdbcType=BIGINT}, 
+      #{title,jdbcType=VARCHAR}, 
+      #{color,jdbcType=VARCHAR}, 
+      #{status,jdbcType=TINYINT}, 
+      #{createTime,jdbcType=TIMESTAMP}, 
+      #{updateTime,jdbcType=TIMESTAMP}, 
+      #{branchId,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:文章栏目关系表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleColumn">
+    insert into fly_article_column 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        id, 
+      </if>
+      <if test="title != null">
+        title, 
+      </if>
+      <if test="color != null">
+        color, 
+      </if>
+      <if test="status != null">
+        status, 
+      </if>
+      <if test="createTime != null">
+        create_time, 
+      </if>
+      <if test="updateTime != null">
+        update_time, 
+      </if>
+      <if test="branchId != null">
+        branch_id, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=BIGINT},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="color != null">
+        #{color,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=TINYINT},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="branchId != null">
+        #{branchId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:文章栏目关系表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleColumn">
+    insert into fly_article_column 
+    (id, title, color, status, create_time, update_time, 
+      branch_id) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.id,jdbcType=BIGINT}, 
+      #{value.title,jdbcType=VARCHAR}, 
+      #{value.color,jdbcType=VARCHAR}, 
+      #{value.status,jdbcType=TINYINT}, 
+      #{value.createTime,jdbcType=TIMESTAMP}, 
+      #{value.updateTime,jdbcType=TIMESTAMP}, 
+      #{value.branchId,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:文章栏目关系表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleColumn">
+    update fly_article_column 
+    <set>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR}, 
+      </if>
+      <if test="color != null">
+        color = #{color,jdbcType=VARCHAR}, 
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=TINYINT}, 
+      </if>
+      <if test="createTime != null">
+        create_time = #{createTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="updateTime != null">
+        update_time = #{updateTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="branchId != null">
+        branch_id = #{branchId,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+  </update>
+  <!-- 更新:文章栏目关系表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.flycms.FlyArticleColumn">
+    update fly_article_column 
+    set title = #{title,jdbcType=VARCHAR}, 
+      color = #{color,jdbcType=VARCHAR}, 
+      status = #{status,jdbcType=TINYINT}, 
+      create_time = #{createTime,jdbcType=TIMESTAMP}, 
+      update_time = #{updateTime,jdbcType=TIMESTAMP}, 
+      branch_id = #{branchId,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and id = #{id,jdbcType=BIGINT}
+  </update>
+</mapper>

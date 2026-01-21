@@ -1,0 +1,6 @@
+plug:
+  kafka:
+    oushu:
+      param: #参数
+        sample: sample #样例
+      partCount: 1 #分区数

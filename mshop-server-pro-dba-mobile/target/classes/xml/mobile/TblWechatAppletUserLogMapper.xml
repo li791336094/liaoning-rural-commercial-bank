@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblWechatAppletUserLogMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLog">
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="PHONE" jdbcType="VARCHAR" property="phone"/>
+    <result column="USER_SNAME" jdbcType="VARCHAR" property="userSname"/>
+    <result column="PID_NO" jdbcType="VARCHAR" property="pidNo"/>
+    <result column="USER_SEX" jdbcType="VARCHAR" property="userSex"/>
+    <result column="CUST_ORIGIN_CHANNEL" jdbcType="VARCHAR" property="custOriginChannel"/>
+    <result column="CUST_CHANGE_CHANNEL" jdbcType="VARCHAR" property="custChangeChannel"/>
+    <result column="BELONG_CUST_MNG" jdbcType="VARCHAR" property="belongCustMng"/>
+    <result column="LATE_CLIENT_IP" jdbcType="VARCHAR" property="lateClientIp"/>
+    <result column="LATE_LONGITUDE" jdbcType="VARCHAR" property="lateLongitude"/>
+    <result column="LATE_LATITUDE" jdbcType="VARCHAR" property="lateLatitude"/>
+    <result column="LATE_OUTLETS_ORG" jdbcType="VARCHAR" property="lateOutletsOrg"/>
+    <result column="LATE_ARTIF_ORG" jdbcType="VARCHAR" property="lateArtifOrg"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    WECHAT_APP_ID, WECHAT_OPEN_ID, PHONE, USER_SNAME, PID_NO, USER_SEX,
+    CUST_ORIGIN_CHANNEL, CUST_CHANGE_CHANNEL, BELONG_CUST_MNG, LATE_CLIENT_IP, LATE_LONGITUDE, LATE_LATITUDE,
+    LATE_OUTLETS_ORG, LATE_ARTIF_ORG, RESERVE1, RESERVE2, RESERVE3, RESERVE4,
+    RESERVE5, CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- 查询:微信小程序用户日志表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLogKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_WECHAT_APPLET_USER_LOG
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+      and PHONE = #{phone,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:微信小程序用户日志表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLogKey">
+    delete from TBL_WECHAT_APPLET_USER_LOG
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+      and PHONE = #{phone,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:微信小程序用户日志表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLog">
+    insert into TBL_WECHAT_APPLET_USER_LOG 
+    (WECHAT_APP_ID, WECHAT_OPEN_ID, PHONE, USER_SNAME, PID_NO, USER_SEX, 
+      CUST_ORIGIN_CHANNEL, CUST_CHANGE_CHANNEL, BELONG_CUST_MNG, LATE_CLIENT_IP, LATE_LONGITUDE, LATE_LATITUDE, 
+      LATE_OUTLETS_ORG, LATE_ARTIF_ORG, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, CREATE_TIME, CREATE_USER) 
+    values (#{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{phone,jdbcType=VARCHAR}, 
+      #{userSname,jdbcType=VARCHAR}, 
+      #{pidNo,jdbcType=VARCHAR}, 
+      #{userSex,jdbcType=VARCHAR}, 
+      #{custOriginChannel,jdbcType=VARCHAR}, 
+      #{custChangeChannel,jdbcType=VARCHAR}, 
+      #{belongCustMng,jdbcType=VARCHAR}, 
+      #{lateClientIp,jdbcType=VARCHAR}, 
+      #{lateLongitude,jdbcType=VARCHAR}, 
+      #{lateLatitude,jdbcType=VARCHAR}, 
+      #{lateOutletsOrg,jdbcType=VARCHAR}, 
+      #{lateArtifOrg,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:微信小程序用户日志表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLog">
+    insert into TBL_WECHAT_APPLET_USER_LOG 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="phone != null">
+        PHONE, 
+      </if>
+      <if test="userSname != null">
+        USER_SNAME, 
+      </if>
+      <if test="pidNo != null">
+        PID_NO, 
+      </if>
+      <if test="userSex != null">
+        USER_SEX, 
+      </if>
+      <if test="custOriginChannel != null">
+        CUST_ORIGIN_CHANNEL, 
+      </if>
+      <if test="custChangeChannel != null">
+        CUST_CHANGE_CHANNEL, 
+      </if>
+      <if test="belongCustMng != null">
+        BELONG_CUST_MNG, 
+      </if>
+      <if test="lateClientIp != null">
+        LATE_CLIENT_IP, 
+      </if>
+      <if test="lateLongitude != null">
+        LATE_LONGITUDE, 
+      </if>
+      <if test="lateLatitude != null">
+        LATE_LATITUDE, 
+      </if>
+      <if test="lateOutletsOrg != null">
+        LATE_OUTLETS_ORG, 
+      </if>
+      <if test="lateArtifOrg != null">
+        LATE_ARTIF_ORG, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="userSname != null">
+        #{userSname,jdbcType=VARCHAR},
+      </if>
+      <if test="pidNo != null">
+        #{pidNo,jdbcType=VARCHAR},
+      </if>
+      <if test="userSex != null">
+        #{userSex,jdbcType=VARCHAR},
+      </if>
+      <if test="custOriginChannel != null">
+        #{custOriginChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="custChangeChannel != null">
+        #{custChangeChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="belongCustMng != null">
+        #{belongCustMng,jdbcType=VARCHAR},
+      </if>
+      <if test="lateClientIp != null">
+        #{lateClientIp,jdbcType=VARCHAR},
+      </if>
+      <if test="lateLongitude != null">
+        #{lateLongitude,jdbcType=VARCHAR},
+      </if>
+      <if test="lateLatitude != null">
+        #{lateLatitude,jdbcType=VARCHAR},
+      </if>
+      <if test="lateOutletsOrg != null">
+        #{lateOutletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="lateArtifOrg != null">
+        #{lateArtifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:微信小程序用户日志表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLog">
+    insert into TBL_WECHAT_APPLET_USER_LOG 
+    (WECHAT_APP_ID, WECHAT_OPEN_ID, PHONE, USER_SNAME, PID_NO, USER_SEX, 
+      CUST_ORIGIN_CHANNEL, CUST_CHANGE_CHANNEL, BELONG_CUST_MNG, LATE_CLIENT_IP, LATE_LONGITUDE, LATE_LATITUDE, 
+      LATE_OUTLETS_ORG, LATE_ARTIF_ORG, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, CREATE_TIME, CREATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.phone,jdbcType=VARCHAR}, 
+      #{value.userSname,jdbcType=VARCHAR}, 
+      #{value.pidNo,jdbcType=VARCHAR}, 
+      #{value.userSex,jdbcType=VARCHAR}, 
+      #{value.custOriginChannel,jdbcType=VARCHAR}, 
+      #{value.custChangeChannel,jdbcType=VARCHAR}, 
+      #{value.belongCustMng,jdbcType=VARCHAR}, 
+      #{value.lateClientIp,jdbcType=VARCHAR}, 
+      #{value.lateLongitude,jdbcType=VARCHAR}, 
+      #{value.lateLatitude,jdbcType=VARCHAR}, 
+      #{value.lateOutletsOrg,jdbcType=VARCHAR}, 
+      #{value.lateArtifOrg,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:微信小程序用户日志表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLog">
+    update TBL_WECHAT_APPLET_USER_LOG 
+    <set>
+      <if test="userSname != null">
+        USER_SNAME = #{userSname,jdbcType=VARCHAR}, 
+      </if>
+      <if test="pidNo != null">
+        PID_NO = #{pidNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="userSex != null">
+        USER_SEX = #{userSex,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custOriginChannel != null">
+        CUST_ORIGIN_CHANNEL = #{custOriginChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custChangeChannel != null">
+        CUST_CHANGE_CHANNEL = #{custChangeChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="belongCustMng != null">
+        BELONG_CUST_MNG = #{belongCustMng,jdbcType=VARCHAR}, 
+      </if>
+      <if test="lateClientIp != null">
+        LATE_CLIENT_IP = #{lateClientIp,jdbcType=VARCHAR}, 
+      </if>
+      <if test="lateLongitude != null">
+        LATE_LONGITUDE = #{lateLongitude,jdbcType=VARCHAR}, 
+      </if>
+      <if test="lateLatitude != null">
+        LATE_LATITUDE = #{lateLatitude,jdbcType=VARCHAR}, 
+      </if>
+      <if test="lateOutletsOrg != null">
+        LATE_OUTLETS_ORG = #{lateOutletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="lateArtifOrg != null">
+        LATE_ARTIF_ORG = #{lateArtifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+      and PHONE = #{phone,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:微信小程序用户日志表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblWechatAppletUserLog">
+    update TBL_WECHAT_APPLET_USER_LOG 
+    set USER_SNAME = #{userSname,jdbcType=VARCHAR}, 
+      PID_NO = #{pidNo,jdbcType=VARCHAR}, 
+      USER_SEX = #{userSex,jdbcType=VARCHAR}, 
+      CUST_ORIGIN_CHANNEL = #{custOriginChannel,jdbcType=VARCHAR}, 
+      CUST_CHANGE_CHANNEL = #{custChangeChannel,jdbcType=VARCHAR}, 
+      BELONG_CUST_MNG = #{belongCustMng,jdbcType=VARCHAR}, 
+      LATE_CLIENT_IP = #{lateClientIp,jdbcType=VARCHAR}, 
+      LATE_LONGITUDE = #{lateLongitude,jdbcType=VARCHAR}, 
+      LATE_LATITUDE = #{lateLatitude,jdbcType=VARCHAR}, 
+      LATE_OUTLETS_ORG = #{lateOutletsOrg,jdbcType=VARCHAR}, 
+      LATE_ARTIF_ORG = #{lateArtifOrg,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}
+      and PHONE = #{phone,jdbcType=VARCHAR}
+  </update>
+</mapper>

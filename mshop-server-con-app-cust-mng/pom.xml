@@ -1,0 +1,116 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.1.6.RELEASE</version>
+  </parent>
+
+  <groupId>com.cn.lnrcc.mshop</groupId>
+  <artifactId>mshop-server-con-app-cust-mng</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>mshop-server-con-app-cust-mng</name>
+  <url>http://maven.apache.org</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+    <!-- 微服务启动组件 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- Dubbo插件依赖包 -->
+    <dependency>
+      <groupId>org.apache.dubbo</groupId>
+      <artifactId>dubbo-spring-boot-starter</artifactId>
+      <version>2.7.15</version>
+    </dependency>
+    <!-- Dubbo -->
+    <dependency>
+      <groupId>org.apache.dubbo</groupId>
+      <artifactId>dubbo</artifactId>
+      <version>2.7.15</version>
+    </dependency>
+    <!-- 事务控制 -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-tx</artifactId>
+    </dependency>
+    <!-- Zookeeper客户端框架-连接管理、重试机制 -->
+    <dependency>
+      <groupId>org.apache.curator</groupId>
+      <artifactId>curator-framework</artifactId>
+      <version>2.10.0</version>
+    </dependency>
+    <!-- Zookeeper客户端框架-客户端特性 -->
+    <dependency>
+      <groupId>org.apache.curator</groupId>
+      <artifactId>curator-client</artifactId>
+      <version>2.10.0</version>
+    </dependency>
+    <!-- Zookeeper客户端框架-典型应用场景 -->
+    <dependency>
+      <groupId>org.apache.curator</groupId>
+      <artifactId>curator-recipes</artifactId>
+      <version>2.10.0</version>
+    </dependency>
+    <!-- Jedis客户端 -->
+    <dependency>
+      <groupId>redis.clients</groupId>
+      <artifactId>jedis</artifactId>
+    </dependency>
+    <!-- 健康检查、审计、统计和监控 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <!-- 辽宁农信基础架构接口 -->
+    <dependency>
+      <groupId>com.cn.lnrcc.framework</groupId>
+      <artifactId>lnrcc-server-interface</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+    <!-- 金信微金融系统接口 -->
+    <dependency>
+      <groupId>com.cn.lnrcc.mshop</groupId>
+      <artifactId>mshop-server-interface</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+    <!-- 金信微金融系统对外接口 -->
+    <dependency>
+      <groupId>com.cn.lnrcc.mshop</groupId>
+      <artifactId>mshop-server-interface-foreign</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+    <!-- 微店基础包 -->
+    <dependency>
+      <groupId>com.cn.lnrcc</groupId>
+      <artifactId>ynet-framework-starter</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+	<dependency>
+	    <groupId>org.bouncycastle</groupId>
+	    <artifactId>bcprov-jdk15on</artifactId>
+	    <version>1.59</version>
+	</dependency>
+  </dependencies>
+  <!-- 添加spring-boot的maven插件 -->
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

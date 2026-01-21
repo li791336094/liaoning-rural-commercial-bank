@@ -1,0 +1,182 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.1.6.RELEASE</version>
+  </parent>
+
+  <groupId>com.cn.lnrcc.mshop</groupId>
+  <artifactId>mshop-server-pro-dock-inside-directc</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>mshop-server-pro-dock-inside-directc</name>
+  <url>http://maven.apache.org</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+    <!-- 微服务启动组件 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <!-- Dubbo插件依赖包 -->
+    <dependency>
+      <groupId>org.apache.dubbo</groupId>
+      <artifactId>dubbo-spring-boot-starter</artifactId>
+      <version>2.7.15</version>
+    </dependency>
+    <!-- Dubbo -->
+    <dependency>
+      <groupId>org.apache.dubbo</groupId>
+      <artifactId>dubbo</artifactId>
+      <version>2.7.15</version>
+    </dependency>
+    <!-- 事务控制 -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-tx</artifactId>
+    </dependency>
+    <!-- Zookeeper客户端框架-连接管理、重试机制 -->
+    <dependency>
+      <groupId>org.apache.curator</groupId>
+      <artifactId>curator-framework</artifactId>
+      <version>2.10.0</version>
+    </dependency>
+    <!-- Zookeeper客户端框架-客户端特性 -->
+    <dependency>
+      <groupId>org.apache.curator</groupId>
+      <artifactId>curator-client</artifactId>
+      <version>2.10.0</version>
+    </dependency>
+    <!-- Zookeeper客户端框架-典型应用场景 -->
+    <dependency>
+      <groupId>org.apache.curator</groupId>
+      <artifactId>curator-recipes</artifactId>
+      <version>2.10.0</version>
+    </dependency>
+    <!-- Jedis客户端 -->
+    <dependency>
+      <groupId>redis.clients</groupId>
+      <artifactId>jedis</artifactId>
+    </dependency>
+    <!-- 健康检查、审计、统计和监控 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <!-- 辽宁农信基础架构接口 -->
+    <dependency>
+      <groupId>com.cn.lnrcc.framework</groupId>
+      <artifactId>lnrcc-server-interface</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+    <!-- 金信微金融系统接口 -->
+    <dependency>
+      <groupId>com.cn.lnrcc.mshop</groupId>
+      <artifactId>mshop-server-interface</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
+    </dependency>
+	<!-- http客户端组件 -->
+    <dependency>
+	  <groupId>org.apache.httpcomponents</groupId>
+	  <artifactId>httpclient</artifactId>
+	</dependency>
+	<!-- 2022-07-28 辽宁农信开放银行提供的java基础sdk和业务sdk 开始 -->
+	<dependency>
+	    <groupId>com.lnrcb.open</groupId>
+	    <artifactId>lnrcb-open-bsc</artifactId>
+	    <version>1.0.0-release</version>
+	</dependency>
+	<dependency>
+	    <groupId>com.lnrcb.open</groupId>
+	    <artifactId>lnrcb-open-bsn</artifactId>
+	    <version>1.0.0-release</version>
+	</dependency>
+	<dependency>
+	    <groupId>org.bouncycastle</groupId>
+	    <artifactId>bcprov-jdk15to18</artifactId>
+	    <version>1.64</version>
+	</dependency>
+	<dependency>
+	    <groupId>commons-logging</groupId>
+	    <artifactId>commons-logging</artifactId>
+	    <version>1.2</version>
+	</dependency>
+	<dependency>
+	    <groupId>log4j</groupId>
+	    <artifactId>log4j</artifactId>
+	    <version>1.2.17</version>
+	</dependency>
+	<dependency>
+	    <groupId>com.alibaba</groupId>
+	    <artifactId>fastjson</artifactId>
+	    <version>1.2.74</version>
+	</dependency>
+	<!-- 2022-07-28 辽宁农信开放银行提供的java基础sdk和业务sdk 结束 -->
+	<!-- xml解析 -->
+	<dependency>
+	    <groupId>com.thoughtworks.xstream</groupId>
+	    <artifactId>xstream</artifactId>
+	    <version>1.3.1</version>
+	</dependency>
+	<dependency>
+	    <groupId>com.union</groupId>
+	    <artifactId>platform-api3-core</artifactId>
+	    <version>3.3.8</version>
+	</dependency>
+	<dependency>
+	    <groupId>org.bouncycastle</groupId>
+	    <artifactId>bcpkix-jdk15on</artifactId>
+	    <version>1.54</version>
+	</dependency>
+	<dependency>
+	    <groupId>org.bouncycastle</groupId>
+	    <artifactId>bcprov-jdk15on</artifactId>
+	    <version>1.54</version>
+	</dependency>
+	<dependency>
+	    <groupId>cfca.sadk.timestamp</groupId>
+	    <artifactId>TimeStampAPIv4</artifactId>
+	    <version>4.1.2.2</version>
+	</dependency>
+	<dependency>
+	    <groupId>com.itextpdf</groupId>
+	    <artifactId>itextpdf</artifactId>
+	    <version>5.5.13</version>
+	</dependency>
+	<dependency>
+	    <groupId>com.itextpdf.text.pdf.fonts</groupId>
+	    <artifactId>itext-asian</artifactId>
+	    <version>5.2.0</version>
+	</dependency>
+	<dependency>
+	    <groupId>cn.org.bjca.client</groupId>
+	    <artifactId>SVSClient</artifactId>
+	    <version>1.0</version>
+	</dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.7</version>
+    </dependency>
+  </dependencies>
+  <!-- 添加spring-boot的maven插件 -->
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

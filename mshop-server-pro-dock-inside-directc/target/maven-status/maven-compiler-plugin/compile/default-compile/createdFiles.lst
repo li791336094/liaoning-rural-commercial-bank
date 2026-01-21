@@ -1,0 +1,11 @@
+com\cn\lnrcc\mshop\dock\inside\directc\quec\MshopDockInsideDirectcQuecNoticeService.class
+com\cn\lnrcc\mshop\config\DockInsideDirectcConfig.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\dock\inside\directc\open\MshopDockInsideDirectcOpenCommonService.class
+com\cn\lnrcc\mshop\dock\inside\directc\MshopDockInsideDirectcCommonService.class
+com\cn\lnrcc\mshop\dock\inside\directc\crm\MshopDockInsideDirectcCrmCommonService.class
+com\cn\lnrcc\mshop\dock\inside\directc\quec\MshopDockInsideDirectcQuecCommonService.class
+com\cn\lnrcc\mshop\main\MshopProDockInsideDirectcMain.class
+com\cn\lnrcc\mshop\dock\inside\directc\crm\MshopDockInsideDirectcCrmQueryService.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class
+com\cn\lnrcc\mshop\dock\inside\directc\open\MshopDockInsideDirectcOpenQueryService.class

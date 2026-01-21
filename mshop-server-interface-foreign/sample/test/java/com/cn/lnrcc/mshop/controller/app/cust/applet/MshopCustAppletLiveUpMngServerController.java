@@ -1,0 +1,631 @@
+package com.cn.lnrcc.mshop.controller.app.cust.applet;
+
+import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.dubbo.config.annotation.Reference;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.cn.lnrcc.framework.controller.BaseMshopController;
+import com.cn.lnrcc.mshop.common.MessageConst;
+import com.cn.lnrcc.mshop.config.AppCustAppletConfig;
+import com.cn.lnrcc.mshop.plug.redis.CacheInterface;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.CustRtimeLiveUpTakenmRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.CustRtimeLiveUpTakenmResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.QueryCustRtimeLiveUpInfoRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.QueryCustRtimeLiveUpInfoResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.SubsNoRevLiveUpNoRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.SubsNoRevLiveUpNoResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.QuerySubsInfoRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.QuerySubsInfoResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.CannelSubsRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.CannelSubsResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.ORCDistSubsRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.ORCDistSubsResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.MsgVerCodeSubsRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.MsgVerCodeSubsResponseEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.MsgVerCodeSubsVerRequestEntity;
+import com.cn.lnrcc.mshop.entity.app.cust.applet.MsgVerCodeSubsVerResponseEntity;
+
+/**
+ * @金信微金融客户小程序排队管理服务类
+ * @author 包洪利
+ */
+@RestController
+@RequestMapping(value = "/app/cust/applet")
+public class MshopCustAppletLiveUpMngServerController extends BaseMshopController {
+
+	private final static Logger logger = LoggerFactory.getLogger(MshopCustAppletLiveUpMngServerController.class);
+
+	/** 金信微金融对接客户小程序模块参数配置类 */
+	@Autowired
+	private AppCustAppletConfig appCustAppletConfig;
+
+	/** Redis缓存操作类 */
+	@Reference(timeout = 120000)
+	private CacheInterface cacheInterface;
+
+    /**
+     * @客户实时排队取号
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/custRtimeLiveUpTakenm/", method = RequestMethod.POST)
+    public void custRtimeLiveUpTakenm(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            CustRtimeLiveUpTakenmRequestEntity custRtimeLiveUpTakenmRequestEntity = CustRtimeLiveUpTakenmRequestEntity.getCustRtimeLiveUpTakenmRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            CustRtimeLiveUpTakenmResponseEntity custRtimeLiveUpTakenmResponseEntity = new CustRtimeLiveUpTakenmResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(custRtimeLiveUpTakenmRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(custRtimeLiveUpTakenmRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!custRtimeLiveUpTakenmRequestEntity.checkIsEmpty()) {
+                logger.info(custRtimeLiveUpTakenmRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, custRtimeLiveUpTakenmResponseEntity.getCustRtimeLiveUpTakenmResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!custRtimeLiveUpTakenmRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, custRtimeLiveUpTakenmResponseEntity.getCustRtimeLiveUpTakenmResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!custRtimeLiveUpTakenmRequestEntity.checkOverBit()) {
+                logger.info(custRtimeLiveUpTakenmRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, custRtimeLiveUpTakenmResponseEntity.getCustRtimeLiveUpTakenmResponseEntityMap());
+                return;
+            }
+
+            custRtimeLiveUpTakenmResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            custRtimeLiveUpTakenmResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            custRtimeLiveUpTakenmResponseEntity.setNonceStr(custRtimeLiveUpTakenmRequestEntity.getNonceStr());
+            logger.info(custRtimeLiveUpTakenmResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, custRtimeLiveUpTakenmResponseEntity.getCustRtimeLiveUpTakenmResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @查询客户实时排队信息
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/queryCustRtimeLiveUpInfo/", method = RequestMethod.POST)
+    public void queryCustRtimeLiveUpInfo(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            QueryCustRtimeLiveUpInfoRequestEntity queryCustRtimeLiveUpInfoRequestEntity = QueryCustRtimeLiveUpInfoRequestEntity.getQueryCustRtimeLiveUpInfoRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            QueryCustRtimeLiveUpInfoResponseEntity queryCustRtimeLiveUpInfoResponseEntity = new QueryCustRtimeLiveUpInfoResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(queryCustRtimeLiveUpInfoRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(queryCustRtimeLiveUpInfoRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!queryCustRtimeLiveUpInfoRequestEntity.checkIsEmpty()) {
+                logger.info(queryCustRtimeLiveUpInfoRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, queryCustRtimeLiveUpInfoResponseEntity.getQueryCustRtimeLiveUpInfoResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!queryCustRtimeLiveUpInfoRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, queryCustRtimeLiveUpInfoResponseEntity.getQueryCustRtimeLiveUpInfoResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!queryCustRtimeLiveUpInfoRequestEntity.checkOverBit()) {
+                logger.info(queryCustRtimeLiveUpInfoRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, queryCustRtimeLiveUpInfoResponseEntity.getQueryCustRtimeLiveUpInfoResponseEntityMap());
+                return;
+            }
+
+            queryCustRtimeLiveUpInfoResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            queryCustRtimeLiveUpInfoResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            queryCustRtimeLiveUpInfoResponseEntity.setNonceStr(queryCustRtimeLiveUpInfoRequestEntity.getNonceStr());
+            logger.info(queryCustRtimeLiveUpInfoResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, queryCustRtimeLiveUpInfoResponseEntity.getQueryCustRtimeLiveUpInfoResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @预约号转排队号
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/subsNoRevLiveUpNo/", method = RequestMethod.POST)
+    public void subsNoRevLiveUpNo(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            SubsNoRevLiveUpNoRequestEntity subsNoRevLiveUpNoRequestEntity = SubsNoRevLiveUpNoRequestEntity.getSubsNoRevLiveUpNoRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            SubsNoRevLiveUpNoResponseEntity subsNoRevLiveUpNoResponseEntity = new SubsNoRevLiveUpNoResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(subsNoRevLiveUpNoRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(subsNoRevLiveUpNoRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!subsNoRevLiveUpNoRequestEntity.checkIsEmpty()) {
+                logger.info(subsNoRevLiveUpNoRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, subsNoRevLiveUpNoResponseEntity.getSubsNoRevLiveUpNoResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!subsNoRevLiveUpNoRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, subsNoRevLiveUpNoResponseEntity.getSubsNoRevLiveUpNoResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!subsNoRevLiveUpNoRequestEntity.checkOverBit()) {
+                logger.info(subsNoRevLiveUpNoRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, subsNoRevLiveUpNoResponseEntity.getSubsNoRevLiveUpNoResponseEntityMap());
+                return;
+            }
+
+            subsNoRevLiveUpNoResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            subsNoRevLiveUpNoResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            subsNoRevLiveUpNoResponseEntity.setNonceStr(subsNoRevLiveUpNoRequestEntity.getNonceStr());
+            logger.info(subsNoRevLiveUpNoResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, subsNoRevLiveUpNoResponseEntity.getSubsNoRevLiveUpNoResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @查询预约信息
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/querySubsInfo/", method = RequestMethod.POST)
+    public void querySubsInfo(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            QuerySubsInfoRequestEntity querySubsInfoRequestEntity = QuerySubsInfoRequestEntity.getQuerySubsInfoRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            QuerySubsInfoResponseEntity querySubsInfoResponseEntity = new QuerySubsInfoResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(querySubsInfoRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(querySubsInfoRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!querySubsInfoRequestEntity.checkIsEmpty()) {
+                logger.info(querySubsInfoRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, querySubsInfoResponseEntity.getQuerySubsInfoResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!querySubsInfoRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, querySubsInfoResponseEntity.getQuerySubsInfoResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!querySubsInfoRequestEntity.checkOverBit()) {
+                logger.info(querySubsInfoRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, querySubsInfoResponseEntity.getQuerySubsInfoResponseEntityMap());
+                return;
+            }
+
+            querySubsInfoResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            querySubsInfoResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            querySubsInfoResponseEntity.setNonceStr(querySubsInfoRequestEntity.getNonceStr());
+            logger.info(querySubsInfoResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, querySubsInfoResponseEntity.getQuerySubsInfoResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @取消预约
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/cannelSubs/", method = RequestMethod.POST)
+    public void cannelSubs(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            CannelSubsRequestEntity cannelSubsRequestEntity = CannelSubsRequestEntity.getCannelSubsRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            CannelSubsResponseEntity cannelSubsResponseEntity = new CannelSubsResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(cannelSubsRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(cannelSubsRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!cannelSubsRequestEntity.checkIsEmpty()) {
+                logger.info(cannelSubsRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, cannelSubsResponseEntity.getCannelSubsResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!cannelSubsRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, cannelSubsResponseEntity.getCannelSubsResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!cannelSubsRequestEntity.checkOverBit()) {
+                logger.info(cannelSubsRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, cannelSubsResponseEntity.getCannelSubsResponseEntityMap());
+                return;
+            }
+
+            cannelSubsResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            cannelSubsResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            cannelSubsResponseEntity.setNonceStr(cannelSubsRequestEntity.getNonceStr());
+            logger.info(cannelSubsResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, cannelSubsResponseEntity.getCannelSubsResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @ORC识别预约
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/oRCDistSubs/", method = RequestMethod.POST)
+    public void oRCDistSubs(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            ORCDistSubsRequestEntity oRCDistSubsRequestEntity = ORCDistSubsRequestEntity.getORCDistSubsRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            ORCDistSubsResponseEntity oRCDistSubsResponseEntity = new ORCDistSubsResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(oRCDistSubsRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(oRCDistSubsRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!oRCDistSubsRequestEntity.checkIsEmpty()) {
+                logger.info(oRCDistSubsRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, oRCDistSubsResponseEntity.getORCDistSubsResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!oRCDistSubsRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, oRCDistSubsResponseEntity.getORCDistSubsResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!oRCDistSubsRequestEntity.checkOverBit()) {
+                logger.info(oRCDistSubsRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, oRCDistSubsResponseEntity.getORCDistSubsResponseEntityMap());
+                return;
+            }
+
+            oRCDistSubsResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            oRCDistSubsResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            oRCDistSubsResponseEntity.setNonceStr(oRCDistSubsRequestEntity.getNonceStr());
+            logger.info(oRCDistSubsResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, oRCDistSubsResponseEntity.getORCDistSubsResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @短信验证码预约
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/msgVerCodeSubs/", method = RequestMethod.POST)
+    public void msgVerCodeSubs(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            MsgVerCodeSubsRequestEntity msgVerCodeSubsRequestEntity = MsgVerCodeSubsRequestEntity.getMsgVerCodeSubsRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            MsgVerCodeSubsResponseEntity msgVerCodeSubsResponseEntity = new MsgVerCodeSubsResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(msgVerCodeSubsRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(msgVerCodeSubsRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!msgVerCodeSubsRequestEntity.checkIsEmpty()) {
+                logger.info(msgVerCodeSubsRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, msgVerCodeSubsResponseEntity.getMsgVerCodeSubsResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!msgVerCodeSubsRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, msgVerCodeSubsResponseEntity.getMsgVerCodeSubsResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!msgVerCodeSubsRequestEntity.checkOverBit()) {
+                logger.info(msgVerCodeSubsRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, msgVerCodeSubsResponseEntity.getMsgVerCodeSubsResponseEntityMap());
+                return;
+            }
+
+            msgVerCodeSubsResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            msgVerCodeSubsResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            msgVerCodeSubsResponseEntity.setNonceStr(msgVerCodeSubsRequestEntity.getNonceStr());
+            logger.info(msgVerCodeSubsResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, msgVerCodeSubsResponseEntity.getMsgVerCodeSubsResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+    /**
+     * @短信验证码预约验证
+     * @param request
+     * @param resp
+     */
+    @RequestMapping(value = "/msgVerCodeSubsVer/", method = RequestMethod.POST)
+    public void msgVerCodeSubsVer(HttpServletRequest request, HttpServletResponse resp) {
+
+        try {
+            // 解析请求参数
+            Map<String, Object> reqMap = super.requestToMap(request);
+
+            // 校验请求是否为空
+            if (super.isEmpty(reqMap)) {
+                logger.info(MessageConst.RETURN_MSG_0000000002);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000002);
+                return;
+            }
+
+            // 请求报文
+            MsgVerCodeSubsVerRequestEntity msgVerCodeSubsVerRequestEntity = MsgVerCodeSubsVerRequestEntity.getMsgVerCodeSubsVerRequestEntity(appCustAppletConfig.getAppKey(), reqMap);
+
+            // 应答报文
+            MsgVerCodeSubsVerResponseEntity msgVerCodeSubsVerResponseEntity = new MsgVerCodeSubsVerResponseEntity();
+
+            // 校验请求重复
+            if (cacheInterface.checkToken(msgVerCodeSubsVerRequestEntity.getNonceStr())) {
+                logger.info(MessageConst.RETURN_MSG_0000000003);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000003);
+                return;
+            }
+
+            // 请求报文是否合法校验
+            if (!appCustAppletConfig.getMchntNo().equals(msgVerCodeSubsVerRequestEntity.getMchntNo())) {
+                logger.info(MessageConst.RETURN_MSG_1000000023);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_1000000023);
+                return;
+            }
+
+            // 请求报文非空字段校验
+            if (!msgVerCodeSubsVerRequestEntity.checkIsEmpty()) {
+                logger.info(msgVerCodeSubsVerRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000006, msgVerCodeSubsVerResponseEntity.getMsgVerCodeSubsVerResponseEntityMap());
+                return;
+            }
+
+            // 摘要
+            if (!msgVerCodeSubsVerRequestEntity.checkDigest()) {
+                logger.info(MessageConst.RETURN_MSG_0000000008);
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000008, msgVerCodeSubsVerResponseEntity.getMsgVerCodeSubsVerResponseEntityMap());
+                return;
+            }
+
+            // 规定最大长度的字段
+            if (!msgVerCodeSubsVerRequestEntity.checkOverBit()) {
+                logger.info(msgVerCodeSubsVerRequestEntity.getMessage());
+                super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000009, msgVerCodeSubsVerResponseEntity.getMsgVerCodeSubsVerResponseEntityMap());
+                return;
+            }
+
+            msgVerCodeSubsVerResponseEntity.setErrorCode(MessageConst.RETURN_CODE_0);
+            msgVerCodeSubsVerResponseEntity.setErrorMsg("校验成功，业务功能未开通");
+            // 随机字符串
+            msgVerCodeSubsVerResponseEntity.setNonceStr(msgVerCodeSubsVerRequestEntity.getNonceStr());
+            logger.info(msgVerCodeSubsVerResponseEntity.getErrorMsg());
+            super.responseCommitSuccess(resp, request, msgVerCodeSubsVerResponseEntity.getMsgVerCodeSubsVerResponseEntityMap());
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            super.responseCommitError(resp, request, MessageConst.RETURN_MSG_0000000001);
+        }
+    }
+
+}

@@ -1,0 +1,11 @@
+com\cn\lnrcc\mshop\main\MshopProDbaTaskMain.class
+com\cn\lnrcc\mshop\mapper\task\TblBatchHandleLogMapper.class
+com\cn\lnrcc\mshop\dba\task\MshopDbaTaskBatchMngSelectService.class
+com\cn\lnrcc\mshop\dba\task\base\MshopDbaTaskBatchMngTransBaseService.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\dba\task\MshopDbaTaskBatchMngTransService.class
+com\cn\lnrcc\mshop\dba\task\MshopDbaTaskCommonService.class
+com\cn\lnrcc\mshop\mapper\task\TblBatchHandleMngMapper.class
+com\cn\lnrcc\mshop\config\DbaTaskConfig.class
+com\cn\lnrcc\mshop\dba\task\base\MshopDbaTaskBatchMngSelectBaseService.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class

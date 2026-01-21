@@ -1,0 +1,29 @@
+dba:
+  mobile:
+    param: #参数
+      sample: sample #样例
+    custmng: #客户经理
+      longitude: '123.39826' #最近经度
+      latitude: '41.78914' #最近纬度
+    databackup: #数据备份
+      filePath: /home/appuser/mshop/file/dbbackup #根目录
+    datastatistics: #数据统计
+      appid: MSHOP #应用ID
+      visitTypeDiff: '1001' #类型区分
+      pushTypeDiff: '1002' #营销微信推送
+      serviceTypeDiff: '1003' #业务类型区分
+      voucherTypeTypeDiff: '1004' #凭证种类类型区分
+      peroftmTypeDiff: '1005' #时效类型区分
+      shareTypeDiff: '1006' #分享类型区分
+      serviceIdent: 'B009' #业务标识-产品超市
+    datastorage: #数仓数据备份--表column顺序配置文件
+      storageConfigPath: /home/appuser/mshop/file/config #数仓数据备份--表column顺序配置文件
+      rtimeConfigName: TBL_CUST_RTIME_TAKENM.txt #数仓数据备份--实时取号表--配置文件名称
+      appletuserConfigName: TBL_WECHAT_APPLET_USER.txt #数仓数据备份--实时取号表--配置文件名称
+    clueRuleDefault: #线索规则默认值
+      totalTimeLength: 60 #统计时间长度 单位：分钟
+      serviceSceneAmount: 5 #业务场景量
+      serviceAmount: 20 #业务量
+      browseTimeLen: 15 #浏览时长 单位：秒
+      clueHandlePeroftm: 10 #营销线索处理时效 单位：天
+      

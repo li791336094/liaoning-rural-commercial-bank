@@ -1,0 +1,30 @@
+server: 
+  port: 12201
+dubbo: 
+  registry: 
+    address: zookeeper://6.1.18.84:2181?backup=6.1.18.85:2181,6.1.18.86:2181
+  application: 
+    # 服务名称
+    name: ${spring.application.name}
+  consumer: 
+    filter: dubboConsumerFilter 
+  provider: 
+    filter: dubboProviderFilter 
+  protocol: 
+    name: dubbo
+    port: 22201
+    threads: 2000 #业务线程池大小(固定大小)
+    threadpool: cached #线程池类型修改(dubbo 默认是fixed，固定线程)
+    actives: 10000 #每服务消费者每服务每方法最大并发调用数0表示不限制
+    loadbalance: leastactive #负载均衡策略，可选值：random,roundrobin,leastactive，分别表示：随机，轮循，最少活跃调用
+    timeout: 120000 #远程服务调用超时时间(毫秒)
+logback: 
+  # 非开发环境是否开启控制台日志
+  enableConsoleLogWhenNotInDev: true
+  #**日志文件存放目录，目录后面无需再加"/"。备注如果这项不配置，则不输出日志文件
+  path: ./..
+  # 日志最大的历史 90天
+  maxHistory: 30
+  # 日志级别排序(由低到高)：OFF、FATAL、ERROR、WARN、INFO、DEBUG、TRACE、ALL
+  level: 
+    root: INFO

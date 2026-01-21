@@ -1,0 +1,9 @@
+com\cn\lnrcc\mshop\service\comprs\mng\MshopComprsMngUserQueryService.class
+com\cn\lnrcc\mshop\filter\ProviderFilter.class
+com\cn\lnrcc\mshop\service\comprs\mng\MshopComprsMngCustQueryService.class
+com\cn\lnrcc\mshop\service\comprs\mng\MshopComprsMngLiveUpMngService.class
+com\cn\lnrcc\mshop\service\comprs\mng\MshopComprsMngMarketMngService.class
+com\cn\lnrcc\mshop\main\MshopProServiceComprsMngMain.class
+com\cn\lnrcc\mshop\service\comprs\mng\MshopComprsMngCommonService.class
+com\cn\lnrcc\mshop\config\ServiceComprsMngConfig.class
+com\cn\lnrcc\mshop\filter\ConsumerFilter.class

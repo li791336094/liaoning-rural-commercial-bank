@@ -1,0 +1,72 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>2.1.6.RELEASE</version>
+  </parent>
+
+  <groupId>com.cn.lnrcc.mshop</groupId>
+  <artifactId>mshop-server-interface-foreign</artifactId>
+  <version>0.0.1-SNAPSHOT</version>
+  <packaging>jar</packaging>
+
+  <name>mshop-server-interface-foreign</name>
+  <url>http://maven.apache.org</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <dependencies>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter</artifactId>
+    </dependency>
+    <!-- 安卓基础包 -->
+    <dependency>
+      <groupId>com.cn.lnrcc</groupId>
+      <artifactId>andriod</artifactId>
+      <version>0.0.1</version>
+      <type>jar</type>
+      <scope>system</scope>  
+      <systemPath>${project.basedir}/lib/android-0.0.1.jar</systemPath>  
+    </dependency>
+    <!-- 微店基础包 -->
+    <dependency>
+      <groupId>com.cn.lnrcc</groupId>
+      <artifactId>ynet-framework-starter</artifactId>
+      <version>0.0.1</version>
+      <type>jar</type>
+      <scope>system</scope>  
+      <systemPath>${project.basedir}/lib/ynet-framework-starter-0.0.1-SNAPSHOT.jar</systemPath>  
+    </dependency>
+    <dependency>
+      <groupId>org.bouncycastle</groupId>
+      <artifactId>bcprov-jdk15on</artifactId>
+      <version>1.59</version>
+    </dependency>
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+    </dependency>
+  </dependencies>
+  <!-- 添加spring-boot的maven插件 -->
+  <build>
+    <resources>
+      <resource>
+        <directory >src/main/resources</directory>
+        <includes>
+          <include>**/**</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/java</directory>
+        <includes>
+          <include>**/**</include>
+        </includes>
+      </resource>
+    </resources>
+  </build>
+</project>

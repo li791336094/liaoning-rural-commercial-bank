@@ -1,0 +1,2 @@
+    insert into TBL_POLY_PAY_INTERFACE (CLASS_ID, CLASS_NAME, METHOD_ID, METHOD_NAME, INTERFACE_TYPE, INTERFACE_STATUS, INTERFACE_NOTE, RESERVE1, RESERVE2, RESERVE3, RESERVE4, RESERVE5, RESERVE6, RESERVE7, RESERVE8, RESERVE9, RESERVE10, REC_UPD_USR_ID, REC_CRT_USR_ID, REC_UPD_TS, REC_CRT_TS)
+    values ('MshopCustAppletInformQueryServerController', '金信微金融客户小程序资讯查询服务类', 'getArticleList', '获取文章列表', '0', '0', '获取文章列表', null, null, null, null, null, null, null, null, null, null, 'admin', 'admin', '20181130105901', '20181130105901');

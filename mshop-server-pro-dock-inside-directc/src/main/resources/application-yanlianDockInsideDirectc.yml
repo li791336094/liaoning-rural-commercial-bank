@@ -1,0 +1,73 @@
+dock:
+  inside:
+    directc:
+      param: #参数
+        sample: sample #样例
+      http: #http请求公共参数
+        httpEncode: UTF-8 #编码格式
+        httpTimeOut: 60 #超时时间
+        httpMessageFormat: application/json #报文格式
+      quec: #电视app-排队叫号系统
+        httpQuecUrl: http://3.1.18.234:8082/ #排队叫号系统--请求ip地址
+        httpQuecCallNoService: pushCallNoInfo #排队叫号系统--请求接口--推送叫号接口
+      open: #开放平台
+        httpOpenUrl: http://3.1.15.237:8451/api/MSHOP/ #开放平台--请求ip地址
+        httpOpenCustomerSignQuery: QryCstSgn #开放平台--请求接口--客户签约查询
+        httpOpenVersionName: ver.open.1.1.1 #开放平台-版本
+        httpOpenTxnChannel: 7001 #开放平台-渠道类型
+        httpOpenAdministOrgInfoQuery: GetAdministOrgInfo #开放平台--请求接口--获取行政区机构信息
+        httpOpenAdministOrgInfoSet: SetupAdministOrgInfo #开放平台--请求接口--设定行政区机构信息
+        httpOpenConf: /home/appuser/mshop/config/pro-dock-inside-directc/open/yanlian-config.properties #开放平台-配置文件
+        httpOpenPriKey: cJl4J8S3O6MjeR/Hw29wH18CJb2w6EvSO+8Vof6vWUk= #开放平台-私钥
+        httpOpenMnpltTp: A #开放平台--操作类型 A-查询验证
+        settleDateDiffDiffCount: 0 #清算日期差异数
+      crm: #crm系统
+        httpCrmUrl: http://3.1.101.31:9093/uimp-app-single/api/ # crm系统--请求ip地址
+        httpCrmQueryCustLabel: querycustlabel/querycustlabel # crm系统--请求接口--根据客户手机号或者证件号查询客户标签接口
+        httpCrmListQuery: crmCustLabelView/queryCustomLabelList # crm系统--请求接口--自定义标签管理--列表查询
+        httpCrmModify: crmCustLabelView/updateCustomLabelInfo # crm系统--请求接口--自定义标签管理--修改
+        httpCrmNewadd: crmCustLabelView/insertCustomLabelInfo # crm系统--请求接口--自定义标签管理--新增
+        httpCrmDel: crmCustLabelView/delCustomLabelInfo # crm系统--请求接口--自定义标签管理--删除
+        httpCrmCustomTagListQuery: crmCustLabelView/queryCustCustomLabelRelList # crm系统--请求接口--客户视图--自定义标签列表查询
+        httpCrmCustBindFixTag: crmCustLabelView/insertCustCustomLabelRel # crm系统--请求接口--客户视图--给客户绑定标签
+        httpCrmDelCustTag: crmCustLabelView/delCustCustomLabelRel # crm系统--请求接口--客户视图--删除客户标签
+      qws: #企业微信系统
+        httpQwsUrl: http://3.1.18.193:28392/ #企业微信系统--线索推送地址
+        httpQwsPushCustMarketClueInfo: customerBank/receiveMarketingClues #推送客户营销线索信息接口
+        httpQwsGetQwsCustMngInfo: login/token/getQwsCustMngInfo #获取企微客户经理信息
+        httpQwsTimeOut: 10 #超时时间
+      encryp: #加密平台
+        encrypConfigFile: serverListTest.conf #测试环境配置参数
+        socket: # 加密平台通讯参数
+          encrypHost: 3.1.12.219
+          encrypPort: 22200
+          encrypSecretKey: LNNX.001
+          encrypSysId: CARDSYSTEM
+          encrypAppId: IPS
+        cssp: 
+          e142: 
+            format1: "01" #源PIN格式
+            format2: "01" #目的PIN格式
+            checkFlag: 2 #检验标识
+          e149: #弱密码校验
+            format: "01" #PIN格式
+          e214: #特殊PIN转换
+            pinMode: Q #模式标志
+            format: "01" #PIN格式
+          e215: #CFCA控件转加密接口
+            mode: 3 #模式标志
+            format: "01" #PIN格式
+      ibis: #云从生物识别平台
+        httpUrlPlatf: http://3.1.17.204:7001/ibis/recog/handle #平台地址
+        httpUrlPidEngine: http://3.1.17.205:20003/ocr/idcard #身份证引擎地址
+        httpUrlBankCardEngine: http://3.1.17.205:20004/ocr/bankcard #银行卡引擎地址
+        channelType: '0326' #渠道类型-金信微金融小程序
+        appId: system #应用访问账号
+        appSecret: 12345 #应用访问密码
+      wgs: #网格化
+        httpWgsUrl: http://3.2.31.211:8080/ #网格化地址
+        httpWghSisPCustFrontlineServlet: SisPCust/frontlineServlet #获取网格业务接口
+        httpWgsTimeOut: 10 #超时时间
+      infs: #普惠金融
+        httpInfsUrl: http://3.1.21.11:12301/api/esb/infs/push/pushQwsCustMngNews/ #普惠金融地址3.1.21.12:12301/
+        httpInfsFormat: text/json #报文格式

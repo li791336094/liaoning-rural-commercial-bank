@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.ImManagerMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.ImManager">
+    <result column="manager_id" jdbcType="BIGINT" property="managerId"/>
+    <result column="name" jdbcType="VARCHAR" property="name"/>
+    <result column="emp_no" jdbcType="VARCHAR" property="empNo"/>
+    <result column="mobile" jdbcType="VARCHAR" property="mobile"/>
+    <result column="province_id" jdbcType="VARCHAR" property="provinceId"/>
+    <result column="city_id" jdbcType="VARCHAR" property="cityId"/>
+    <result column="reginal_id" jdbcType="VARCHAR" property="reginalId"/>
+    <result column="network_id" jdbcType="BIGINT" property="networkId"/>
+    <result column="title" jdbcType="VARCHAR" property="title"/>
+    <result column="email" jdbcType="VARCHAR" property="email"/>
+    <result column="tel" jdbcType="VARCHAR" property="tel"/>
+    <result column="wechat_no" jdbcType="VARCHAR" property="wechatNo"/>
+    <result column="avatar_url" jdbcType="VARCHAR" property="avatarUrl"/>
+    <result column="login_name" jdbcType="VARCHAR" property="loginName"/>
+    <result column="login_pwd" jdbcType="VARCHAR" property="loginPwd"/>
+    <result column="remark" jdbcType="VARCHAR" property="remark"/>
+    <result column="poster_url" jdbcType="VARCHAR" property="posterUrl"/>
+    <result column="valid_start_time" jdbcType="TIMESTAMP" property="validStartTime"/>
+    <result column="valid_end_time" jdbcType="TIMESTAMP" property="validEndTime"/>
+    <result column="status" jdbcType="VARCHAR" property="status"/>
+    <result column="shop" jdbcType="VARCHAR" property="shop"/>
+    <result column="gmt_create" jdbcType="TIMESTAMP" property="gmtCreate"/>
+    <result column="gmt_modified" jdbcType="TIMESTAMP" property="gmtModified"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    manager_id, name, emp_no, mobile, province_id, city_id,
+    reginal_id, network_id, title, email, tel, wechat_no,
+    avatar_url, login_name, login_pwd, remark, poster_url, valid_start_time,
+    valid_end_time, status, shop, gmt_create, gmt_modified
+  </sql>
+  <!-- 查询:客户经理表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="java.math.BigDecimal" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from im_manager
+    where 1 = 1 
+      and manager_id = #{managerId,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:客户经理表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+    delete from im_manager
+    where 1 = 1 
+      and manager_id = #{managerId,jdbcType=BIGINT}
+  </delete>
+  <!-- 插入:客户经理表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImManager">
+    insert into im_manager 
+    (manager_id, name, emp_no, mobile, province_id, city_id, 
+      reginal_id, network_id, title, email, tel, wechat_no, 
+      avatar_url, login_name, login_pwd, remark, poster_url, valid_start_time, 
+      valid_end_time, status, shop, gmt_create, gmt_modified) 
+    values (#{managerId,jdbcType=BIGINT}, 
+      #{name,jdbcType=VARCHAR}, 
+      #{empNo,jdbcType=VARCHAR}, 
+      #{mobile,jdbcType=VARCHAR}, 
+      #{provinceId,jdbcType=VARCHAR}, 
+      #{cityId,jdbcType=VARCHAR}, 
+      #{reginalId,jdbcType=VARCHAR}, 
+      #{networkId,jdbcType=BIGINT}, 
+      #{title,jdbcType=VARCHAR}, 
+      #{email,jdbcType=VARCHAR}, 
+      #{tel,jdbcType=VARCHAR}, 
+      #{wechatNo,jdbcType=VARCHAR}, 
+      #{avatarUrl,jdbcType=VARCHAR}, 
+      #{loginName,jdbcType=VARCHAR}, 
+      #{loginPwd,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, 
+      #{posterUrl,jdbcType=VARCHAR}, 
+      #{validStartTime,jdbcType=TIMESTAMP}, 
+      #{validEndTime,jdbcType=TIMESTAMP}, 
+      #{status,jdbcType=VARCHAR}, 
+      #{shop,jdbcType=VARCHAR}, 
+      #{gmtCreate,jdbcType=TIMESTAMP}, 
+      #{gmtModified,jdbcType=TIMESTAMP}) 
+  </insert>
+  <!-- 插入:客户经理表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImManager">
+    insert into im_manager 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="managerId != null">
+        manager_id, 
+      </if>
+      <if test="name != null">
+        name, 
+      </if>
+      <if test="empNo != null">
+        emp_no, 
+      </if>
+      <if test="mobile != null">
+        mobile, 
+      </if>
+      <if test="provinceId != null">
+        province_id, 
+      </if>
+      <if test="cityId != null">
+        city_id, 
+      </if>
+      <if test="reginalId != null">
+        reginal_id, 
+      </if>
+      <if test="networkId != null">
+        network_id, 
+      </if>
+      <if test="title != null">
+        title, 
+      </if>
+      <if test="email != null">
+        email, 
+      </if>
+      <if test="tel != null">
+        tel, 
+      </if>
+      <if test="wechatNo != null">
+        wechat_no, 
+      </if>
+      <if test="avatarUrl != null">
+        avatar_url, 
+      </if>
+      <if test="loginName != null">
+        login_name, 
+      </if>
+      <if test="loginPwd != null">
+        login_pwd, 
+      </if>
+      <if test="remark != null">
+        remark, 
+      </if>
+      <if test="posterUrl != null">
+        poster_url, 
+      </if>
+      <if test="validStartTime != null">
+        valid_start_time, 
+      </if>
+      <if test="validEndTime != null">
+        valid_end_time, 
+      </if>
+      <if test="status != null">
+        status, 
+      </if>
+      <if test="shop != null">
+        shop, 
+      </if>
+      <if test="gmtCreate != null">
+        gmt_create, 
+      </if>
+      <if test="gmtModified != null">
+        gmt_modified, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="managerId != null">
+        #{managerId,jdbcType=BIGINT},
+      </if>
+      <if test="name != null">
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="empNo != null">
+        #{empNo,jdbcType=VARCHAR},
+      </if>
+      <if test="mobile != null">
+        #{mobile,jdbcType=VARCHAR},
+      </if>
+      <if test="provinceId != null">
+        #{provinceId,jdbcType=VARCHAR},
+      </if>
+      <if test="cityId != null">
+        #{cityId,jdbcType=VARCHAR},
+      </if>
+      <if test="reginalId != null">
+        #{reginalId,jdbcType=VARCHAR},
+      </if>
+      <if test="networkId != null">
+        #{networkId,jdbcType=BIGINT},
+      </if>
+      <if test="title != null">
+        #{title,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null">
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="tel != null">
+        #{tel,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatNo != null">
+        #{wechatNo,jdbcType=VARCHAR},
+      </if>
+      <if test="avatarUrl != null">
+        #{avatarUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="loginName != null">
+        #{loginName,jdbcType=VARCHAR},
+      </if>
+      <if test="loginPwd != null">
+        #{loginPwd,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="posterUrl != null">
+        #{posterUrl,jdbcType=VARCHAR},
+      </if>
+      <if test="validStartTime != null">
+        #{validStartTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="validEndTime != null">
+        #{validEndTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="shop != null">
+        #{shop,jdbcType=VARCHAR},
+      </if>
+      <if test="gmtCreate != null">
+        #{gmtCreate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="gmtModified != null">
+        #{gmtModified,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:客户经理表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImManager">
+    insert into im_manager 
+    (manager_id, name, emp_no, mobile, province_id, city_id, 
+      reginal_id, network_id, title, email, tel, wechat_no, 
+      avatar_url, login_name, login_pwd, remark, poster_url, valid_start_time, 
+      valid_end_time, status, shop, gmt_create, gmt_modified) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.managerId,jdbcType=BIGINT}, 
+      #{value.name,jdbcType=VARCHAR}, 
+      #{value.empNo,jdbcType=VARCHAR}, 
+      #{value.mobile,jdbcType=VARCHAR}, 
+      #{value.provinceId,jdbcType=VARCHAR}, 
+      #{value.cityId,jdbcType=VARCHAR}, 
+      #{value.reginalId,jdbcType=VARCHAR}, 
+      #{value.networkId,jdbcType=BIGINT}, 
+      #{value.title,jdbcType=VARCHAR}, 
+      #{value.email,jdbcType=VARCHAR}, 
+      #{value.tel,jdbcType=VARCHAR}, 
+      #{value.wechatNo,jdbcType=VARCHAR}, 
+      #{value.avatarUrl,jdbcType=VARCHAR}, 
+      #{value.loginName,jdbcType=VARCHAR}, 
+      #{value.loginPwd,jdbcType=VARCHAR}, 
+      #{value.remark,jdbcType=VARCHAR}, 
+      #{value.posterUrl,jdbcType=VARCHAR}, 
+      #{value.validStartTime,jdbcType=TIMESTAMP}, 
+      #{value.validEndTime,jdbcType=TIMESTAMP}, 
+      #{value.status,jdbcType=VARCHAR}, 
+      #{value.shop,jdbcType=VARCHAR}, 
+      #{value.gmtCreate,jdbcType=TIMESTAMP}, 
+      #{value.gmtModified,jdbcType=TIMESTAMP}) 
+    </foreach >
+  </insert>
+  <!-- 更新:客户经理表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImManager">
+    update im_manager 
+    <set>
+      <if test="name != null">
+        name = #{name,jdbcType=VARCHAR}, 
+      </if>
+      <if test="empNo != null">
+        emp_no = #{empNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="mobile != null">
+        mobile = #{mobile,jdbcType=VARCHAR}, 
+      </if>
+      <if test="provinceId != null">
+        province_id = #{provinceId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="cityId != null">
+        city_id = #{cityId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reginalId != null">
+        reginal_id = #{reginalId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="networkId != null">
+        network_id = #{networkId,jdbcType=BIGINT}, 
+      </if>
+      <if test="title != null">
+        title = #{title,jdbcType=VARCHAR}, 
+      </if>
+      <if test="email != null">
+        email = #{email,jdbcType=VARCHAR}, 
+      </if>
+      <if test="tel != null">
+        tel = #{tel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatNo != null">
+        wechat_no = #{wechatNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="avatarUrl != null">
+        avatar_url = #{avatarUrl,jdbcType=VARCHAR}, 
+      </if>
+      <if test="loginName != null">
+        login_name = #{loginName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="loginPwd != null">
+        login_pwd = #{loginPwd,jdbcType=VARCHAR}, 
+      </if>
+      <if test="remark != null">
+        remark = #{remark,jdbcType=VARCHAR}, 
+      </if>
+      <if test="posterUrl != null">
+        poster_url = #{posterUrl,jdbcType=VARCHAR}, 
+      </if>
+      <if test="validStartTime != null">
+        valid_start_time = #{validStartTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="validEndTime != null">
+        valid_end_time = #{validEndTime,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="status != null">
+        status = #{status,jdbcType=VARCHAR}, 
+      </if>
+      <if test="shop != null">
+        shop = #{shop,jdbcType=VARCHAR}, 
+      </if>
+      <if test="gmtCreate != null">
+        gmt_create = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="gmtModified != null">
+        gmt_modified = #{gmtModified,jdbcType=TIMESTAMP}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and manager_id = #{managerId,jdbcType=BIGINT}
+  </update>
+  <!-- 更新:客户经理表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImManager">
+    update im_manager 
+    set name = #{name,jdbcType=VARCHAR}, 
+      emp_no = #{empNo,jdbcType=VARCHAR}, 
+      mobile = #{mobile,jdbcType=VARCHAR}, 
+      province_id = #{provinceId,jdbcType=VARCHAR}, 
+      city_id = #{cityId,jdbcType=VARCHAR}, 
+      reginal_id = #{reginalId,jdbcType=VARCHAR}, 
+      network_id = #{networkId,jdbcType=BIGINT}, 
+      title = #{title,jdbcType=VARCHAR}, 
+      email = #{email,jdbcType=VARCHAR}, 
+      tel = #{tel,jdbcType=VARCHAR}, 
+      wechat_no = #{wechatNo,jdbcType=VARCHAR}, 
+      avatar_url = #{avatarUrl,jdbcType=VARCHAR}, 
+      login_name = #{loginName,jdbcType=VARCHAR}, 
+      login_pwd = #{loginPwd,jdbcType=VARCHAR}, 
+      remark = #{remark,jdbcType=VARCHAR}, 
+      poster_url = #{posterUrl,jdbcType=VARCHAR}, 
+      valid_start_time = #{validStartTime,jdbcType=TIMESTAMP}, 
+      valid_end_time = #{validEndTime,jdbcType=TIMESTAMP}, 
+      status = #{status,jdbcType=VARCHAR}, 
+      shop = #{shop,jdbcType=VARCHAR}, 
+      gmt_create = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      gmt_modified = #{gmtModified,jdbcType=TIMESTAMP} 
+    where 1 = 1 
+      and manager_id = #{managerId,jdbcType=BIGINT}
+  </update>
+  <!-- 查询:通过客户经理柜员号获取客户经理ID-基础查询 create by 牟林 -->
+  <select id="selectCustMngInfoByTellerNo" parameterType="java.lang.String" resultType="java.util.Map">
+    select manager_id, name, mobile, network_id, emp_no, hr_num 
+    from im_manager 
+    where 1 = 1 
+		and emp_no = #{tellerNo,jdbcType=VARCHAR} 
+  </select> 
+  <!-- 查询:通过客户经理人力资源编号获取客户经理ID-基础查询 -->
+  <select id="selectCustMngInfoByHrNum" parameterType="java.lang.String" resultType="java.util.Map">
+    select manager_id, name, mobile, network_id, emp_no, hr_num 
+    from im_manager 
+    where 1 = 1 
+		and hr_num = #{hrNum,jdbcType=VARCHAR} 
+  </select> 
+</mapper>

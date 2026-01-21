@@ -1,0 +1,761 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblUserServiceAmountMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    <result column="VISIT_ID" jdbcType="VARCHAR" property="visitId"/>
+    <result column="VISIT_DATE" jdbcType="VARCHAR" property="visitDate"/>
+    <result column="SERVICE_TYPE" jdbcType="VARCHAR" property="serviceType"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="VISITOR_RANDOM_ID" jdbcType="VARCHAR" property="visitorRandomId"/>
+    <result column="WECHAT_NICKNM" jdbcType="VARCHAR" property="wechatNicknm"/>
+    <result column="WECHAT_PLACE_POSITION" jdbcType="VARCHAR" property="wechatPlacePosition"/>
+    <result column="WECHAT_HEADSCP" jdbcType="VARCHAR" property="wechatHeadscp"/>
+    <result column="SIGN_IDENT" jdbcType="VARCHAR" property="signIdent"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="CUST_MNG_ID" jdbcType="VARCHAR" property="custMngId"/>
+    <result column="LONGITUDE" jdbcType="VARCHAR" property="longitude"/>
+    <result column="LATITUDE" jdbcType="VARCHAR" property="latitude"/>
+    <result column="PRODUCT_ID" jdbcType="VARCHAR" property="productId"/>
+    <result column="PRODUCT_TYPE" jdbcType="VARCHAR" property="productType"/>
+    <result column="PRODUCT_NAME" jdbcType="VARCHAR" property="productName"/>
+    <result column="PRODUCT_GROUP" jdbcType="VARCHAR" property="productGroup"/>
+    <result column="ORIGIN_CHANNEL" jdbcType="VARCHAR" property="originChannel"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    VISIT_ID, VISIT_DATE, SERVICE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, VISITOR_RANDOM_ID,
+    WECHAT_NICKNM, WECHAT_PLACE_POSITION, WECHAT_HEADSCP, SIGN_IDENT, OUTLETS_ORG, ARTIF_ORG,
+    CUST_MNG_ID, LONGITUDE, LATITUDE, PRODUCT_ID, PRODUCT_TYPE, PRODUCT_NAME,
+    PRODUCT_GROUP, ORIGIN_CHANNEL, RESERVE1, RESERVE2, RESERVE3, RESERVE4,
+    RESERVE5, CREATE_TIME, CREATE_USER
+  </sql>
+  <!-- 查询:用户业务量表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_USER_SERVICE_AMOUNT
+    where 1 = 1 
+      and VISIT_ID = #{visitId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:用户业务量表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_USER_SERVICE_AMOUNT
+    where 1 = 1 
+      and VISIT_ID = #{visitId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:用户业务量表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    insert into TBL_USER_SERVICE_AMOUNT 
+    (VISIT_ID, VISIT_DATE, SERVICE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, VISITOR_RANDOM_ID, 
+      WECHAT_NICKNM, WECHAT_PLACE_POSITION, WECHAT_HEADSCP, SIGN_IDENT, OUTLETS_ORG, ARTIF_ORG, 
+      CUST_MNG_ID, LONGITUDE, LATITUDE, PRODUCT_ID, PRODUCT_TYPE, PRODUCT_NAME, 
+      PRODUCT_GROUP, ORIGIN_CHANNEL, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, CREATE_TIME, CREATE_USER) 
+    values (#{visitId,jdbcType=VARCHAR}, 
+      #{visitDate,jdbcType=VARCHAR}, 
+      #{serviceType,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{visitorRandomId,jdbcType=VARCHAR}, 
+      #{wechatNicknm,jdbcType=VARCHAR}, 
+      #{wechatPlacePosition,jdbcType=VARCHAR}, 
+      #{wechatHeadscp,jdbcType=VARCHAR}, 
+      #{signIdent,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{custMngId,jdbcType=VARCHAR}, 
+      #{longitude,jdbcType=VARCHAR}, 
+      #{latitude,jdbcType=VARCHAR}, 
+      #{productId,jdbcType=VARCHAR}, 
+      #{productType,jdbcType=VARCHAR}, 
+      #{productName,jdbcType=VARCHAR}, 
+      #{productGroup,jdbcType=VARCHAR}, 
+      #{originChannel,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:用户业务量表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    insert into TBL_USER_SERVICE_AMOUNT 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="visitId != null">
+        VISIT_ID, 
+      </if>
+      <if test="visitDate != null">
+        VISIT_DATE, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="visitorRandomId != null">
+        VISITOR_RANDOM_ID, 
+      </if>
+      <if test="wechatNicknm != null">
+        WECHAT_NICKNM, 
+      </if>
+      <if test="wechatPlacePosition != null">
+        WECHAT_PLACE_POSITION, 
+      </if>
+      <if test="wechatHeadscp != null">
+        WECHAT_HEADSCP, 
+      </if>
+      <if test="signIdent != null">
+        SIGN_IDENT, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID, 
+      </if>
+      <if test="longitude != null">
+        LONGITUDE, 
+      </if>
+      <if test="latitude != null">
+        LATITUDE, 
+      </if>
+      <if test="productId != null">
+        PRODUCT_ID, 
+      </if>
+      <if test="productType != null">
+        PRODUCT_TYPE, 
+      </if>
+      <if test="productName != null">
+        PRODUCT_NAME, 
+      </if>
+      <if test="productGroup != null">
+        PRODUCT_GROUP, 
+      </if>
+      <if test="originChannel != null">
+        ORIGIN_CHANNEL, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="visitId != null">
+        #{visitId,jdbcType=VARCHAR},
+      </if>
+      <if test="visitDate != null">
+        #{visitDate,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceType != null">
+        #{serviceType,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="visitorRandomId != null">
+        #{visitorRandomId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatNicknm != null">
+        #{wechatNicknm,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatPlacePosition != null">
+        #{wechatPlacePosition,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatHeadscp != null">
+        #{wechatHeadscp,jdbcType=VARCHAR},
+      </if>
+      <if test="signIdent != null">
+        #{signIdent,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="custMngId != null">
+        #{custMngId,jdbcType=VARCHAR},
+      </if>
+      <if test="longitude != null">
+        #{longitude,jdbcType=VARCHAR},
+      </if>
+      <if test="latitude != null">
+        #{latitude,jdbcType=VARCHAR},
+      </if>
+      <if test="productId != null">
+        #{productId,jdbcType=VARCHAR},
+      </if>
+      <if test="productType != null">
+        #{productType,jdbcType=VARCHAR},
+      </if>
+      <if test="productName != null">
+        #{productName,jdbcType=VARCHAR},
+      </if>
+      <if test="productGroup != null">
+        #{productGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="originChannel != null">
+        #{originChannel,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:用户业务量表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    insert into TBL_USER_SERVICE_AMOUNT 
+    (VISIT_ID, VISIT_DATE, SERVICE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, VISITOR_RANDOM_ID, 
+      WECHAT_NICKNM, WECHAT_PLACE_POSITION, WECHAT_HEADSCP, SIGN_IDENT, OUTLETS_ORG, ARTIF_ORG, 
+      CUST_MNG_ID, LONGITUDE, LATITUDE, PRODUCT_ID, PRODUCT_TYPE, PRODUCT_NAME, 
+      PRODUCT_GROUP, ORIGIN_CHANNEL, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, CREATE_TIME, CREATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.visitId,jdbcType=VARCHAR}, 
+      #{value.visitDate,jdbcType=VARCHAR}, 
+      #{value.serviceType,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.visitorRandomId,jdbcType=VARCHAR}, 
+      #{value.wechatNicknm,jdbcType=VARCHAR}, 
+      #{value.wechatPlacePosition,jdbcType=VARCHAR}, 
+      #{value.wechatHeadscp,jdbcType=VARCHAR}, 
+      #{value.signIdent,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.custMngId,jdbcType=VARCHAR}, 
+      #{value.longitude,jdbcType=VARCHAR}, 
+      #{value.latitude,jdbcType=VARCHAR}, 
+      #{value.productId,jdbcType=VARCHAR}, 
+      #{value.productType,jdbcType=VARCHAR}, 
+      #{value.productName,jdbcType=VARCHAR}, 
+      #{value.productGroup,jdbcType=VARCHAR}, 
+      #{value.originChannel,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:用户业务量表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    update TBL_USER_SERVICE_AMOUNT 
+    <set>
+      <if test="visitDate != null">
+        VISIT_DATE = #{visitDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="visitorRandomId != null">
+        VISITOR_RANDOM_ID = #{visitorRandomId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatNicknm != null">
+        WECHAT_NICKNM = #{wechatNicknm,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatPlacePosition != null">
+        WECHAT_PLACE_POSITION = #{wechatPlacePosition,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatHeadscp != null">
+        WECHAT_HEADSCP = #{wechatHeadscp,jdbcType=VARCHAR}, 
+      </if>
+      <if test="signIdent != null">
+        SIGN_IDENT = #{signIdent,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custMngId != null">
+        CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="longitude != null">
+        LONGITUDE = #{longitude,jdbcType=VARCHAR}, 
+      </if>
+      <if test="latitude != null">
+        LATITUDE = #{latitude,jdbcType=VARCHAR}, 
+      </if>
+      <if test="productId != null">
+        PRODUCT_ID = #{productId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="productType != null">
+        PRODUCT_TYPE = #{productType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="productName != null">
+        PRODUCT_NAME = #{productName,jdbcType=VARCHAR}, 
+      </if>
+      <if test="productGroup != null">
+        PRODUCT_GROUP = #{productGroup,jdbcType=VARCHAR}, 
+      </if>
+      <if test="originChannel != null">
+        ORIGIN_CHANNEL = #{originChannel,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and VISIT_ID = #{visitId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:用户业务量表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    update TBL_USER_SERVICE_AMOUNT 
+    set VISIT_DATE = #{visitDate,jdbcType=VARCHAR}, 
+      SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      VISITOR_RANDOM_ID = #{visitorRandomId,jdbcType=VARCHAR}, 
+      WECHAT_NICKNM = #{wechatNicknm,jdbcType=VARCHAR}, 
+      WECHAT_PLACE_POSITION = #{wechatPlacePosition,jdbcType=VARCHAR}, 
+      WECHAT_HEADSCP = #{wechatHeadscp,jdbcType=VARCHAR}, 
+      SIGN_IDENT = #{signIdent,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR}, 
+      LONGITUDE = #{longitude,jdbcType=VARCHAR}, 
+      LATITUDE = #{latitude,jdbcType=VARCHAR}, 
+      PRODUCT_ID = #{productId,jdbcType=VARCHAR}, 
+      PRODUCT_TYPE = #{productType,jdbcType=VARCHAR}, 
+      PRODUCT_NAME = #{productName,jdbcType=VARCHAR}, 
+      PRODUCT_GROUP = #{productGroup,jdbcType=VARCHAR}, 
+      ORIGIN_CHANNEL = #{originChannel,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and VISIT_ID = #{visitId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:用户业务量表-分组查询 -->
+  <select id="selectUserServiceTotalByGroup" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.VISIT_DATE as visitDate
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE as serviceType 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID as custMngId 
+      </if>
+      <if test="originChannel != null">
+        , t.ORIGIN_CHANNEL as originChannel 
+      </if>
+      , COUNT(1) as visitCount 
+    from TBL_USER_SERVICE_AMOUNT t 
+    where 1 = 1 
+      and t.VISIT_DATE = #{totalDate,jdbcType=VARCHAR} 
+    group by t.VISIT_DATE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+      <if test="originChannel != null">
+        , t.ORIGIN_CHANNEL 
+      </if>
+    order by t.VISIT_DATE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+      <if test="originChannel != null">
+        , t.ORIGIN_CHANNEL 
+      </if>
+  </select>
+  <!-- 查询:用户业务量表-指定条件分组查询 -->
+  <select id="selectUserServiceTotalByGroupCondit" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.VISIT_DATE as visitDate
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE as serviceType 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID as custMngId 
+      </if>
+      , COUNT(1) as visitCount 
+    from TBL_USER_SERVICE_AMOUNT t 
+    where 1 = 1 
+      and t.VISIT_DATE = #{totalDate,jdbcType=VARCHAR} 
+      <if test="wechatAppId != null">
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      </if>
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="custMngId != null">
+        and t.CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR} 
+      </if>
+    group by t.VISIT_DATE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+    order by t.VISIT_DATE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+  </select>
+  <!-- 统计业务量 create by 牟林	 -->
+  <select id="selectUserServiceTotal" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.VISIT_DATE as visitDate, t.SERVICE_TYPE as serviceType
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID as custMngId 
+      </if>
+      , COUNT(1) as visitCount 
+    from TBL_USER_SERVICE_AMOUNT t 
+    where 1 = 1 
+      and t.VISIT_DATE = #{totalDate,jdbcType=VARCHAR} 
+      <if test="wechatAppId != null">
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      </if>
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="custMngId != null">
+        and t.CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR} 
+      </if>
+    group by t.VISIT_DATE , t.SERVICE_TYPE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+    order by t.VISIT_DATE, t.SERVICE_TYPE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="custMngId != null">
+        , t.CUST_MNG_ID 
+      </if>
+  </select>
+  <!-- 查询:用户业务量表-备份查询 -->
+  <select id="selectBackUpByRow" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_USER_SERVICE_AMOUNT
+    where 1 = 1 
+      and VISIT_DATE = #{visitDate,jdbcType=VARCHAR}
+    order by VISIT_ID desc 
+    limit #{startCount,jdbcType=BIGINT}, #{bakCount,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:用户业务量表-根据日期删除 -->
+  <delete id="deleteInfoByVisitDate" parameterType="java.util.Map">
+    delete from TBL_USER_SERVICE_AMOUNT
+    where 1 = 1 
+      and VISIT_DATE = #{visitDate,jdbcType=VARCHAR} 
+    limit #{delCount,jdbcType=BIGINT}
+  </delete>
+  <!-- 更新:用户业务量表-性能优化 -->
+  <update id="updatePerformOptim">
+    optimize table TBL_USER_SERVICE_AMOUNT 
+  </update>
+  <!-- 查询:用户业务量表-访问日期查询 -->
+  <select id="selectCountByVisitDate" parameterType="java.util.Map" resultType="java.lang.Integer">
+    select 
+      count(1) as SERVICE_QRY_NUM
+    from TBL_USER_SERVICE_AMOUNT
+    where 1 = 1 
+      and VISIT_DATE = #{visitDate,jdbcType=VARCHAR} 
+  </select>
+  <!-- 查询:用户业务量表-查询符合条件的活跃客户数据 -->
+  <select id="selectActiveCustDataByDynamicCondit" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t0.WECHAT_APP_ID as wechatAppId, t0.WECHAT_OPEN_ID as wechatOpenId, 
+      t2.WECHAT_UNIQUE_IDENT as wechatUniqueIdent, t2.USER_SNAME as userSname, 
+      t2.PID_NO as pidNo, t2.PHONE as phone, t0.ARTIF_ORG as artifOrg, 
+      t0.OUTLETS_ORG as outletsOrg, t0.CUST_MNG_ID as custMngId, t2.CREATE_TIME as createTime, 
+      count(1) as serviceCount, sum(visitCount) as visitCount 
+    from (
+      select 
+        t.WECHAT_APP_ID, t.WECHAT_OPEN_ID, t.ARTIF_ORG, t.OUTLETS_ORG, t.CUST_MNG_ID, t.SERVICE_TYPE, count(1) as visitCount 
+      from TBL_USER_SERVICE_AMOUNT t 
+      where 1 = 1 
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      <if test="artifOrg != null"> 
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if> 
+      <if test="outletsOrg != null"> 
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if> 
+      <if test="ident != null"> 
+        and t.VISIT_DATE = #{visitDate,jdbcType=VARCHAR} 
+      </if> 
+        and t.CREATE_TIME &gt;= #{startTime,jdbcType=VARCHAR} 
+      group by t.WECHAT_APP_ID, t.WECHAT_OPEN_ID, t.ARTIF_ORG, t.OUTLETS_ORG, t.CUST_MNG_ID, t.SERVICE_TYPE 
+    ) t0 
+    inner join TBL_WECHAT_APPLET_USER t2 on 
+      t2.WECHAT_APP_ID = t0.WECHAT_APP_ID 
+      and t2.WECHAT_OPEN_ID = t0.WECHAT_OPEN_ID 
+    where 1 = 1 
+    group by t0.WECHAT_APP_ID, t0.WECHAT_OPEN_ID, t0.ARTIF_ORG, t0.OUTLETS_ORG, t0.CUST_MNG_ID  
+    having serviceCount &gt;= #{serviceCount,jdbcType=VARCHAR} 
+      and visitCount &gt;= #{visitCount,jdbcType=VARCHAR} 
+  </select>
+  <!-- 查询:用户业务量表-查询符合条件的活跃客户数据详情 -->
+  <select id="selectActiveCustDataDetailsByDynamicCondit" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t1.CONST_NAME as serviceType, 
+      t.PRODUCT_NAME as productName, 
+      count(1) as visitCount 
+    from TBL_USER_SERVICE_AMOUNT t 
+    inner join TBL_COMMON_CODE_VALUE t1 on 
+      t1.APP_ID = 'MSHOP' 
+      and t1.TYPE_DIFF = '1003' 
+      and t1.CONST_ID = t.SERVICE_TYPE 
+    where 1 = 1 
+      and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      and t.WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR} 
+      <if test="artifOrg != null"> 
+      and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if> 
+      <if test="outletsOrg != null"> 
+      and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if> 
+      <if test="custMngId != null"> 
+      and t.CUST_MNG_ID = #{custMngId,jdbcType=VARCHAR} 
+      </if> 
+      <if test="ident != null"> 
+      and t.VISIT_DATE = #{visitDate,jdbcType=VARCHAR} 
+      </if> 
+      and t.CREATE_TIME &gt;= #{startTime,jdbcType=VARCHAR} 
+    group by t.SERVICE_TYPE, t.PRODUCT_NAME 
+    order by t.SERVICE_TYPE, t.PRODUCT_NAME 
+  </select>
+  <!-- 插入:用户业务量表-基础插入批量备份恢复 -->
+  <insert id="insertBatchBak" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblUserServiceAmount">
+    insert into `mobile-bak`.TBL_USER_SERVICE_AMOUNT 
+    (VISIT_ID, VISIT_DATE, SERVICE_TYPE, WECHAT_APP_ID, WECHAT_OPEN_ID, VISITOR_RANDOM_ID, 
+      WECHAT_NICKNM, WECHAT_PLACE_POSITION, WECHAT_HEADSCP, SIGN_IDENT, OUTLETS_ORG, ARTIF_ORG, 
+      CUST_MNG_ID, LONGITUDE, LATITUDE, PRODUCT_ID, PRODUCT_TYPE, PRODUCT_NAME, 
+      PRODUCT_GROUP, ORIGIN_CHANNEL, RESERVE1, RESERVE2, RESERVE3, RESERVE4, 
+      RESERVE5, CREATE_TIME, CREATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.visitId,jdbcType=VARCHAR}, 
+      #{value.visitDate,jdbcType=VARCHAR}, 
+      #{value.serviceType,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.visitorRandomId,jdbcType=VARCHAR}, 
+      #{value.wechatNicknm,jdbcType=VARCHAR}, 
+      #{value.wechatPlacePosition,jdbcType=VARCHAR}, 
+      #{value.wechatHeadscp,jdbcType=VARCHAR}, 
+      #{value.signIdent,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.custMngId,jdbcType=VARCHAR}, 
+      #{value.longitude,jdbcType=VARCHAR}, 
+      #{value.latitude,jdbcType=VARCHAR}, 
+      #{value.productId,jdbcType=VARCHAR}, 
+      #{value.productType,jdbcType=VARCHAR}, 
+      #{value.productName,jdbcType=VARCHAR}, 
+      #{value.productGroup,jdbcType=VARCHAR}, 
+      #{value.originChannel,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 查询:用户业务量表-根据微信用户和业务类型查询最近一条埋点信息 -->
+  <select id="selectLateOneItemBuryptInfo" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" /> 
+    from TBL_USER_SERVICE_AMOUNT 
+    where 1 = 1 
+      and WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      and WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR} 
+      and SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR} 
+      <if test="startDate != null"> 
+      and VISIT_DATE &gt;= #{startDate,jdbcType=VARCHAR} 
+      </if> 
+      <if test="endDate != null"> 
+      and VISIT_DATE &lt;= #{endDate,jdbcType=VARCHAR} 
+      </if> 
+    order by VISIT_ID desc 
+    limit 1 
+  </select>
+</mapper>

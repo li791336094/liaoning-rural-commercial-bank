@@ -1,0 +1,15 @@
+dev-开发环境
+--spring.profiles.active=devBase,devDockEsb
+
+sit-测试环境
+--spring.profiles.active=sitBase,sitDockEsb
+
+uat-准生产
+--spring.profiles.active=uatBase,uatDockEsb
+
+yanlian-演练环境
+--spring.profiles.active=yanlianBase,yanlianDockEsb
+
+prod-生产环境
+--spring.profiles.active=prodBase,prodDockEsb
+

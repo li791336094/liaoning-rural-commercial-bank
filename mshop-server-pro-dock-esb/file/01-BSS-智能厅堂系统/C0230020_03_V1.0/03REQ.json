@@ -1,0 +1,36 @@
+{
+	"$schema":"http://json-schema.org/draft-07/schema#",
+	"title":"C023002003",
+	"type":"object",
+	"properties":{
+		"Head":{
+			"type":"object",
+			"description":"引入公共报文头schema",
+			"$ref":"REQheaderOfJSON.json#/properties/Head"
+		},
+		"Body":{
+			"type":"object",
+			"properties":{
+				"Brno":{
+					"type":"string",
+					"maxLength":10
+				},
+				"QueueNo":{
+					"type":"string",
+					"maxLength":36
+				},
+				"QueueTpChkCode":{
+					"type":"string",
+					"maxLength":10
+				}
+			},
+			"required":[
+				"Brno"
+			]
+		}
+	},
+	"required":[
+		"Head",
+		"Body"
+	]
+}

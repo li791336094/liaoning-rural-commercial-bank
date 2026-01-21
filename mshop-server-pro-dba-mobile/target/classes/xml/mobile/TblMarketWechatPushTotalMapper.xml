@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblMarketWechatPushTotalMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushTotal">
+    <result column="TOTAL_ID" jdbcType="VARCHAR" property="totalId"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="TOTAL_DATE" jdbcType="VARCHAR" property="totalDate"/>
+    <result column="MARKET_STATUS" jdbcType="VARCHAR" property="marketStatus"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="MARKET_STAFF" jdbcType="VARCHAR" property="marketStaff"/>
+    <result column="SERVICE_TYPE" jdbcType="VARCHAR" property="serviceType"/>
+    <result column="MARKET_COUNT" jdbcType="VARCHAR" property="marketCount"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, MARKET_STATUS, ARTIF_ORG, OUTLETS_ORG,
+    MARKET_STAFF, SERVICE_TYPE, MARKET_COUNT, RESERVE1, RESERVE2, RESERVE3
+  </sql>
+  <!-- 查询:营销微信推送统计表-基础查询 -->
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_MARKET_WECHAT_PUSH_TOTAL
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:营销微信推送统计表-基础删除 -->
+  <delete id="deleteByPrimaryKey">
+    delete from TBL_MARKET_WECHAT_PUSH_TOTAL
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:营销微信推送统计表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushTotal">
+    insert into TBL_MARKET_WECHAT_PUSH_TOTAL 
+    (TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, MARKET_STATUS, ARTIF_ORG, OUTLETS_ORG, 
+      MARKET_STAFF, SERVICE_TYPE, MARKET_COUNT, RESERVE1, RESERVE2, RESERVE3) 
+    values (#{totalId,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{totalDate,jdbcType=VARCHAR}, 
+      #{marketStatus,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{marketStaff,jdbcType=VARCHAR}, 
+      #{serviceType,jdbcType=VARCHAR}, 
+      #{marketCount,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:营销微信推送统计表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushTotal">
+    insert into TBL_MARKET_WECHAT_PUSH_TOTAL 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="totalId != null">
+        TOTAL_ID, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="totalDate != null">
+        TOTAL_DATE, 
+      </if>
+      <if test="marketStatus != null">
+        MARKET_STATUS, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="marketStaff != null">
+        MARKET_STAFF, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE, 
+      </if>
+      <if test="marketCount != null">
+        MARKET_COUNT, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="totalId != null">
+        #{totalId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="totalDate != null">
+        #{totalDate,jdbcType=VARCHAR},
+      </if>
+      <if test="marketStatus != null">
+        #{marketStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="marketStaff != null">
+        #{marketStaff,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceType != null">
+        #{serviceType,jdbcType=VARCHAR},
+      </if>
+      <if test="marketCount != null">
+        #{marketCount,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:营销微信推送统计表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushTotal">
+    insert into TBL_MARKET_WECHAT_PUSH_TOTAL 
+    (TOTAL_ID, WECHAT_APP_ID, TOTAL_DATE, MARKET_STATUS, ARTIF_ORG, OUTLETS_ORG, 
+      MARKET_STAFF, SERVICE_TYPE, MARKET_COUNT, RESERVE1, RESERVE2, RESERVE3) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.totalId,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.totalDate,jdbcType=VARCHAR}, 
+      #{value.marketStatus,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.marketStaff,jdbcType=VARCHAR}, 
+      #{value.serviceType,jdbcType=VARCHAR}, 
+      #{value.marketCount,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:营销微信推送统计表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushTotal">
+    update TBL_MARKET_WECHAT_PUSH_TOTAL 
+    <set>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="totalDate != null">
+        TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="marketStatus != null">
+        MARKET_STATUS = #{marketStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="marketStaff != null">
+        MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR}, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="marketCount != null">
+        MARKET_COUNT = #{marketCount,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:营销微信推送统计表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushTotal">
+    update TBL_MARKET_WECHAT_PUSH_TOTAL 
+    set WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}, 
+      MARKET_STATUS = #{marketStatus,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR}, 
+      SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      MARKET_COUNT = #{marketCount,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and TOTAL_ID = #{totalId,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:营销微信推送统计表-指定条件分组查询 -->
+  <select id="selectWechatPushTotalByGroupCondit" parameterType="java.util.Map" resultType="java.util.Map">
+    select t.SERVICE_TYPE as serviceType 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF as marketStaff 
+      </if>
+      , SUM(MARKET_COUNT) as totalCount 
+    from TBL_MARKET_WECHAT_PUSH_TOTAL t 
+    where 1 = 1 	
+      <if test="wechatAppId != null">
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      </if>
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="marketStaff != null">
+        and t.MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR} 
+      </if>
+    group by t.SERVICE_TYPE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF 
+      </if>
+    order by t.SERVICE_TYPE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF 
+      </if>
+  </select>
+  <!-- 查询:用户访问量统计表-统计日期查询 -->
+  <select id="selectCountByTotalDate" parameterType="java.util.Map" resultType="java.lang.Integer">
+    select 
+      count(1) as TOTAL_QRY_NUM
+    from TBL_MARKET_WECHAT_PUSH_TOTAL
+    where 1 = 1 
+      and TOTAL_DATE = #{totalDate,jdbcType=VARCHAR}
+  </select>
+</mapper>

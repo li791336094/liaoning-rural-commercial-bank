@@ -1,0 +1,935 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.TblMarketWechatPushMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPush">
+    <result column="MARKET_ID" jdbcType="VARCHAR" property="marketId"/>
+    <result column="MARKET_STAFF" jdbcType="VARCHAR" property="marketStaff"/>
+    <result column="SERVICE_TYPE" jdbcType="VARCHAR" property="serviceType"/>
+    <result column="MARKET_STATUS" jdbcType="VARCHAR" property="marketStatus"/>
+    <result column="MARKET_INFO" jdbcType="VARCHAR" property="marketInfo"/>
+    <result column="WECHAT_APP_ID" jdbcType="VARCHAR" property="wechatAppId"/>
+    <result column="NEWS_MOULD_ID" jdbcType="VARCHAR" property="newsMouldId"/>
+    <result column="WECHAT_OPEN_ID" jdbcType="VARCHAR" property="wechatOpenId"/>
+    <result column="PHONE" jdbcType="VARCHAR" property="phone"/>
+    <result column="CERT_NO" jdbcType="VARCHAR" property="certNo"/>
+    <result column="TRANS_DATE" jdbcType="VARCHAR" property="transDate"/>
+    <result column="TRANS_TIME" jdbcType="VARCHAR" property="transTime"/>
+    <result column="OUTLETS_ORG" jdbcType="VARCHAR" property="outletsOrg"/>
+    <result column="ARTIF_ORG" jdbcType="VARCHAR" property="artifOrg"/>
+    <result column="ARTIF_CODE" jdbcType="VARCHAR" property="artifCode"/>
+    <result column="PUSH_SCRIPT" jdbcType="VARCHAR" property="pushScript"/>
+    <result column="BELONG_CUST_MNG" jdbcType="VARCHAR" property="belongCustMng"/>
+    <result column="BELONG_ORG" jdbcType="VARCHAR" property="belongOrg"/>
+    <result column="CUST_GRADE" jdbcType="VARCHAR" property="custGrade"/>
+    <result column="THREEMS_PHONE_BANK_TRANS_COUNT" jdbcType="VARCHAR" property="threemsPhoneBankTransCount"/>
+    <result column="PHONE_BANK_YEAR_TRANS_COUNT" jdbcType="VARCHAR" property="phoneBankYearTransCount"/>
+    <result column="IDENT_DEPOSIT_CUST" jdbcType="VARCHAR" property="identDepositCust"/>
+    <result column="IDENT_LOAN_CUST" jdbcType="VARCHAR" property="identLoanCust"/>
+    <result column="IDENT_CURRENT_DEPOSIT" jdbcType="VARCHAR" property="identCurrentDeposit"/>
+    <result column="IDENT_IOBO_SALARY_CUST" jdbcType="VARCHAR" property="identIoboSalaryCust"/>
+    <result column="IDENT_PHONE_BANK" jdbcType="VARCHAR" property="identPhoneBank"/>
+    <result column="IDENT_EBANK" jdbcType="VARCHAR" property="identEbank"/>
+    <result column="IDENT_MSG" jdbcType="VARCHAR" property="identMsg"/>
+    <result column="IDENT_YUNSHANFU" jdbcType="VARCHAR" property="identYunshanfu"/>
+    <result column="IDENT_ALIPAY" jdbcType="VARCHAR" property="identAlipay"/>
+    <result column="IDENT_WECHAT_BANK" jdbcType="VARCHAR" property="identWechatBank"/>
+    <result column="IDENT_DOUYIN_KUAISHOU" jdbcType="VARCHAR" property="identDouyinKuaishou"/>
+    <result column="IDENT_MSHOP" jdbcType="VARCHAR" property="identMshop"/>
+    <result column="IDENT_DEBIT_CARD" jdbcType="VARCHAR" property="identDebitCard"/>
+    <result column="IDENT_RECEIPT_MCHNT" jdbcType="VARCHAR" property="identReceiptMchnt"/>
+    <result column="IDENT_BUY_INSURE" jdbcType="VARCHAR" property="identBuyInsure"/>
+    <result column="IDENT_BUY_NMETAL" jdbcType="VARCHAR" property="identBuyNmetal"/>
+    <result column="IDENT_ONEMS_REGULAR" jdbcType="VARCHAR" property="identOnemsRegular"/>
+    <result column="IDENT_FINISH_CREDIT_NOT_LETTER" jdbcType="VARCHAR" property="identFinishCreditNotLetter"/>
+    <result column="RESERVE1" jdbcType="VARCHAR" property="reserve1"/>
+    <result column="RESERVE2" jdbcType="VARCHAR" property="reserve2"/>
+    <result column="RESERVE3" jdbcType="VARCHAR" property="reserve3"/>
+    <result column="RESERVE4" jdbcType="VARCHAR" property="reserve4"/>
+    <result column="RESERVE5" jdbcType="VARCHAR" property="reserve5"/>
+    <result column="RESERVE6" jdbcType="VARCHAR" property="reserve6"/>
+    <result column="RESERVE7" jdbcType="VARCHAR" property="reserve7"/>
+    <result column="RESERVE8" jdbcType="VARCHAR" property="reserve8"/>
+    <result column="RESERVE9" jdbcType="VARCHAR" property="reserve9"/>
+    <result column="RESERVE10" jdbcType="VARCHAR" property="reserve10"/>
+    <result column="CREATE_TIME" jdbcType="VARCHAR" property="createTime"/>
+    <result column="CREATE_USER" jdbcType="VARCHAR" property="createUser"/>
+    <result column="UPDATE_TIME" jdbcType="VARCHAR" property="updateTime"/>
+    <result column="UPDATE_USER" jdbcType="VARCHAR" property="updateUser"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    MARKET_ID, MARKET_STAFF, SERVICE_TYPE, MARKET_STATUS, MARKET_INFO, WECHAT_APP_ID,
+    NEWS_MOULD_ID, WECHAT_OPEN_ID, PHONE, CERT_NO, TRANS_DATE, TRANS_TIME,
+    OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, PUSH_SCRIPT, BELONG_CUST_MNG, BELONG_ORG,
+    CUST_GRADE, THREEMS_PHONE_BANK_TRANS_COUNT, PHONE_BANK_YEAR_TRANS_COUNT, IDENT_DEPOSIT_CUST, IDENT_LOAN_CUST, IDENT_CURRENT_DEPOSIT,
+    IDENT_IOBO_SALARY_CUST, IDENT_PHONE_BANK, IDENT_EBANK, IDENT_MSG, IDENT_YUNSHANFU, IDENT_ALIPAY,
+    IDENT_WECHAT_BANK, IDENT_DOUYIN_KUAISHOU, IDENT_MSHOP, IDENT_DEBIT_CARD, IDENT_RECEIPT_MCHNT, IDENT_BUY_INSURE,
+    IDENT_BUY_NMETAL, IDENT_ONEMS_REGULAR, IDENT_FINISH_CREDIT_NOT_LETTER, RESERVE1, RESERVE2, RESERVE3,
+    RESERVE4, RESERVE5, RESERVE6, RESERVE7, RESERVE8, RESERVE9,
+    RESERVE10, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER
+  </sql>
+  <!-- 查询:营销微信推送表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushKey" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_MARKET_WECHAT_PUSH
+    where 1 = 1 
+      and MARKET_ID = #{marketId,jdbcType=VARCHAR}
+      and MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR}
+  </select>
+  <!-- 删除:营销微信推送表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPushKey">
+    delete from TBL_MARKET_WECHAT_PUSH
+    where 1 = 1 
+      and MARKET_ID = #{marketId,jdbcType=VARCHAR}
+      and MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR}
+  </delete>
+  <!-- 插入:营销微信推送表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPush">
+    insert into TBL_MARKET_WECHAT_PUSH 
+    (MARKET_ID, MARKET_STAFF, SERVICE_TYPE, MARKET_STATUS, MARKET_INFO, WECHAT_APP_ID, 
+      NEWS_MOULD_ID, WECHAT_OPEN_ID, PHONE, CERT_NO, TRANS_DATE, TRANS_TIME, 
+      OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, PUSH_SCRIPT, BELONG_CUST_MNG, BELONG_ORG, 
+      CUST_GRADE, THREEMS_PHONE_BANK_TRANS_COUNT, PHONE_BANK_YEAR_TRANS_COUNT, IDENT_DEPOSIT_CUST, IDENT_LOAN_CUST, IDENT_CURRENT_DEPOSIT, 
+      IDENT_IOBO_SALARY_CUST, IDENT_PHONE_BANK, IDENT_EBANK, IDENT_MSG, IDENT_YUNSHANFU, IDENT_ALIPAY, 
+      IDENT_WECHAT_BANK, IDENT_DOUYIN_KUAISHOU, IDENT_MSHOP, IDENT_DEBIT_CARD, IDENT_RECEIPT_MCHNT, IDENT_BUY_INSURE, 
+      IDENT_BUY_NMETAL, IDENT_ONEMS_REGULAR, IDENT_FINISH_CREDIT_NOT_LETTER, RESERVE1, RESERVE2, RESERVE3, 
+      RESERVE4, RESERVE5, RESERVE6, RESERVE7, RESERVE8, RESERVE9, 
+      RESERVE10, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER) 
+    values (#{marketId,jdbcType=VARCHAR}, 
+      #{marketStaff,jdbcType=VARCHAR}, 
+      #{serviceType,jdbcType=VARCHAR}, 
+      #{marketStatus,jdbcType=VARCHAR}, 
+      #{marketInfo,jdbcType=VARCHAR}, 
+      #{wechatAppId,jdbcType=VARCHAR}, 
+      #{newsMouldId,jdbcType=VARCHAR}, 
+      #{wechatOpenId,jdbcType=VARCHAR}, 
+      #{phone,jdbcType=VARCHAR}, 
+      #{certNo,jdbcType=VARCHAR}, 
+      #{transDate,jdbcType=VARCHAR}, 
+      #{transTime,jdbcType=VARCHAR}, 
+      #{outletsOrg,jdbcType=VARCHAR}, 
+      #{artifOrg,jdbcType=VARCHAR}, 
+      #{artifCode,jdbcType=VARCHAR}, 
+      #{pushScript,jdbcType=VARCHAR}, 
+      #{belongCustMng,jdbcType=VARCHAR}, 
+      #{belongOrg,jdbcType=VARCHAR}, 
+      #{custGrade,jdbcType=VARCHAR}, 
+      #{threemsPhoneBankTransCount,jdbcType=VARCHAR}, 
+      #{phoneBankYearTransCount,jdbcType=VARCHAR}, 
+      #{identDepositCust,jdbcType=VARCHAR}, 
+      #{identLoanCust,jdbcType=VARCHAR}, 
+      #{identCurrentDeposit,jdbcType=VARCHAR}, 
+      #{identIoboSalaryCust,jdbcType=VARCHAR}, 
+      #{identPhoneBank,jdbcType=VARCHAR}, 
+      #{identEbank,jdbcType=VARCHAR}, 
+      #{identMsg,jdbcType=VARCHAR}, 
+      #{identYunshanfu,jdbcType=VARCHAR}, 
+      #{identAlipay,jdbcType=VARCHAR}, 
+      #{identWechatBank,jdbcType=VARCHAR}, 
+      #{identDouyinKuaishou,jdbcType=VARCHAR}, 
+      #{identMshop,jdbcType=VARCHAR}, 
+      #{identDebitCard,jdbcType=VARCHAR}, 
+      #{identReceiptMchnt,jdbcType=VARCHAR}, 
+      #{identBuyInsure,jdbcType=VARCHAR}, 
+      #{identBuyNmetal,jdbcType=VARCHAR}, 
+      #{identOnemsRegular,jdbcType=VARCHAR}, 
+      #{identFinishCreditNotLetter,jdbcType=VARCHAR}, 
+      #{reserve1,jdbcType=VARCHAR}, 
+      #{reserve2,jdbcType=VARCHAR}, 
+      #{reserve3,jdbcType=VARCHAR}, 
+      #{reserve4,jdbcType=VARCHAR}, 
+      #{reserve5,jdbcType=VARCHAR}, 
+      #{reserve6,jdbcType=VARCHAR}, 
+      #{reserve7,jdbcType=VARCHAR}, 
+      #{reserve8,jdbcType=VARCHAR}, 
+      #{reserve9,jdbcType=VARCHAR}, 
+      #{reserve10,jdbcType=VARCHAR}, 
+      #{createTime,jdbcType=VARCHAR}, 
+      #{createUser,jdbcType=VARCHAR}, 
+      #{updateTime,jdbcType=VARCHAR}, 
+      #{updateUser,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:营销微信推送表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPush">
+    insert into TBL_MARKET_WECHAT_PUSH 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="marketId != null">
+        MARKET_ID, 
+      </if>
+      <if test="marketStaff != null">
+        MARKET_STAFF, 
+      </if>
+      <if test="serviceType != null">
+        SERVICE_TYPE, 
+      </if>
+      <if test="marketStatus != null">
+        MARKET_STATUS, 
+      </if>
+      <if test="marketInfo != null">
+        MARKET_INFO, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID, 
+      </if>
+      <if test="newsMouldId != null">
+        NEWS_MOULD_ID, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID, 
+      </if>
+      <if test="phone != null">
+        PHONE, 
+      </if>
+      <if test="certNo != null">
+        CERT_NO, 
+      </if>
+      <if test="transDate != null">
+        TRANS_DATE, 
+      </if>
+      <if test="transTime != null">
+        TRANS_TIME, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE, 
+      </if>
+      <if test="pushScript != null">
+        PUSH_SCRIPT, 
+      </if>
+      <if test="belongCustMng != null">
+        BELONG_CUST_MNG, 
+      </if>
+      <if test="belongOrg != null">
+        BELONG_ORG, 
+      </if>
+      <if test="custGrade != null">
+        CUST_GRADE, 
+      </if>
+      <if test="threemsPhoneBankTransCount != null">
+        THREEMS_PHONE_BANK_TRANS_COUNT, 
+      </if>
+      <if test="phoneBankYearTransCount != null">
+        PHONE_BANK_YEAR_TRANS_COUNT, 
+      </if>
+      <if test="identDepositCust != null">
+        IDENT_DEPOSIT_CUST, 
+      </if>
+      <if test="identLoanCust != null">
+        IDENT_LOAN_CUST, 
+      </if>
+      <if test="identCurrentDeposit != null">
+        IDENT_CURRENT_DEPOSIT, 
+      </if>
+      <if test="identIoboSalaryCust != null">
+        IDENT_IOBO_SALARY_CUST, 
+      </if>
+      <if test="identPhoneBank != null">
+        IDENT_PHONE_BANK, 
+      </if>
+      <if test="identEbank != null">
+        IDENT_EBANK, 
+      </if>
+      <if test="identMsg != null">
+        IDENT_MSG, 
+      </if>
+      <if test="identYunshanfu != null">
+        IDENT_YUNSHANFU, 
+      </if>
+      <if test="identAlipay != null">
+        IDENT_ALIPAY, 
+      </if>
+      <if test="identWechatBank != null">
+        IDENT_WECHAT_BANK, 
+      </if>
+      <if test="identDouyinKuaishou != null">
+        IDENT_DOUYIN_KUAISHOU, 
+      </if>
+      <if test="identMshop != null">
+        IDENT_MSHOP, 
+      </if>
+      <if test="identDebitCard != null">
+        IDENT_DEBIT_CARD, 
+      </if>
+      <if test="identReceiptMchnt != null">
+        IDENT_RECEIPT_MCHNT, 
+      </if>
+      <if test="identBuyInsure != null">
+        IDENT_BUY_INSURE, 
+      </if>
+      <if test="identBuyNmetal != null">
+        IDENT_BUY_NMETAL, 
+      </if>
+      <if test="identOnemsRegular != null">
+        IDENT_ONEMS_REGULAR, 
+      </if>
+      <if test="identFinishCreditNotLetter != null">
+        IDENT_FINISH_CREDIT_NOT_LETTER, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5, 
+      </if>
+      <if test="reserve6 != null">
+        RESERVE6, 
+      </if>
+      <if test="reserve7 != null">
+        RESERVE7, 
+      </if>
+      <if test="reserve8 != null">
+        RESERVE8, 
+      </if>
+      <if test="reserve9 != null">
+        RESERVE9, 
+      </if>
+      <if test="reserve10 != null">
+        RESERVE10, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="marketId != null">
+        #{marketId,jdbcType=VARCHAR},
+      </if>
+      <if test="marketStaff != null">
+        #{marketStaff,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceType != null">
+        #{serviceType,jdbcType=VARCHAR},
+      </if>
+      <if test="marketStatus != null">
+        #{marketStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="marketInfo != null">
+        #{marketInfo,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatAppId != null">
+        #{wechatAppId,jdbcType=VARCHAR},
+      </if>
+      <if test="newsMouldId != null">
+        #{newsMouldId,jdbcType=VARCHAR},
+      </if>
+      <if test="wechatOpenId != null">
+        #{wechatOpenId,jdbcType=VARCHAR},
+      </if>
+      <if test="phone != null">
+        #{phone,jdbcType=VARCHAR},
+      </if>
+      <if test="certNo != null">
+        #{certNo,jdbcType=VARCHAR},
+      </if>
+      <if test="transDate != null">
+        #{transDate,jdbcType=VARCHAR},
+      </if>
+      <if test="transTime != null">
+        #{transTime,jdbcType=VARCHAR},
+      </if>
+      <if test="outletsOrg != null">
+        #{outletsOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifOrg != null">
+        #{artifOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="artifCode != null">
+        #{artifCode,jdbcType=VARCHAR},
+      </if>
+      <if test="pushScript != null">
+        #{pushScript,jdbcType=VARCHAR},
+      </if>
+      <if test="belongCustMng != null">
+        #{belongCustMng,jdbcType=VARCHAR},
+      </if>
+      <if test="belongOrg != null">
+        #{belongOrg,jdbcType=VARCHAR},
+      </if>
+      <if test="custGrade != null">
+        #{custGrade,jdbcType=VARCHAR},
+      </if>
+      <if test="threemsPhoneBankTransCount != null">
+        #{threemsPhoneBankTransCount,jdbcType=VARCHAR},
+      </if>
+      <if test="phoneBankYearTransCount != null">
+        #{phoneBankYearTransCount,jdbcType=VARCHAR},
+      </if>
+      <if test="identDepositCust != null">
+        #{identDepositCust,jdbcType=VARCHAR},
+      </if>
+      <if test="identLoanCust != null">
+        #{identLoanCust,jdbcType=VARCHAR},
+      </if>
+      <if test="identCurrentDeposit != null">
+        #{identCurrentDeposit,jdbcType=VARCHAR},
+      </if>
+      <if test="identIoboSalaryCust != null">
+        #{identIoboSalaryCust,jdbcType=VARCHAR},
+      </if>
+      <if test="identPhoneBank != null">
+        #{identPhoneBank,jdbcType=VARCHAR},
+      </if>
+      <if test="identEbank != null">
+        #{identEbank,jdbcType=VARCHAR},
+      </if>
+      <if test="identMsg != null">
+        #{identMsg,jdbcType=VARCHAR},
+      </if>
+      <if test="identYunshanfu != null">
+        #{identYunshanfu,jdbcType=VARCHAR},
+      </if>
+      <if test="identAlipay != null">
+        #{identAlipay,jdbcType=VARCHAR},
+      </if>
+      <if test="identWechatBank != null">
+        #{identWechatBank,jdbcType=VARCHAR},
+      </if>
+      <if test="identDouyinKuaishou != null">
+        #{identDouyinKuaishou,jdbcType=VARCHAR},
+      </if>
+      <if test="identMshop != null">
+        #{identMshop,jdbcType=VARCHAR},
+      </if>
+      <if test="identDebitCard != null">
+        #{identDebitCard,jdbcType=VARCHAR},
+      </if>
+      <if test="identReceiptMchnt != null">
+        #{identReceiptMchnt,jdbcType=VARCHAR},
+      </if>
+      <if test="identBuyInsure != null">
+        #{identBuyInsure,jdbcType=VARCHAR},
+      </if>
+      <if test="identBuyNmetal != null">
+        #{identBuyNmetal,jdbcType=VARCHAR},
+      </if>
+      <if test="identOnemsRegular != null">
+        #{identOnemsRegular,jdbcType=VARCHAR},
+      </if>
+      <if test="identFinishCreditNotLetter != null">
+        #{identFinishCreditNotLetter,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve1 != null">
+        #{reserve1,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve2 != null">
+        #{reserve2,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve3 != null">
+        #{reserve3,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve4 != null">
+        #{reserve4,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve5 != null">
+        #{reserve5,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve6 != null">
+        #{reserve6,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve7 != null">
+        #{reserve7,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve8 != null">
+        #{reserve8,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve9 != null">
+        #{reserve9,jdbcType=VARCHAR},
+      </if>
+      <if test="reserve10 != null">
+        #{reserve10,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null">
+        #{createTime,jdbcType=VARCHAR},
+      </if>
+      <if test="createUser != null">
+        #{createUser,jdbcType=VARCHAR},
+      </if>
+      <if test="updateTime != null">
+        #{updateTime,jdbcType=VARCHAR},
+      </if>
+      <if test="updateUser != null">
+        #{updateUser,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:营销微信推送表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPush">
+    insert into TBL_MARKET_WECHAT_PUSH 
+    (MARKET_ID, MARKET_STAFF, SERVICE_TYPE, MARKET_STATUS, MARKET_INFO, WECHAT_APP_ID, 
+      NEWS_MOULD_ID, WECHAT_OPEN_ID, PHONE, CERT_NO, TRANS_DATE, TRANS_TIME, 
+      OUTLETS_ORG, ARTIF_ORG, ARTIF_CODE, PUSH_SCRIPT, BELONG_CUST_MNG, BELONG_ORG, 
+      CUST_GRADE, THREEMS_PHONE_BANK_TRANS_COUNT, PHONE_BANK_YEAR_TRANS_COUNT, IDENT_DEPOSIT_CUST, IDENT_LOAN_CUST, IDENT_CURRENT_DEPOSIT, 
+      IDENT_IOBO_SALARY_CUST, IDENT_PHONE_BANK, IDENT_EBANK, IDENT_MSG, IDENT_YUNSHANFU, IDENT_ALIPAY, 
+      IDENT_WECHAT_BANK, IDENT_DOUYIN_KUAISHOU, IDENT_MSHOP, IDENT_DEBIT_CARD, IDENT_RECEIPT_MCHNT, IDENT_BUY_INSURE, 
+      IDENT_BUY_NMETAL, IDENT_ONEMS_REGULAR, IDENT_FINISH_CREDIT_NOT_LETTER, RESERVE1, RESERVE2, RESERVE3, 
+      RESERVE4, RESERVE5, RESERVE6, RESERVE7, RESERVE8, RESERVE9, 
+      RESERVE10, CREATE_TIME, CREATE_USER, UPDATE_TIME, UPDATE_USER) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.marketId,jdbcType=VARCHAR}, 
+      #{value.marketStaff,jdbcType=VARCHAR}, 
+      #{value.serviceType,jdbcType=VARCHAR}, 
+      #{value.marketStatus,jdbcType=VARCHAR}, 
+      #{value.marketInfo,jdbcType=VARCHAR}, 
+      #{value.wechatAppId,jdbcType=VARCHAR}, 
+      #{value.newsMouldId,jdbcType=VARCHAR}, 
+      #{value.wechatOpenId,jdbcType=VARCHAR}, 
+      #{value.phone,jdbcType=VARCHAR}, 
+      #{value.certNo,jdbcType=VARCHAR}, 
+      #{value.transDate,jdbcType=VARCHAR}, 
+      #{value.transTime,jdbcType=VARCHAR}, 
+      #{value.outletsOrg,jdbcType=VARCHAR}, 
+      #{value.artifOrg,jdbcType=VARCHAR}, 
+      #{value.artifCode,jdbcType=VARCHAR}, 
+      #{value.pushScript,jdbcType=VARCHAR}, 
+      #{value.belongCustMng,jdbcType=VARCHAR}, 
+      #{value.belongOrg,jdbcType=VARCHAR}, 
+      #{value.custGrade,jdbcType=VARCHAR}, 
+      #{value.threemsPhoneBankTransCount,jdbcType=VARCHAR}, 
+      #{value.phoneBankYearTransCount,jdbcType=VARCHAR}, 
+      #{value.identDepositCust,jdbcType=VARCHAR}, 
+      #{value.identLoanCust,jdbcType=VARCHAR}, 
+      #{value.identCurrentDeposit,jdbcType=VARCHAR}, 
+      #{value.identIoboSalaryCust,jdbcType=VARCHAR}, 
+      #{value.identPhoneBank,jdbcType=VARCHAR}, 
+      #{value.identEbank,jdbcType=VARCHAR}, 
+      #{value.identMsg,jdbcType=VARCHAR}, 
+      #{value.identYunshanfu,jdbcType=VARCHAR}, 
+      #{value.identAlipay,jdbcType=VARCHAR}, 
+      #{value.identWechatBank,jdbcType=VARCHAR}, 
+      #{value.identDouyinKuaishou,jdbcType=VARCHAR}, 
+      #{value.identMshop,jdbcType=VARCHAR}, 
+      #{value.identDebitCard,jdbcType=VARCHAR}, 
+      #{value.identReceiptMchnt,jdbcType=VARCHAR}, 
+      #{value.identBuyInsure,jdbcType=VARCHAR}, 
+      #{value.identBuyNmetal,jdbcType=VARCHAR}, 
+      #{value.identOnemsRegular,jdbcType=VARCHAR}, 
+      #{value.identFinishCreditNotLetter,jdbcType=VARCHAR}, 
+      #{value.reserve1,jdbcType=VARCHAR}, 
+      #{value.reserve2,jdbcType=VARCHAR}, 
+      #{value.reserve3,jdbcType=VARCHAR}, 
+      #{value.reserve4,jdbcType=VARCHAR}, 
+      #{value.reserve5,jdbcType=VARCHAR}, 
+      #{value.reserve6,jdbcType=VARCHAR}, 
+      #{value.reserve7,jdbcType=VARCHAR}, 
+      #{value.reserve8,jdbcType=VARCHAR}, 
+      #{value.reserve9,jdbcType=VARCHAR}, 
+      #{value.reserve10,jdbcType=VARCHAR}, 
+      #{value.createTime,jdbcType=VARCHAR}, 
+      #{value.createUser,jdbcType=VARCHAR}, 
+      #{value.updateTime,jdbcType=VARCHAR}, 
+      #{value.updateUser,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:营销微信推送表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPush">
+    update TBL_MARKET_WECHAT_PUSH 
+    <set>
+      <if test="serviceType != null">
+        SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      </if>
+      <if test="marketStatus != null">
+        MARKET_STATUS = #{marketStatus,jdbcType=VARCHAR}, 
+      </if>
+      <if test="marketInfo != null">
+        MARKET_INFO = #{marketInfo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatAppId != null">
+        WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="newsMouldId != null">
+        NEWS_MOULD_ID = #{newsMouldId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="wechatOpenId != null">
+        WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phone != null">
+        PHONE = #{phone,jdbcType=VARCHAR}, 
+      </if>
+      <if test="certNo != null">
+        CERT_NO = #{certNo,jdbcType=VARCHAR}, 
+      </if>
+      <if test="transDate != null">
+        TRANS_DATE = #{transDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="transTime != null">
+        TRANS_TIME = #{transTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="outletsOrg != null">
+        OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifOrg != null">
+        ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="artifCode != null">
+        ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      </if>
+      <if test="pushScript != null">
+        PUSH_SCRIPT = #{pushScript,jdbcType=VARCHAR}, 
+      </if>
+      <if test="belongCustMng != null">
+        BELONG_CUST_MNG = #{belongCustMng,jdbcType=VARCHAR}, 
+      </if>
+      <if test="belongOrg != null">
+        BELONG_ORG = #{belongOrg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="custGrade != null">
+        CUST_GRADE = #{custGrade,jdbcType=VARCHAR}, 
+      </if>
+      <if test="threemsPhoneBankTransCount != null">
+        THREEMS_PHONE_BANK_TRANS_COUNT = #{threemsPhoneBankTransCount,jdbcType=VARCHAR}, 
+      </if>
+      <if test="phoneBankYearTransCount != null">
+        PHONE_BANK_YEAR_TRANS_COUNT = #{phoneBankYearTransCount,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identDepositCust != null">
+        IDENT_DEPOSIT_CUST = #{identDepositCust,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identLoanCust != null">
+        IDENT_LOAN_CUST = #{identLoanCust,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identCurrentDeposit != null">
+        IDENT_CURRENT_DEPOSIT = #{identCurrentDeposit,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identIoboSalaryCust != null">
+        IDENT_IOBO_SALARY_CUST = #{identIoboSalaryCust,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identPhoneBank != null">
+        IDENT_PHONE_BANK = #{identPhoneBank,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identEbank != null">
+        IDENT_EBANK = #{identEbank,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identMsg != null">
+        IDENT_MSG = #{identMsg,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identYunshanfu != null">
+        IDENT_YUNSHANFU = #{identYunshanfu,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identAlipay != null">
+        IDENT_ALIPAY = #{identAlipay,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identWechatBank != null">
+        IDENT_WECHAT_BANK = #{identWechatBank,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identDouyinKuaishou != null">
+        IDENT_DOUYIN_KUAISHOU = #{identDouyinKuaishou,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identMshop != null">
+        IDENT_MSHOP = #{identMshop,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identDebitCard != null">
+        IDENT_DEBIT_CARD = #{identDebitCard,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identReceiptMchnt != null">
+        IDENT_RECEIPT_MCHNT = #{identReceiptMchnt,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identBuyInsure != null">
+        IDENT_BUY_INSURE = #{identBuyInsure,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identBuyNmetal != null">
+        IDENT_BUY_NMETAL = #{identBuyNmetal,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identOnemsRegular != null">
+        IDENT_ONEMS_REGULAR = #{identOnemsRegular,jdbcType=VARCHAR}, 
+      </if>
+      <if test="identFinishCreditNotLetter != null">
+        IDENT_FINISH_CREDIT_NOT_LETTER = #{identFinishCreditNotLetter,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve1 != null">
+        RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve2 != null">
+        RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve3 != null">
+        RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve4 != null">
+        RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve5 != null">
+        RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve6 != null">
+        RESERVE6 = #{reserve6,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve7 != null">
+        RESERVE7 = #{reserve7,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve8 != null">
+        RESERVE8 = #{reserve8,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve9 != null">
+        RESERVE9 = #{reserve9,jdbcType=VARCHAR}, 
+      </if>
+      <if test="reserve10 != null">
+        RESERVE10 = #{reserve10,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createTime != null">
+        CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="createUser != null">
+        CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateTime != null">
+        UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      </if>
+      <if test="updateUser != null">
+        UPDATE_USER = #{updateUser,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and MARKET_ID = #{marketId,jdbcType=VARCHAR}
+      and MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR}
+  </update>
+  <!-- 更新:营销微信推送表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.TblMarketWechatPush">
+    update TBL_MARKET_WECHAT_PUSH 
+    set SERVICE_TYPE = #{serviceType,jdbcType=VARCHAR}, 
+      MARKET_STATUS = #{marketStatus,jdbcType=VARCHAR}, 
+      MARKET_INFO = #{marketInfo,jdbcType=VARCHAR}, 
+      WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR}, 
+      NEWS_MOULD_ID = #{newsMouldId,jdbcType=VARCHAR}, 
+      WECHAT_OPEN_ID = #{wechatOpenId,jdbcType=VARCHAR}, 
+      PHONE = #{phone,jdbcType=VARCHAR}, 
+      CERT_NO = #{certNo,jdbcType=VARCHAR}, 
+      TRANS_DATE = #{transDate,jdbcType=VARCHAR}, 
+      TRANS_TIME = #{transTime,jdbcType=VARCHAR}, 
+      OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR}, 
+      ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR}, 
+      ARTIF_CODE = #{artifCode,jdbcType=VARCHAR}, 
+      PUSH_SCRIPT = #{pushScript,jdbcType=VARCHAR}, 
+      BELONG_CUST_MNG = #{belongCustMng,jdbcType=VARCHAR}, 
+      BELONG_ORG = #{belongOrg,jdbcType=VARCHAR}, 
+      CUST_GRADE = #{custGrade,jdbcType=VARCHAR}, 
+      THREEMS_PHONE_BANK_TRANS_COUNT = #{threemsPhoneBankTransCount,jdbcType=VARCHAR}, 
+      PHONE_BANK_YEAR_TRANS_COUNT = #{phoneBankYearTransCount,jdbcType=VARCHAR}, 
+      IDENT_DEPOSIT_CUST = #{identDepositCust,jdbcType=VARCHAR}, 
+      IDENT_LOAN_CUST = #{identLoanCust,jdbcType=VARCHAR}, 
+      IDENT_CURRENT_DEPOSIT = #{identCurrentDeposit,jdbcType=VARCHAR}, 
+      IDENT_IOBO_SALARY_CUST = #{identIoboSalaryCust,jdbcType=VARCHAR}, 
+      IDENT_PHONE_BANK = #{identPhoneBank,jdbcType=VARCHAR}, 
+      IDENT_EBANK = #{identEbank,jdbcType=VARCHAR}, 
+      IDENT_MSG = #{identMsg,jdbcType=VARCHAR}, 
+      IDENT_YUNSHANFU = #{identYunshanfu,jdbcType=VARCHAR}, 
+      IDENT_ALIPAY = #{identAlipay,jdbcType=VARCHAR}, 
+      IDENT_WECHAT_BANK = #{identWechatBank,jdbcType=VARCHAR}, 
+      IDENT_DOUYIN_KUAISHOU = #{identDouyinKuaishou,jdbcType=VARCHAR}, 
+      IDENT_MSHOP = #{identMshop,jdbcType=VARCHAR}, 
+      IDENT_DEBIT_CARD = #{identDebitCard,jdbcType=VARCHAR}, 
+      IDENT_RECEIPT_MCHNT = #{identReceiptMchnt,jdbcType=VARCHAR}, 
+      IDENT_BUY_INSURE = #{identBuyInsure,jdbcType=VARCHAR}, 
+      IDENT_BUY_NMETAL = #{identBuyNmetal,jdbcType=VARCHAR}, 
+      IDENT_ONEMS_REGULAR = #{identOnemsRegular,jdbcType=VARCHAR}, 
+      IDENT_FINISH_CREDIT_NOT_LETTER = #{identFinishCreditNotLetter,jdbcType=VARCHAR}, 
+      RESERVE1 = #{reserve1,jdbcType=VARCHAR}, 
+      RESERVE2 = #{reserve2,jdbcType=VARCHAR}, 
+      RESERVE3 = #{reserve3,jdbcType=VARCHAR}, 
+      RESERVE4 = #{reserve4,jdbcType=VARCHAR}, 
+      RESERVE5 = #{reserve5,jdbcType=VARCHAR}, 
+      RESERVE6 = #{reserve6,jdbcType=VARCHAR}, 
+      RESERVE7 = #{reserve7,jdbcType=VARCHAR}, 
+      RESERVE8 = #{reserve8,jdbcType=VARCHAR}, 
+      RESERVE9 = #{reserve9,jdbcType=VARCHAR}, 
+      RESERVE10 = #{reserve10,jdbcType=VARCHAR}, 
+      CREATE_TIME = #{createTime,jdbcType=VARCHAR}, 
+      CREATE_USER = #{createUser,jdbcType=VARCHAR}, 
+      UPDATE_TIME = #{updateTime,jdbcType=VARCHAR}, 
+      UPDATE_USER = #{updateUser,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and MARKET_ID = #{marketId,jdbcType=VARCHAR}
+      and MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR}
+  </update>
+  <!-- 查询:营销微信推送表-客户营销信息 -->
+  <select id="selectCustMarketInfoByCustMngNo" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      MARKET_ID as marketId, 
+      SERVICE_TYPE as serviceType, 
+      MARKET_STATUS as marketStatus, 
+      PUSH_SCRIPT as pushScript 
+    from TBL_MARKET_WECHAT_PUSH 
+    where 1 = 1 
+      and MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR} 
+      and TRANS_DATE = #{transDate,jdbcType=VARCHAR} 
+    order by MARKET_ID desc 
+  </select>
+  <!-- 查询:营销微信推送表-分组查询 -->
+  <select id="selectWechatPushTotalByGroup" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.TRANS_DATE as transDate
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="marketStatus != null">
+        , t.MARKET_STATUS as marketStatus 
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE as serviceType 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF as marketStaff 
+      </if>
+      , COUNT(1) as marketCount 
+    from TBL_MARKET_WECHAT_PUSH t 
+    where 1 = 1 
+      and t.TRANS_DATE = #{totalDate,jdbcType=VARCHAR} 
+    group by t.TRANS_DATE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="marketStatus != null">
+        , t.MARKET_STATUS
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF 
+      </if>
+    order by t.TRANS_DATE
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="marketStatus != null">
+        , t.MARKET_STATUS
+      </if>
+      <if test="serviceType != null">
+        , t.SERVICE_TYPE 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF 
+      </if>
+  </select>
+  <!-- 查询:营销微信推送表-指定条件分组查询 -->
+  <select id="selectWechatPushTotalByGroupCondit" parameterType="java.util.Map" resultType="java.util.Map">
+    select 
+      t.TRANS_DATE as transDate, t.SERVICE_TYPE as serviceType
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID as wechatAppId 
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG as artifOrg 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG as outletsOrg 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF as marketStaff 
+      </if>
+      , COUNT(1) as marketCount 
+    from TBL_MARKET_WECHAT_PUSH t 
+    where 1 = 1 
+      and t.TRANS_DATE = #{totalDate,jdbcType=VARCHAR} 
+      <if test="wechatAppId != null">
+        and t.WECHAT_APP_ID = #{wechatAppId,jdbcType=VARCHAR} 
+      </if>
+      <if test="artifOrg != null">
+        and t.ARTIF_ORG = #{artifOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="outletsOrg != null">
+        and t.OUTLETS_ORG = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="marketStaff != null">
+        and t.MARKET_STAFF = #{marketStaff,jdbcType=VARCHAR} 
+      </if>
+    group by t.TRANS_DATE , t.SERVICE_TYPE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF 
+      </if>
+    order by t.TRANS_DATE, t.SERVICE_TYPE 
+      <if test="wechatAppId != null">
+        , t.WECHAT_APP_ID
+      </if>
+      <if test="artifOrg != null">
+        , t.ARTIF_ORG 
+      </if>
+      <if test="outletsOrg != null">
+        , t.OUTLETS_ORG 
+      </if>
+      <if test="marketStaff != null">
+        , t.MARKET_STAFF 
+      </if>
+  </select>
+  <!-- 查询:营销微信推送表-备份查询 -->
+  <select id="selectBackUpByRow" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from TBL_MARKET_WECHAT_PUSH
+    where 1 = 1 
+      and TRANS_DATE = #{transDate,jdbcType=VARCHAR}
+    order by MARKET_ID
+    limit #{startCount,jdbcType=BIGINT}, #{bakCount,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:营销微信推送表-根据日期删除 -->
+  <delete id="deleteInfoByTransDate" parameterType="java.util.Map">
+    delete from TBL_MARKET_WECHAT_PUSH
+    where 1 = 1 
+      and TRANS_DATE = #{transDate,jdbcType=VARCHAR} 
+    limit #{delCount,jdbcType=BIGINT}
+  </delete>
+  <!-- 更新:营销微信推送表-性能优化 -->
+  <update id="updatePerformOptim">
+    optimize table TBL_MARKET_WECHAT_PUSH 
+  </update>
+  <!-- 查询:营销微信推送表-访问日期查询 -->
+  <select id="selectCountByTransDate" parameterType="java.util.Map" resultType="java.lang.Integer">
+    select 
+      count(1) as TRANS_QRY_NUM
+    from TBL_MARKET_WECHAT_PUSH
+    where 1 = 1 
+      and TRANS_DATE = #{transDate,jdbcType=VARCHAR}
+  </select>
+</mapper>

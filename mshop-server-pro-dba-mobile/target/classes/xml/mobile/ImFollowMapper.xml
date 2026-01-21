@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cn.lnrcc.mshop.mapper.mobile.ImFollowMapper">
+  <!-- 返回值:中间件实体返回值 -->
+  <resultMap id="BaseResultMap" type="com.cn.lnrcc.mshop.bean.mobile.ImFollow">
+    <result column="follow_id" jdbcType="BIGINT" property="followId"/>
+    <result column="user_id" jdbcType="VARCHAR" property="userId"/>
+    <result column="manager_id" jdbcType="BIGINT" property="managerId"/>
+    <result column="gmt_create" jdbcType="TIMESTAMP" property="gmtCreate"/>
+    <result column="gmt_modified" jdbcType="TIMESTAMP" property="gmtModified"/>
+    <result column="follow_date" jdbcType="VARCHAR" property="followDate"/>
+    <result column="follow_time" jdbcType="VARCHAR" property="followTime"/>
+  </resultMap>
+  <!-- SQL:中间件实体SQL -->
+  <sql id="Base_Column_List">
+    follow_id, user_id, manager_id, gmt_create, gmt_modified, follow_date,
+    follow_time
+  </sql>
+  <!-- 查询:客户关注客户经理表-基础查询 -->
+  <select id="selectByPrimaryKey" parameterType="java.math.BigDecimal" resultMap="BaseResultMap">
+    select 
+      <include refid="Base_Column_List" />
+    from im_follow
+    where 1 = 1 
+      and follow_id = #{followId,jdbcType=BIGINT}
+  </select>
+  <!-- 删除:客户关注客户经理表-基础删除 -->
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+    delete from im_follow
+    where 1 = 1 
+      and follow_id = #{followId,jdbcType=BIGINT}
+  </delete>
+  <!-- 插入:客户关注客户经理表-基础插入 -->
+  <insert id="insert" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImFollow">
+    insert into im_follow 
+    (follow_id, user_id, manager_id, gmt_create, gmt_modified, follow_date, 
+      follow_time) 
+    values (#{followId,jdbcType=BIGINT}, 
+      #{userId,jdbcType=VARCHAR}, 
+      #{managerId,jdbcType=BIGINT}, 
+      #{gmtCreate,jdbcType=TIMESTAMP}, 
+      #{gmtModified,jdbcType=TIMESTAMP}, 
+      #{followDate,jdbcType=VARCHAR}, 
+      #{followTime,jdbcType=VARCHAR}) 
+  </insert>
+  <!-- 插入:客户关注客户经理表-基础插入-null不更新 -->
+  <insert id="insertSelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImFollow">
+    insert into im_follow 
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="followId != null">
+        follow_id, 
+      </if>
+      <if test="userId != null">
+        user_id, 
+      </if>
+      <if test="managerId != null">
+        manager_id, 
+      </if>
+      <if test="gmtCreate != null">
+        gmt_create, 
+      </if>
+      <if test="gmtModified != null">
+        gmt_modified, 
+      </if>
+      <if test="followDate != null">
+        follow_date, 
+      </if>
+      <if test="followTime != null">
+        follow_time, 
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="followId != null">
+        #{followId,jdbcType=BIGINT},
+      </if>
+      <if test="userId != null">
+        #{userId,jdbcType=VARCHAR},
+      </if>
+      <if test="managerId != null">
+        #{managerId,jdbcType=BIGINT},
+      </if>
+      <if test="gmtCreate != null">
+        #{gmtCreate,jdbcType=TIMESTAMP},
+      </if>
+      <if test="gmtModified != null">
+        #{gmtModified,jdbcType=TIMESTAMP},
+      </if>
+      <if test="followDate != null">
+        #{followDate,jdbcType=VARCHAR},
+      </if>
+      <if test="followTime != null">
+        #{followTime,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <!-- 插入:客户关注客户经理表-基础插入批量 -->
+  <insert id="insertBatch" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImFollow">
+    insert into im_follow 
+    (follow_id, user_id, manager_id, gmt_create, gmt_modified, follow_date, 
+      follow_time) 
+    values 
+    <foreach collection ="list" item="value" separator =",">
+      (#{value.followId,jdbcType=BIGINT}, 
+      #{value.userId,jdbcType=VARCHAR}, 
+      #{value.managerId,jdbcType=BIGINT}, 
+      #{value.gmtCreate,jdbcType=TIMESTAMP}, 
+      #{value.gmtModified,jdbcType=TIMESTAMP}, 
+      #{value.followDate,jdbcType=VARCHAR}, 
+      #{value.followTime,jdbcType=VARCHAR}) 
+    </foreach >
+  </insert>
+  <!-- 更新:客户关注客户经理表-基础更新-null不更新 -->
+  <update id="updateByPrimaryKeySelective" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImFollow">
+    update im_follow 
+    <set>
+      <if test="userId != null">
+        user_id = #{userId,jdbcType=VARCHAR}, 
+      </if>
+      <if test="managerId != null">
+        manager_id = #{managerId,jdbcType=BIGINT}, 
+      </if>
+      <if test="gmtCreate != null">
+        gmt_create = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="gmtModified != null">
+        gmt_modified = #{gmtModified,jdbcType=TIMESTAMP}, 
+      </if>
+      <if test="followDate != null">
+        follow_date = #{followDate,jdbcType=VARCHAR}, 
+      </if>
+      <if test="followTime != null">
+        follow_time = #{followTime,jdbcType=VARCHAR}, 
+      </if>
+    </set>
+    where 1 = 1 
+      and follow_id = #{followId,jdbcType=BIGINT}
+  </update>
+  <!-- 更新:客户关注客户经理表-基础更新 -->
+  <update id="updateByPrimaryKey" parameterType="com.cn.lnrcc.mshop.bean.mobile.ImFollow">
+    update im_follow 
+    set user_id = #{userId,jdbcType=VARCHAR}, 
+      manager_id = #{managerId,jdbcType=BIGINT}, 
+      gmt_create = #{gmtCreate,jdbcType=TIMESTAMP}, 
+      gmt_modified = #{gmtModified,jdbcType=TIMESTAMP}, 
+      follow_date = #{followDate,jdbcType=VARCHAR}, 
+      follow_time = #{followTime,jdbcType=VARCHAR} 
+    where 1 = 1 
+      and follow_id = #{followId,jdbcType=BIGINT}
+  </update>
+  <!-- 查询:客户关注客户经理表-基础查询 create by 牟林 -->
+  <select id="selectUserTotalInfoByManagerId" parameterType="java.util.Map" resultType="java.lang.Long">
+    select count(1) 
+    from im_follow f
+    where 1 = 1 
+      <if test="custMngId != null">
+         and f.manager_id = #{custMngId,jdbcType=BIGINT} 
+      </if>
+      <if test="queryBeginTime != null">
+      	 and f.gmt_create &gt;= #{queryBeginTime,jdbcType=TIMESTAMP} and f.gmt_create &lt;= #{queryEndTime,jdbcType=TIMESTAMP} 
+      </if>
+  </select> 
+  <!-- 统计用户数量 create by 牟林 -->
+  <select id="selectUserTotalInfoByBranchId" parameterType="java.util.Map" resultType="java.util.Map">
+    select count(1) as attentionCount
+    <if test="outletsOrg != null"> 
+    	,m.name as managerName
+    </if>
+    from im_network n,im_manager m,im_follow f 
+    where 1 = 1 
+      and f.manager_id=m.manager_id 
+      and m.network_id=n.network_id
+      <if test="outletsOrg != null"> 
+     	 and n.branch_id = #{outletsOrg,jdbcType=VARCHAR} 
+      </if>
+      <if test="queryBeginTime != null">
+         and f.gmt_create &gt;= #{queryBeginTime,jdbcType=TIMESTAMP} and f.gmt_create &lt;= #{queryEndTime,jdbcType=TIMESTAMP} 
+      </if>
+      <if test="outletsOrg != null"> 
+	  group by
+      	 m.manager_id
+      order by
+         attentionCount desc
+	  </if>
+  </select>
+  <!-- 统计客户数量 create by 牟林 -->
+  <select id="selectUserTotalInfoByBrhParentId" parameterType="java.util.Map" resultType="java.util.Map">
+	select count(1) as attentionCount
+	 <if test="artifOrg != null"> 
+	  	, n.name as networkName
+	 </if> 
+	 <if test="artifOrg == null">
+     	, b.BRH_FRENMINC as frenMinc
+     </if>
+	from im_follow f,im_manager m,im_network n,im_branch b 
+	where 1 = 1 
+	  and f.manager_id=m.manager_id 
+	  and m.network_id=n.network_id 
+	  and n.branch_id=b.BRH_ID
+	  <if test="artifOrg != null"> 
+	  	 and b.BRH_PARENTID= #{artifOrg,jdbcType=VARCHAR}
+	  </if> 
+	  <if test="queryBeginTime != null">
+         and f.gmt_create &gt;= #{queryBeginTime,jdbcType=TIMESTAMP} and f.gmt_create &lt;= #{queryEndTime,jdbcType=TIMESTAMP} 
+      </if>
+      <if test="artifOrg == null"> 
+       group by
+      	 b.BRH_PARENTID
+       order by
+         attentionCount desc
+      </if>
+      <if test="artifOrg != null"> 
+	   group by
+      	 n.branch_id
+       order by
+         attentionCount desc
+	  </if> 
+  </select>
+</mapper>
